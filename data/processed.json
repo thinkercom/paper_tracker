@@ -730,6 +730,166 @@
         "summary": "论文面向运动想象脑机接口，指出EEG与fNIRS混合分类受被试间差异和模态信息交换设计影响。作者提出将跨被试类别Mixup与选择性注意力结合：前者从其他训练被试中选取同类别EEG和fNIRS试次分别混合以增强跨被试鲁棒性，后者保留EEG因果时序自注意力并用CLS token融合两种模态。在28名被试的公共EEG-fNIRS数据集上采用留一被试评估，平均平衡准确率为76.85%，宏平均F1为76.58%，并在五个复现基线中取得最高平均性能。摘要还通过模态特定混合、供体策略、时序策略、跨模态路径干预和组件消融分析两个组件的贡献。",
         "recommended": true
       }
+    },
+    "98ad1b8c189bab8f80b5da65d61ff8f8840254a8043c7ee9553ed711c0e7999f": {
+      "scored_at": "2026-11-29T05:58:44.647051+00:00",
+      "paper": {
+        "paper_title": "EEGProbe: Do Vision-Language Models Really Understand EEG? A Benchmark for Signal-Grounded EEG Signals Evaluation",
+        "paper_abstract": "Vision-language models (VLMs) have shown strong multimodal capabilities across scientific and biomedical domains, yet their ability to understand electroencephalography (EEG) signals remains unclear. We introduce EEGProbe, a signal-grounded benchmark for evaluating whether general-purpose VLMs can extract and reason from minimally processed, channel-wise EEG without task-specific feature engineering or EEG-specific adaptation. EEGProbe contains 620 EEG-centered questions across 13 subtasks and three capability categories: EEG Signal Classification, EEG Cross-modal Alignment, and EEG Neurophysiological Reasoning. To reduce shortcut-based answering, EEGProbe preserves the temporal structure of the recordings where possible, minimizes benchmark-induced processing, and applies signal-necessity testing followed by expert verification. We evaluate 11 representative open- and closed-source VLMs under a unified zero-shot protocol. The strongest model, GPT-5.6 Sol, achieves an overall score of only 41.63\\%, with cross-modal EEG alignment emerging as a major bottleneck. We further examine model behavior from a neurophysiological perspective and analyze how temporal, spectral, spatial, and physiological EEG structure relates to model successes and failures. Inference-time neurophysiological guidance can reshape model predictions by helping models recognize the neurophysiological patterns present in the input and connect them with relevant neurological knowledge, narrowing the gap between general multimodal competence and EEG understanding. EEGProbe provides a testbed for current VLMs and a basis for developing future multimodal models that can interpret EEG evidence more reliably. The EEGProbe benchmark will be publicly available at https://huggingface.co/datasets/2122ZHU/EEGProbe.",
+        "paper_url": "http://arxiv.org/abs/2611.20779v1",
+        "published": "2026-11-16T09:27:44Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "论文主题为EEG信号理解与视觉语言模型评测，直接匹配用户研究兴趣中的EEG方向，且所评测的VLM通常基于Transformer架构，与Transformer兴趣有间接关联。但摘要未涉及脑机接口、运动想象分类或跨被试迁移学习，这些核心方向缺乏证据支持，因此不能给更高分。",
+        "summary": "论文提出EEGProbe基准，用于评估通用视觉语言模型能否从最小化处理的通道级EEG中提取和推理信号，包含620个问题、13个子任务和三类能力。在零样本协议下评测11个代表性模型，最强模型总体得分仅41.63%，跨模态EEG对齐是主要瓶颈。研究还从神经生理角度分析模型行为，发现推理时神经生理引导可帮助模型识别EEG模式并连接神经科学知识。基准将公开。",
+        "recommended": true
+      }
+    },
+    "22e8c4d87952fdc8681d54cbb5cf7f0429ce5eaeffee30a04e08869be9f5a0ec": {
+      "scored_at": "2026-11-29T05:58:49.747472+00:00",
+      "paper": {
+        "paper_title": "iEEG Can Help EEG: Improving Clinical Scalp EEG Analysis through Intracranial Priors",
+        "paper_abstract": "Scalp electroencephalography (EEG) is a cornerstone of clinical brain monitoring, making the quality of its signal fundamental to downstream tasks and models. However, that signal is heavily contaminated by non-neural interference and blurred by volume conduction. Existing methods operate almost exclusively within the scalp modality, so they inherit the contamination they would need to overcome. In practice, intracranial EEG (iEEG) observes the neural activity with far higher fidelity, yet it is invasive and therefore scarce, and the two modalities are rarely recorded as pairs at scale, share no common channel space, and offer no clean ground truth to directly supervise a mapping. Motivated by the neuronal synchronization mechanism shared by the two modalities, we propose a reprogramming approach that fits a signal-to-signal model on iEEG alone and freezes it as a cross-modal prior. We introduce ReBrain, a framework to transfer an iEEG-learned prior to scalp EEG, which re-expresses any scalp signal through that prior and can be inserted upstream of any downstream model with no pairing or fine-tuning. ReBrain consistently improves host models across recordings from multiple hospitals and across architecture families, and our analysis traces this gain to genuine neural structure carried by iEEG rather than to the architecture itself. This work provides evidence that a scarce clean modality can serve as a transferable prior for an abundant noisy one, offering a general recipe for cross-modal transfer among biosignals. Our code is available at https://github.com/Xianglong-Bao/ReBrain.",
+        "paper_url": "http://arxiv.org/abs/2611.20435v1",
+        "published": "2026-11-16T02:54:16Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "该论文直接涉及EEG信号分析、深度学习以及跨模态迁移先验，与用户的EEG和迁移学习兴趣有明确关联；但摘要未体现脑机接口、运动想象分类、Transformer或跨被试迁移学习，因此不能给更高分。",
+        "summary": "论文指出头皮EEG易受非神经干扰和容积传导影响，而颅内EEG保真度更高但侵入性强、稀缺且难以与头皮EEG配对。作者提出ReBrain，在iEEG上训练信号到信号模型并冻结为跨模态先验，再将其迁移到头皮EEG，无需配对或微调。实验称该方法在多家医院记录和多种架构上稳定提升宿主模型，并分析增益来自iEEG携带的真实神经结构。",
+        "recommended": true
+      }
+    },
+    "cc6723f239c7070421eaca88da5fc9a9a4cc89a048fb4e9e2da7d5425beb3308": {
+      "scored_at": "2026-11-29T05:58:56.242721+00:00",
+      "paper": {
+        "paper_title": "Cross-Subject Priors for Maximum a Posteriori Estimation of Latent Structure Influence Models in Motor-Imagery EEG With Few Trials",
+        "paper_abstract": "Coupled hidden Markov models such as the latent structure influence model (LSIM) describe how the sensorimotor rhythms of the two hemispheres evolve and interact during motor imagery, but subject-specific maximum likelihood (ML) estimates are unstable when few trials are available. This paper derives a maximum a posteriori (MAP) estimator for the LSIM whose conjugate prior equals the expected statistics of $λ$ pseudo-trials from a population model fitted to other subjects. The M-step remains in closed form, expectation maximization keeps its monotone ascent, and ML ($λ=0$) and the population model ($λ\\to\\infty$) are limiting cases. The prior strength was selected on 35 subjects of the PhysioNet EEG Motor Movement/Imagery Dataset and applied unchanged to 70 held-out subjects and to BCI Competition IV-2a. With $λ=1$ the held-out log-likelihood exceeded that of ML in 61 of 70 subjects (Holm-adjusted $p=9.1\\times10^{-8}$) and in all 70 subjects with five training trials per class. A prior learned only from the PhysioNet data improved the held-out likelihood of all nine BCI IV-2a subjects at five trials per class and reduced the error of the joint transition matrix by 61%. Decoding accuracy did not improve ($p=0.17$). Cross-subject priors therefore stabilize few-trial dynamic models of motor-imagery EEG, but they do not improve decoding, which in these data relies mainly on structure shared across subjects.",
+        "paper_url": "http://arxiv.org/abs/2611.20164v1",
+        "published": "2026-11-15T18:07:46Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文直接涉及运动想象 EEG、跨被试先验/迁移（用其他被试拟合的总体模型作为先验）以及少试次场景，与用户的 EEG、脑机接口、运动想象和跨被试迁移学习兴趣高度相关。它没有涉及深度学习或 Transformer，且主要目标是潜结构动态模型的 MAP 估计而非运动想象分类，摘要还明确解码准确率未提升，因此对分类任务的直接参考价值有限。",
+        "summary": "论文针对少试次运动想象 EEG 中潜结构影响模型（LSIM）的个体最大似然估计不稳定问题，提出用其他被试拟合的总体模型构造共轭先验，并推导出保持闭式 M 步和 EM 单调上升的 MAP 估计器。先验强度在 PhysioNet EEG 运动想象数据集的 35 名被试上选择，并原样应用于 70 名留出被试和 BCI Competition IV-2a。结果显示，λ=1 时留出对数似然在多数被试上优于 ML，且仅用 PhysioNet 学习的先验在 BCI IV-2a 五试次/类条件下改善所有 9 名被试的留出似然并降低联合转移矩阵误差 61%。但解码准确率没有提高（p=0.17），作者认为跨被试先验能稳定少试次动态模型，却不能改善解码。",
+        "recommended": true
+      }
+    },
+    "98b93b4495f449566209f9866b1c230099e502eb89a6c8b863e8ff5fa0b2a0a5": {
+      "scored_at": "2026-11-29T05:59:01.607217+00:00",
+      "paper": {
+        "paper_title": "Analysis choices can produce apparent rich-club differences: an Alzheimer's disease EEG case study",
+        "paper_abstract": "Background: The weighted rich-club coefficient tests whether a network's most strongly connected nodes are preferentially interconnected. Its interpretation depends on two often-implicit choices: how the randomised comparison networks are constructed, and whether the hubs are re-identified in each comparison network or held fixed at those of the observed network. When hubs are defined by connection strength, these choices change what the coefficient tests. New method: We examined how these choices affect inference using resting-state EEG from 20 people with Alzheimer's disease and 20 controls. Holding the data fixed, we compared four analysis pipelines, crossing two ways of building the comparison networks (global weight reshuffle or strength-conditioned null) with the two hub choices, and ran a calibration study using data constructed to contain no preferential hub coupling beyond nodal strength. Results: An apparent eyes-open group difference in rich-club organisation appeared only under the pipeline combining a global weight reshuffle with re-identified hubs. Under the empirical resampling ensemble, that pipeline reported a group difference in 43% of pseudo-studies, always higher in the Alzheimer's disease group, while the other three stayed near the expected 5%. Comparison with existing methods: Unlike global weight reshuffling, strength-conditioned nulls approximately preserve nodal strengths; fixing observed hubs also retains the identity of the core being tested. Conclusions: The same data can support or dissolve an apparent rich-club difference depending on these choices. No single choice is universally correct, but reporting which were made, and why they fit the question being asked, is essential to interpreting the result.",
+        "paper_url": "http://arxiv.org/abs/2611.19708v2",
+        "published": "2026-11-15T01:32:18Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文使用静息态EEG分析阿尔茨海默病中的rich-club网络，与用户兴趣中的“EEG”有通用层面的关联，并涉及网络统计方法选择。但摘要没有涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习，因此与核心任务匹配有限。",
+        "summary": "该研究考察加权rich-club系数推断中两个常被隐含的分析选择：随机比较网络的构建方式，以及hub是在每个比较网络中重新识别还是固定为观测网络的hub。作者使用20名阿尔茨海默病患者和20名对照的静息态EEG，比较四种分析流程，并用无额外hub耦合的构造数据进行校准。结果显示，表观的睁眼组间rich-club组织差异仅在“全局权重重排+重新识别hub”流程下出现，且该流程在伪研究中43%报告组间差异，而其他三种接近5%。结论强调同一数据可因这些选择支持或消除表观差异，报告选择及理由对解释结果至关重要。",
+        "recommended": false
+      }
+    },
+    "1dae8b80045f127cb278ded6f4871a7ef7924d6c17e5d1824a2ef9177b755a2d": {
+      "scored_at": "2026-11-29T05:59:06.437080+00:00",
+      "paper": {
+        "paper_title": "Towards Explainable Sleep Stage Classification using Single-Channel Electroencephalogram",
+        "paper_abstract": "Automated sleep staging has achieved strong bench- mark accuracy; however, clinical adoption remains limited due to a lack of interpretability. In this work, we fill the research gap by extending the SleepXAI sleep staging framework to systematically compare five different XAI methods. Further, attribution fidelity is evaluated using Spearman rank correlation with AASM-defined EEG frequency bands, serving as clinically grounded reference signals. In this paper, we focus on single- channel Electroencephalogram (EEG), which is more amenable to practical clinical deployment compared to full polysomnography setups. Experiments are conducted on the Sleep-EDF benchmark dataset and the DREAMT dataset. In DREAMT, we stratified subjects based on OSA into four Apnea-Hypopnea Index (AHI) severity groups. We observed that the SleepXAI model achieves strong classification performance on both datasets. Among the evaluated methods, Integrated Gradients (IG) consistently achieves the highest mean attribution fidelity across all five sleep stages on Sleep-EDF and across all AHI groups on DREAMT, outperforming all other evaluated methods under the Spearman rank correlation metric. These findings highlight the importance of attribution method selection as a key factor for ensuring reliable and clinically interpretable automated sleep staging systems.",
+        "paper_url": "http://arxiv.org/abs/2611.18434v1",
+        "published": "2026-11-13T17:13:23Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文使用单通道EEG进行睡眠分期并评估XAI方法，与用户的EEG和深度学习兴趣有间接关联；但未涉及脑机接口、运动想象分类、Transformer或跨被试迁移学习，核心任务也不匹配。摘要未明确说明采用深度学习模型结构，仅可推测SleepXAI框架与深度学习相关，因此相关性为中等偏低。",
+        "summary": "该工作扩展SleepXAI睡眠分期框架，系统比较五种XAI方法，并使用与AASM定义EEG频段的Spearman秩相关评估归因保真度。研究聚焦单通道EEG，在Sleep-EDF和DREAMT数据集上实验，并按OSA严重程度对DREAMT受试者分组。结果显示SleepXAI模型在两个数据集上分类性能较强，Integrated Gradients在所有睡眠阶段和AHI组中平均归因保真度最高。作者强调归因方法选择对可靠且临床可解释的自动睡眠分期系统很重要。",
+        "recommended": false
+      }
+    },
+    "bc33bdf1819634d243a6bc304296f6c10d1bd9151ec3f28cf2b2ba5c283581c5": {
+      "scored_at": "2026-11-29T05:59:12.431705+00:00",
+      "paper": {
+        "paper_title": "Differentially Private Federated Class-Incremental Learning for EEG Mental State Classification",
+        "paper_abstract": "Federated learning (FL) under differential privacy (DP) is typically evaluated on large client cohorts, where subsampling and cross-client averaging amplify privacy and smooth injected noise. Personal biosignal applications such as wearable EEG instead involve small federations of a handful of subjects, a regime whose interaction with formal client-level DP is largely uncharacterized. We study differentially private federated class-incremental learning in this small-cohort regime, combining a public EEG dataset with a custom four-channel MUSE 2 recording set into a K=5-client federation, and give a masked per-class training protocol that avoids degenerate gradients and missing negative supervision under class-incremental streaming. We propose FedEEG, combining Synaptic-Intelligence consolidation with a lagged adaptive FedProx term, and show it reduces catastrophic forgetting relative to FedAvg, FedProx, and a federated Learning-without-Forgetting baseline; on-device balanced-batch replay reduces mean forgetting by a further 56.7%. A class-scoping diagnosis yields $50.5\\%\\pm3.6\\%$ accuracy with 6 seeds and 2.02 times chance. We also introduce head-scoped client-level DP, which protects the classification head and alone reduces the achievable $\\varepsilon$ by 200 times at a matched round budget; combined with fewer communication rounds it reaches $\\varepsilon\\!\\approx\\!10.4$ with utility not statistically distinguishable from non-private training.",
+        "paper_url": "http://arxiv.org/abs/2611.17944v1",
+        "published": "2026-11-13T09:31:03Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文直接涉及 EEG 与脑状态分类，和用户的 EEG/脑机接口兴趣有明确交集；但其核心是联邦类增量学习与差分隐私，摘要未提供运动想象分类、Transformer 或跨被试迁移学习的证据。深度学习也仅在方法层面间接相关，未明确说明模型架构，因此只能算邻近方向相关。",
+        "summary": "论文研究小规模客户端联邦学习下的差分隐私 EEG 类增量学习，将公开 EEG 数据集与自建四通道 MUSE 2 数据组成 5 客户端联邦。作者提出 FedEEG，结合突触智能巩固与滞后自适应 FedProx，并声称相对 FedAvg、FedProx 和联邦无遗忘基线减少灾难性遗忘；设备端平衡批回放进一步降低平均遗忘 56.7%。论文还提出 head-scoped 客户端级差分隐私，在匹配轮次预算下降低可达 ε，并与更少通信轮次结合达到约 10.4 的 ε，同时效用与非隐私训练在统计上不可区分。",
+        "recommended": false
+      }
+    },
+    "a8afd2b1ebf52af5f9cffdf5c89ac6d11415e10acb456fd62ff740a16ffe636a": {
+      "scored_at": "2026-11-29T05:59:17.738659+00:00",
+      "paper": {
+        "paper_title": "A Compact xDAWN-Guided Spatio-Temporal Network with Filter-Bank Convolution for P300 Detection",
+        "paper_abstract": "P300-based brain-computer interfaces (BCIs) enable communication by decoding stimulus-evoked EEG responses into character selections without requiring voluntary motor output. Reliable P300 detection remains difficult because of low response amplitude and signal-to-noise ratio, while practical spellers require accurate character selection with few stimulus repetitions and low computational cost. We propose a compact deep learning architecture that combines xDAWN spatial filtering for event-related potential enhancement and dimensionality reduction, a fixed frequency-selective filter bank, and convolutional feature learning for spatio-temporal EEG decoding. Depthwise-separable convolutions and progressive average pooling reduce computational complexity while retaining discriminative temporal information. The resulting target/non-target classifier contains only 5,100 trainable parameters. We evaluated the model on two public benchmarks, BCI Competition II Dataset IIb and BCI Competition III Dataset II, and compared it with established P300 decoding methods across different numbers of stimulus repetitions. The model achieved an information transfer rate of 17.8 bits/min with two repetitions on BCI Competition III and 40.5 bits/min on BCI Competition II, demonstrating a favorable accuracy-speed trade-off. These results suggest that combining domain-informed spatial and spectral priors with compact neural networks can support efficient P300 decoding for EEG-based BCI communication.",
+        "paper_url": "http://arxiv.org/abs/2611.17101v1",
+        "published": "2026-11-12T17:00:30Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "论文属于EEG脑机接口与深度学习解码，和用户的EEG、BCI、深度学习兴趣直接相关，可作为P300解码与轻量CNN架构的参考。但论文任务为P300检测而非运动想象分类，且摘要未涉及Transformer或跨被试迁移学习，因此与这些核心方向匹配不足。",
+        "summary": "论文提出一种紧凑的深度学习架构，将xDAWN空间滤波、固定滤波器组和卷积特征学习结合用于P300检测，并通过深度可分离卷积与渐进平均池化降低计算复杂度。模型仅含5,100个可训练参数，在BCI Competition II Dataset IIb和BCI Competition III Dataset II两个公开基准上评估。结果显示在两次刺激重复下分别达到40.5 bits/min和17.8 bits/min的信息传输率，表明其在准确率与速度之间具有较好权衡。",
+        "recommended": true
+      }
+    },
+    "283ef8ea00e34ea9821235bb27ab4ccff5362f1ec6b9e95f7703980ff326943a": {
+      "scored_at": "2026-11-29T05:59:23.604634+00:00",
+      "paper": {
+        "paper_title": "A Dual-Branch Graph and Convolutional Network for Interpretable Movement EEG Classification",
+        "paper_abstract": "Decoding upper-limb movements from scalp electroencephalography (EEG) is an important problem for brain-computer interfaces (BCIs), but many deep learning models provide limited insight into the brain regions underlying their predictions. We propose a two-branch architecture that combines an LGGNet-inspired local-global graph branch with an EEGNet-style convolutional branch for movement-versus-rest classification. The graph branch groups 61 EEG electrodes into anatomically informed regions and learns their spatial relationships, providing a direct representation of the regions emphasized by the model. We evaluate the proposed architecture using leave-one-subject-out cross-validation on the Ofner upper-limb movement dataset. The model achieves a mean F1-score of 0.74 +/- 0.06 across subjects. Beyond classification performance, we analyze the learned graph structure to identify the regions with the strongest connectivity. Across all held-out subjects, the highest connectivity is consistently observed in the Parietal Left Low region, corresponding to electrodes P1 and P3. This region is opposite to the performed right-arm movements and lies within the posterior parietal area previously associated with upper-limb movement processing. These results show that incorporating a region-based graph into the decoder can provide an anatomically interpretable representation while maintaining effective movement classification, offering a practical approach toward more transparent EEG-based BCIs.",
+        "paper_url": "http://arxiv.org/abs/2611.16609v1",
+        "published": "2026-11-12T10:47:37Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 84,
+        "reason": "该论文与EEG、脑机接口和深度学习高度相关，使用图网络与卷积网络进行运动相关EEG分类，并采用留一被试交叉验证，与跨被试评估有明确关联。摘要未涉及Transformer，也未明确属于运动想象分类或跨被试迁移学习方法；其任务表述为运动与静息分类。整体对EEG解码和可解释BCI研究有较高参考价值。",
+        "summary": "论文提出一种双分支架构，结合受LGGNet启发的局部-全局图分支和EEGNet风格卷积分支，用于运动与静息EEG分类。在Ofner上肢运动数据集上采用留一被试交叉验证，平均F1为0.74±0.06。作者还分析学习到的图结构，发现所有留出被试中Parietal Left Low区域连接最强，对应电极P1和P3，并讨论其与右臂运动对侧及后顶叶区域的关联。",
+        "recommended": true
+      }
+    },
+    "0de23f855a18e1a1977e62093af0fc6cd171821ac3cc62d85c0e434dd2df0d4a": {
+      "scored_at": "2026-11-29T05:59:28.164137+00:00",
+      "paper": {
+        "paper_title": "Alignment De-Identifies Without Aligning: A Congruence-Invariant Relational Gap in Cross-Subject Neural Representations",
+        "paper_abstract": "In brain-computer interfaces, inter-subject variability remains a major challenge that limits decoding performance across users. Subject-wise alignment is widely used to improve cross-subject transfer of neural decoders, yet it is typically evaluated only through decoding accuracy, which cannot determine whether aligned representations share greater task-related structure. We therefore distinguish two questions that accuracy conflates: whether alignment removes subject-specific information and whether it makes the relational organization of task conditions more similar across individuals. Using three motor imagery-EEG cohorts, trials are represented as covariance matrices and aligned by recentering each subject's mean covariance to a common reference. Subject-specific information is quantified with a subject-identification probe, whereas relational structure is assessed using representational dissimilarity matrices (RDMs) computed from condition means with the affine-invariant Riemannian distance. We show that recentering leaves this distance, and therefore the resulting RDMs, unchanged. Consistent with this result, recentering reduces subject identification accuracy from 0.96 to chance level across all cohorts, while altering RDMs only at numerical precision. Cross-subject agreement in relational structure is significantly above zero but below the estimator's lower noise ceiling. Introducing an explicit similarity regularizer during training also fails to increase held-out agreement: the apparent reduction in between-subject differences is explained by a decline in the reliability ceiling rather than improved alignment. These findings show that eliminating subject identity is not equivalent to aligning relational geometry. More broadly, alignment claims must be interpreted relative to the invariances of both the distance and the statistic used to evaluate them.",
+        "paper_url": "http://arxiv.org/abs/2611.15204v1",
+        "published": "2026-11-11T08:59:54Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 88,
+        "reason": "论文直接涉及EEG、运动想象范式以及跨被试迁移/对齐问题，与用户核心研究方向高度匹配。摘要讨论了跨被试解码中的主体对齐评估，但未具体涉及Transformer或深度学习分类模型结构，因此这些兴趣点证据不足。",
+        "summary": "论文研究脑机接口中跨被试变异性问题，使用三个运动想象EEG队列，将试次表示为协方差矩阵并通过重中心化进行主体对齐。作者用主体识别探针衡量主体特异信息，用基于条件均值和Riemannian距离的RDM衡量关系结构。结果显示重中心化可将主体识别准确率降至随机水平，但几乎不改变RDM，说明去除主体身份不等于对齐任务条件的关系几何。训练中加入相似性正则化也未提高留出集一致性，表观改善可由可靠性上限下降解释。",
+        "recommended": true
+      }
+    },
+    "9182e97cb8a37aa7cfc00095c702a902d494412c0b7a56c1df7aff2f728d496d": {
+      "scored_at": "2026-11-29T05:59:32.810947+00:00",
+      "paper": {
+        "paper_title": "Mind-wandering preserves word-level coupling while disrupting comprehension",
+        "paper_abstract": "Readers can move their eyes through a page but retain little of its meaning when their minds wander. We tested whether word properties still guide their eyes during these lapses. We analyzed public eye-tracking and electroencephalography (EEG) data from 44 adults who read articles. They marked the text read during each lapse they noticed. We linked these spans to the sentences needed for later comprehension questions. Word frequency, length and surprisal still predicted which words readers skipped and how long they looked at them. Compared with on-task reading, these effects met equivalence bounds of $\\pm$10% for skipping and $\\pm$20% for gaze duration. Readers spent 14.6% longer on words during lapses. Yet readers answered less accurately when lapses covered sentences needed for a later question. The adjusted difference was 25.7 percentage points for lapses covering all versus none of these sentences. The fixation-related EEG response was 42.7% smaller during lapses. At left posterior-lateral sensor P7, the median increase in alpha power was 10.0%. Occipital sensor Oz showed no reliable increase. These results suggest that word properties can guide the eyes while readers fail to form or retain a useful representation of the text.",
+        "paper_url": "http://arxiv.org/abs/2611.14814v1",
+        "published": "2026-11-10T22:57:21Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 25,
+        "reason": "论文使用EEG数据，与研究兴趣中的EEG有通用方法层面的关联，但未涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习。其核心是阅读走神期间的词汇属性与眼动/EEG关系，与用户的核心任务匹配度较低。",
+        "summary": "研究利用44名成人阅读时的公开眼动和EEG数据，分析走神期间词汇频率、长度和 surprisal 是否仍影响跳读与注视时长。结果显示这些词汇效应在走神时仍接近在线阅读的等效范围，但走神时注视时间延长14.6%，且覆盖理解题相关句子时答题准确率调整差异为25.7个百分点。走神期间 fixation-related EEG 响应缩小42.7%，左侧后外侧传感器P7的alpha功率中位数增加10.0%，而枕区Oz无可靠增加。作者据此认为走神时词汇属性仍可引导眼动，但读者未能形成或保留有用的文本表征。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -752,12 +912,18 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:27ce67c3f3b6be90604a53dddc7b66403ab1af7265cf416a29d01b40ebf75b1e": "2026-11-28T06:40:02.266756+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e49e7fad4b1183cc9508a726753dde412d11305914bb6ff611e5de37467aa799": "2026-11-28T06:40:02.266756+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:780c86416bdf2fbac12c74b197014b8989ae198d25c0fb01c9da78bffaf01691": "2026-11-28T06:40:02.266756+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1e38249feef1ad063173115618948276b3a49a7c87311cb086e9fae87c862952": "2026-11-28T06:40:02.266756+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1e38249feef1ad063173115618948276b3a49a7c87311cb086e9fae87c862952": "2026-11-28T06:40:02.266756+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:0de23f855a18e1a1977e62093af0fc6cd171821ac3cc62d85c0e434dd2df0d4a": "2026-11-29T05:59:36.091613+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:283ef8ea00e34ea9821235bb27ab4ccff5362f1ec6b9e95f7703980ff326943a": "2026-11-29T05:59:36.091613+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:cc6723f239c7070421eaca88da5fc9a9a4cc89a048fb4e9e2da7d5425beb3308": "2026-11-29T05:59:36.091613+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:98ad1b8c189bab8f80b5da65d61ff8f8840254a8043c7ee9553ed711c0e7999f": "2026-11-29T05:59:36.091613+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:22e8c4d87952fdc8681d54cbb5cf7f0429ce5eaeffee30a04e08869be9f5a0ec": "2026-11-29T05:59:36.091613+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-26": "2026-11-26T07:10:46.415572+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-27": "2026-11-27T07:07:52.697038+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-28": "2026-11-28T06:40:02.266756+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-28": "2026-11-28T06:40:02.266756+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-29": "2026-11-29T05:59:36.091613+00:00"
   }
 }
