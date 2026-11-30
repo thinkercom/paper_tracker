@@ -890,6 +890,166 @@
         "summary": "研究利用44名成人阅读时的公开眼动和EEG数据，分析走神期间词汇频率、长度和 surprisal 是否仍影响跳读与注视时长。结果显示这些词汇效应在走神时仍接近在线阅读的等效范围，但走神时注视时间延长14.6%，且覆盖理解题相关句子时答题准确率调整差异为25.7个百分点。走神期间 fixation-related EEG 响应缩小42.7%，左侧后外侧传感器P7的alpha功率中位数增加10.0%，而枕区Oz无可靠增加。作者据此认为走神时词汇属性仍可引导眼动，但读者未能形成或保留有用的文本表征。",
         "recommended": false
       }
+    },
+    "d55eb9384f09dad07d17a24c9c5f35a1784c66349be51ca55e8cd5e6900565cc": {
+      "scored_at": "2026-11-30T06:39:58.706577+00:00",
+      "paper": {
+        "paper_title": "Temporal shortcuts confound non-invasive auditory language decoding and motivate shortcut-free evaluation",
+        "paper_abstract": "Non-invasive neural decoding of perceived speech could enable scalable brain-computer interfaces, but its evaluation often relies on temporal information unavailable during practical decoding. Here we identify three temporal shortcuts in electroencephalography (EEG)- and magnetoencephalography (MEG)-based word retrieval and sentence decoding. Ground-truth word onsets reveal word duration through overlaps between adjacent input windows; variable-length sequences expose sentence word count; and absolute positional encoding reveals sentence duration. With the word-duration shortcut, Gaussian-noise inputs achieved a balanced top-10 accuracy of 63.2%, closely matching the 63.7% obtained from brain recordings. Gaussian-noise inputs likewise matched brain-input performance when sentence word count was available as a shortcut. With the sentence-duration shortcut, Gaussian-noise inputs yielded a phoneme error rate of 0.244, lower than the 0.362 obtained with brain recordings. These findings indicate that high decoding scores can be driven by temporal information embedded in input construction, independently of the recorded brain activity. We therefore introduce a temporal shortcut-free evaluation protocol based on frame-level word windows, fixed numbers of word embeddings and fixed-duration sentence segments, providing a fairer basis for comparing non-invasive decoders and assessing whether their performance reflects mappings between brain activity and language.",
+        "paper_url": "http://arxiv.org/abs/2611.37568v1",
+        "published": "2026-11-27T14:56:16Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 62,
+        "reason": "论文与EEG和脑机接口中的神经解码及评测方法相关，尤其涉及非侵入式语言解码中的时间捷径与公平评估；但未涉及运动想象分类、Transformer架构或跨被试迁移学习，这些核心兴趣缺乏证据支持。因此属于EEG/BCI邻近方向的方法学参考，而非直接匹配用户的核心任务。",
+        "summary": "论文指出基于EEG和MEG的词语检索与句子解码评测中存在三种时间捷径：相邻输入窗口重叠泄露词时长、变长序列暴露句子词数、绝对位置编码暴露句子时长。使用高斯噪声输入时，在词时长或词数捷径下可达到与脑记录相近的性能，句子时长捷径下甚至获得更低的音素错误率。作者据此提出基于帧级词窗口、固定词嵌入数量和固定时长句子片段的无时间捷径评估协议，以更公平地比较非侵入式解码器。",
+        "recommended": false
+      }
+    },
+    "dae868df5feae9458e16af5c416ad7a070425e38ccdb3ad60dcb62c8073fce48": {
+      "scored_at": "2026-11-30T06:40:04.359418+00:00",
+      "paper": {
+        "paper_title": "Promises & Perils of EEG Foundation Models: On the Role of Pretraining",
+        "paper_abstract": "Foundation models for electroencephalography (EEG) typically rely on masked prediction, with the promise that pretraining on large unlabeled collections yields general-purpose representations. Yet published evaluations rarely isolate what pretraining itself contributes, leaving open whether reported gains come from representations learned from unlabeled EEG or from the encoder and adaptation protocol. We ask what pretraining contributes, whether its benefits are task-dependent, and whether the pretext task is aligned with all downstream tasks or only with some. Across 23 published encoder configurations and 34 datasets, evaluated with frozen weights, we find that pretraining gains are uneven: substantial for sleep staging and clinical EEG, but small or absent for motor imagery and event-related potentials, and almost entirely diminished once classifiers also receive handcrafted spectral and covariance features. To understand why, we pretrain encoders on transformed EEG that preserves only selected statistics of the original signals. Transformations retaining spectra and cross-spectra alone reproduce the benefits of original EEG pretraining, and published encoders keep their gains when they read such signals; yet the same transformation substantially impairs supervised motor-imagery and ERP decoding. Finally, adding a supervised term to reconstruction shows these representations to be learnable from the same data at negligible cost to the pretext objective; but removing supervision erodes most of the acquired decoding gains with little change in reconstruction loss. In the configurations studied, good reconstruction therefore does not assure the acquisition or retention of representations useful for motor-imagery and ERP decoding. These findings highlight objective-task alignment as a central challenge for EEG pretraining, motivating objectives better aligned with downstream tasks.",
+        "paper_url": "http://arxiv.org/abs/2611.37346v1",
+        "published": "2026-11-27T12:20:31Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 82,
+        "reason": "论文直接研究EEG基础模型的预训练作用，并明确评估运动想象分类这一核心兴趣；同时涉及深度学习表示学习和预训练迁移，与用户方向高度相关。但摘要未提及Transformer架构，也未具体研究跨被试迁移学习，因此这些兴趣缺乏直接证据支持。",
+        "summary": "论文考察EEG基础模型中预训练本身带来什么收益、收益是否依赖任务，以及预训练目标与下游任务是否对齐。作者在23种编码器配置和34个数据集上以冻结权重评估，发现预训练对睡眠分期和临床EEG收益明显，对运动想象和事件相关电位收益很小或没有。进一步实验表明，仅保留频谱和交叉谱统计的变换可复现原始EEG预训练的收益，但这种变换会显著损害监督式运动想象和ERP解码。加入监督项可在几乎不影响重建目标的情况下学到有用表示，而移除监督会削弱解码收益但重建损失变化很小。",
+        "recommended": true
+      }
+    },
+    "babf88f6e70cb17a1a758eb89f672460cf3f2458efd5a3c00ef023572dada96b": {
+      "scored_at": "2026-11-30T06:40:08.675019+00:00",
+      "paper": {
+        "paper_title": "EEG-Based Biometric verification in Epilepsy: A Baseline Evaluation Across Multiple Stimulus Conditions",
+        "paper_abstract": "Electroencephalography (EEG)-based biometrics provide a promising approach for identity verification, but the influence of epilepsy on verification performance remains insufficiently investigated. This study systematically evaluates EEG-based biometric verification in healthy participants and participants with epilepsy using a balanced database comprising 60 participants (30 healthy and 30 with epilepsy), yielding 207,360 channel-wise, non-overlapping 10-s EEG segments. Thirty-two-channel interictal EEG was recorded across diverse stimulation conditions. To examine whether epilepsy-related spectral variations influence EEG-based verification, log-absolute power features were extracted from five canonical frequency bands and evaluated using two conventional machine-learning and two deep-learning methods. A progressive evaluation framework introduced increasing mismatch between the enrolment and probe data across stimulus conditions and data-collection protocols (DCP). Performance was evaluated using EER and GMR at FMRs of 0.01\\% and 0.1\\%, together with condition-level statistical comparisons and participant-cluster bootstrap inference. Across both cohorts, verification performance decreased as the mismatch between enrolment and probe conditions increased, while BiLSTM demonstrated the greatest overall robustness across all three experimental settings.",
+        "paper_url": "http://arxiv.org/abs/2611.37304v1",
+        "published": "2026-11-27T11:34:38Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 50,
+        "reason": "论文涉及EEG和深度学习（BiLSTM），与用户研究兴趣中的EEG和深度学习有间接关联；但核心任务是生物特征验证而非运动想象分类或脑机接口，摘要未涉及Transformer或跨被试迁移学习，因此与核心方向匹配度有限。",
+        "summary": "该研究评估了癫痫对基于EEG的生物特征验证性能的影响，使用60名参与者（30名健康、30名癫痫）的32通道静息态EEG数据，提取五个频段的对数绝对功率特征，并用两种传统机器学习和两种深度学习方法进行比较。研究通过渐进式评估框架考察刺激条件和数据采集协议之间的失配程度，采用EER和GMR等指标。结果表明，随着注册与测试条件失配增加，验证性能下降，而BiLSTM在三种实验设置中表现出最强的鲁棒性。",
+        "recommended": false
+      }
+    },
+    "28703c356039f569b8955e1dfcd304a62bb3edda6322cdce9973c91db8d489b8": {
+      "scored_at": "2026-11-30T06:40:14.007782+00:00",
+      "paper": {
+        "paper_title": "What Should EEG Be Aligned To? Brain-Grounded Visual Targets for EEG-to-Image Retrieval",
+        "paper_abstract": "Decoding images from EEG provides a window into human visual perception. Existing approaches commonly align EEG with features from pretrained vision models. However, these models are optimized for machine-oriented objectives, and their representations may not be optimal targets for EEG decoding. A comparison across eight vision models shows that decodability declines toward the final layers, where the machine-oriented objective acts most directly. Moreover, handcrafted descriptors, including Gabor filters, HOG, and color histograms, surprisingly achieve 76.4% top-1 accuracy in 200-way within-subject retrieval, showing that simple visual properties can support strong EEG decoding. Building on these observations, we propose ReTarget, a dual-branch framework that combines explicit visual priors with EEG-guided visual adaptation. The explicit branch aligns EEG with handcrafted descriptors, while the adaptation branch uses fixed EEG representations as anchors to adapt a deep vision encoder. On THINGS-EEG, ReTarget achieves 94.77% within-subject top-1 accuracy. Further analyses show that the gains from combining the two branches arise from complementary visual targets rather than more models, highlighting the importance of selecting and adapting visual representations for EEG decoding.",
+        "paper_url": "http://arxiv.org/abs/2611.36960v1",
+        "published": "2026-11-27T06:24:08Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG解码和深度学习，与用户兴趣中的EEG、深度学习有交集；但核心任务是EEG-to-image检索（视觉解码），并非用户重点关注的运动想象分类，摘要也未涉及Transformer或跨被试迁移学习。匹配度限于通用EEG信号处理与深度学习对齐方法，缺乏对核心研究方向的直接证据。",
+        "summary": "论文探讨EEG-to-image检索中应将EEG对齐到何种视觉目标，发现预训练视觉模型最终层特征可解码性下降，而手工描述符（Gabor、HOG、颜色直方图）在200路被试内检索中达到76.4% top-1准确率。提出ReTarget双分支框架，显式分支对齐手工描述符，适应分支以固定EEG表示为锚点调整深度视觉编码器。在THINGS-EEG上取得94.77%被试内top-1准确率，并指出两分支增益来自互补视觉目标而非模型数量。",
+        "recommended": false
+      }
+    },
+    "2d240e9e779242cbd02d6f8bc1d3489d3283946c114e6ef8aaa77f45cb1adaf5": {
+      "scored_at": "2026-11-30T06:40:18.281966+00:00",
+      "paper": {
+        "paper_title": "Benchmarking EEG Foundation Models for Decoding Alzheimer's Disease-Relevant Neural Dynamics",
+        "paper_abstract": "Early detection and measurement of Alzheimer's disease (AD) has the potential to delay disease progression, yet existing fluid-based and imaging diagnostic and monitoring approaches are often costly and typically used only after clinical symptoms appear. Electroencephalography (EEG) offers a low-cost, non-invasive and portable alternative, but substantial inter-subject variability has limited its potential as a practical screening tool. EEG foundation models (EEG-FMs), pre-trained on large-scale unlabeled datasets, offer the prospect of learning representations that generalize across individuals. However, their effectiveness on AD-related tasks remains largely unexplored. In this work, we benchmark six state-of-the-art EEG-FMs against a deep learning model trained from scratch. Using a minimal preprocessing pipeline and subject-independent cross-validation, we evaluate model performance across four levels of difficulty: basic brain states (eyes open/closed), AD detection (classification between AD and control), AD-relevant cognitive task dynamics (executive function, attention and short-term/working memory) and subtle pre-symptomatic genetic risk associated with the ApoE-ε4 allele. We consider both full fine-tuning and head-only settings. Several EEG-FMs recover brain states and working-memory load, demonstrating strong transferability. Several models also retain these representations under head-only training. In contrast, prediction of genetic risk remains at chance level across all evaluated models. These findings establish that EEG-FMs can capture AD-relevant functional and pathological signals across unseen individuals and support their further evaluation as scalable biomarkers of AD diagnosis and disease progression in early-stage AD trials.",
+        "paper_url": "http://arxiv.org/abs/2611.36759v1",
+        "published": "2026-11-27T01:00:10Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "论文聚焦 EEG 基础模型、深度学习与跨被试泛化评估，采用被试独立交叉验证，与用户的 EEG、深度学习和跨被试迁移学习兴趣高度相关。摘要未涉及运动想象分类或脑机接口范式，Transformer 架构也未在摘要中明确说明，因此这些方向缺乏直接证据。",
+        "summary": "该研究在阿尔茨海默病相关任务上基准测试六种 EEG 基础模型，并与从头训练的深度学习模型比较。评估涵盖睁眼/闭眼状态、AD 检测、AD 相关认知任务动态以及 ApoE-ε4 遗传风险，采用最小预处理和被试独立交叉验证，并比较全量微调与仅头部训练。部分模型能恢复脑状态和工作记忆负荷并展现迁移性，但遗传风险预测在所有模型中接近随机水平。",
+        "recommended": true
+      }
+    },
+    "e99472a85a28649e3494d748832ca4832d9815f83c81481acffc013a7237d7a9": {
+      "scored_at": "2026-11-30T06:40:22.220566+00:00",
+      "paper": {
+        "paper_title": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex",
+        "paper_abstract": "Task-optimized neural networks are the leading in-silico models of sensory cortex, yet the field lacks a unified understanding of which modeling choices drive improved brain alignment. Prior NeuroAI work is fragmented across datasets and modalities, making it difficult to determine robust scaling trends. Here, we systematically investigate the scaling laws of model-to-brain alignment across 8 neural datasets (spanning electrophysiology, fMRI, EEG, and MEG) and over 600 models with diverse architectures and pretraining configurations. We report three scaling trends: (1) Pretraining saturation: Alignment improves with pretraining compute and data scale but saturates across all recording modalities. (2) Complementary fine-tuning: Hybrid task & neural data optimization yields consistent improvements in alignment that generalize across datasets and modalities. (3) Mapping scaling: Increasing the number of neural samples to fit model-to-brain mappings yields log-linear gains with the largest impact on alignment. Finally, we propose a novel subject-shared cross-attention mapping which drastically reduces parameter count and improves alignment. Taken together, these results establish multimodal scaling laws that guide resource allocation for next-generation brain models.",
+        "paper_url": "http://arxiv.org/abs/2611.36740v1",
+        "published": "2026-11-27T00:15:07Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG模态以及subject-shared cross-attention映射，与跨被试迁移学习和深度模型有一定间接关联；但其核心是视觉皮层模型与大脑表征的对齐及缩放规律，并未涉及脑机接口、运动想象分类或跨被试EEG分类任务。因此只能作为邻近领域的方法参考，缺少对核心BCI任务的直接证据。",
+        "summary": "该研究系统考察任务优化神经网络与大脑对齐的缩放规律，覆盖8个神经数据集（包括电生理、fMRI、EEG和MEG）及600多个模型。作者报告了三类趋势：预训练随计算和数据规模提升但对齐饱和；任务与神经数据混合微调带来跨数据集和模态的稳定增益；增加用于拟合模型到大脑映射的神经样本数呈对数线性收益。最后提出一种subject-shared cross-attention映射，声称可大幅减少参数量并改善对齐。",
+        "recommended": false
+      }
+    },
+    "d76fb74f748dcb60a5d06e38ec17fa65a8b041fcb1a0b4bc0dd80365068556b0": {
+      "scored_at": "2026-11-30T06:40:26.608177+00:00",
+      "paper": {
+        "paper_title": "When Should a Wearable Camera Record? EEG-Guided Context Capture Driven by a Sustained Brain State",
+        "paper_abstract": "Selective recording can reduce the amount of wearable-camera footage a user must store and review. We use a sustained task-versus-rest state estimated from electroencephalography as a recording trigger and measure how smoothing the score changes which footage the camera would retain. In offline replay, a per-person band-power model produces a continuous score, and a three-second persistence rule requests fixed ten-second clips. Across 45 held-out working-memory blocks from fifteen sessions and five people, exponential smoothing with a one-second half-life raised the probability of ranking a task window above a rest window from 76.6% to 79.8%. It reduced requested footage by 23% and retained at least five seconds of every task block. Total retained task time fell from 902 to 697 seconds. In 51 separate surprise-task recordings, an eight-electrode scalp-layout proxy achieved 82% ranking performance, compared with 84% for the full montage and 61-65% for eyeglass positions. The montage comparison informs electrode placement for surprise detection. The replay shows why recording policies should be evaluated in seconds of footage as well as by score discrimination.",
+        "paper_url": "http://arxiv.org/abs/2611.36522v1",
+        "published": "2026-11-26T18:28:43Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 40,
+        "reason": "论文仅与“EEG”这一通用方向相关，涉及基于脑电的持续任务/静息状态估计与可穿戴相机录制触发；没有证据支持运动想象分类、脑机接口范式、深度学习/Transformer 或跨被试迁移学习等核心兴趣。其方法为逐人带功率模型与平滑策略，与用户关注的运动想象解码和迁移学习关联较弱。",
+        "summary": "论文研究用脑电估计的持续任务—静息状态作为可穿戴相机录制触发，并考察分数平滑如何影响保留的视频片段。离线回放中，逐人带功率模型产生连续分数，三秒持续规则请求固定十秒片段；指数平滑将任务窗口排在静息窗口之上的概率从76.6%提高到79.8%，请求 footage 减少23%，但保留任务总时长从902秒降到697秒。另有51段惊喜任务记录显示，八电极头皮布局代理的排序性能为82%，全 montage 为84%，眼镜位置为61–65%。",
+        "recommended": false
+      }
+    },
+    "d35f93587cf933ebb1d1c81052450953084a8bedb6ddaad947bc37619fdf32a0": {
+      "scored_at": "2026-11-30T06:40:32.246340+00:00",
+      "paper": {
+        "paper_title": "Beyond Hierarchical Alignment: Distilling Teacher Diversity for Brain Visual Decoding",
+        "paper_abstract": "Brain decoding typically aligns neural recordings with features from a pretrained vision model. To enrich this target, prior work aligns brain signals to multiple layers of a model, mirroring the visual hierarchy, or fuses features from several models. Both, however, distill into a single target space, whose similarity geometry need not retain the complementary structure that each teacher captures. We introduce BHA (Beyond Hierarchical Alignment) to learn shared brain-visual alignment while composing predictions across distinct visual spaces. BHA jointly learns the brain encoder and the fused visual target, allowing visual supervision to adapt to brain signals. To retain each teacher's structure, teacher-specific readouts additionally predict each teacher's own space. Learned weights compose their matching scores with the shared score, allowing complementary notions of visual similarity to contribute to retrieval. The same brain representation also drives reconstruction through semantic and spatial adapters into a pretrained generator. BHA improves within-subject retrieval on EEG and MEG, with gains persisting under reduced EEG training data. To examine what distinct visual spaces contribute, we analyze the learned representations and their matching behavior. Experts can assign opposing contributions to the same image regions, while learned model neurons exhibit semantic selectivity. These findings suggest that shared alignment can support distinct visual matching functions that can be composed for brain decoding.",
+        "paper_url": "http://arxiv.org/abs/2611.36444v1",
+        "published": "2026-11-26T17:33:55Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG与深度学习，与用户兴趣中的EEG和深度学习有通用方法层面的关联；但核心任务是脑视觉解码/检索与重建，未涉及运动想象分类、跨被试迁移学习或Transformer，脑机接口关联也较间接。",
+        "summary": "该论文提出BHA方法，在脑解码中将脑信号与多个视觉教师空间对齐，联合学习脑编码器和融合视觉目标，并通过教师特定读出保留各教师结构。方法在EEG和MEG的受试者内检索上取得提升，且在减少EEG训练数据时仍有增益，并分析了不同视觉空间对匹配行为的贡献。",
+        "recommended": false
+      }
+    },
+    "7a1382d48e6be291a67259ade64adbc1fb1940f700c6439e93df1034d470a017": {
+      "scored_at": "2026-11-30T06:40:37.857412+00:00",
+      "paper": {
+        "paper_title": "Explaining Deep EEG Emotion Classifiers with Central Counterfactuals",
+        "paper_abstract": "Counterfactual explanations of electroencephalography (EEG) deep learning models may provide actionable insights for downstream applications. However, they can be incompatible with target-class distributions and may produce unrealistic EEG patterns. We propose a framework for generating counterfactual explanations under distributional and physiological constraints. A joint variational classifier-decoder combines affect prediction and EEG reconstruction with adversarial regularization to reduce subject-specific information. The counterfactual objective combines target-class prediction loss, class-conditional density regularization, proximity penalties in latent and reconstructed feature spaces, and physiological constraints on decoded EEG. Typicality optimization aims to generate counterfactual explanations central to the learned target-class distribution in latent space and express the corresponding changes in interpretable EEG frequency-band features. On DREAMER, we averaged ten window probabilities per trial. In leave-one-subject-out evaluation, EEG reconstruction achieved $R^2\\simeq0.47$ and trial-level recognition of self-reported emotion was above chance. For eligible, correctly classified trials, we decoded counterfactuals and re-encoded the resulting EEG windows. Full counterfactual optimization (CFO) combined typicality regularization with additional refinement and achieved decoded target-class validity of 67.3% for arousal and 88.8% for valence, versus 24.4% and 48.6% for base CFO. At the 10th-percentile Gaussian discrepancy cutoff for source target-class recordings, full CFO achieved acceptance rates of 40.1% for arousal and 58.4% for valence. Our counterfactual explanations revealed that both models were sensitive to EEG window edges. Edits confined to the first and last 250 ms of each six-second window preserved all 202 tested prediction flips across valence and arousal.",
+        "paper_url": "http://arxiv.org/abs/2611.35421v1",
+        "published": "2026-11-26T02:13:38Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "该论文涉及EEG深度学习分类、跨被试评估（留一被试）以及减少被试特异信息的对抗正则，与EEG深度学习和跨被试迁移学习有一定间接关联。但研究对象是情绪分类而非运动想象分类，也未涉及脑机接口任务或Transformer，缺乏对核心任务的直接证据。",
+        "summary": "论文提出一个在分布和生理约束下为EEG深度学习模型生成反事实解释的框架。该框架用联合变分分类器-解码器结合情感预测与EEG重建，并通过对抗正则减少被试特异信息；反事实目标结合目标类预测损失、类条件密度正则、潜在与重建特征空间的邻近惩罚及解码EEG的生理约束。在DREAMER上采用逐试次窗口概率平均和留一被试评估，报告EEG重建R²约0.47，并在合格且正确分类试次上评估反事实解码的有效性与接受率。结果还表明模型对EEG窗口边缘敏感，仅编辑每个6秒窗口首尾250 ms即可保持全部202个测试的预测翻转。",
+        "recommended": false
+      }
+    },
+    "c0b61ebc8393d8c0bcaf3a38654b9cb9dda0fd2e5372c22533998e10afd35e11": {
+      "scored_at": "2026-11-30T06:40:42.603449+00:00",
+      "paper": {
+        "paper_title": "ScaleBrain: A Scale-Consistent Framework for EEG Foundation Models",
+        "paper_abstract": "Foundation models pre-trained on large unlabeled electroencephalography (EEG) corpora have emerged as a transformative paradigm for Brain-Computer Interface (BCI) applications. Recent EEG foundation models have shown that multi-scale representations derived from fixed-length patches can improve EEG representation learning. Existing frameworks commonly construct temporal scales through feature-level operations. However, these operations leave the correspondence between learned features and scale-specific characteristics of the original EEG signals implicit. Moreover, when the self-supervised objective is not aligned with the multi-scale input representations, information at some temporal scales may receive insufficient supervision during pre-training. In light of this, we propose ScaleBrain, a scale-consistent pre-training framework that explicitly coordinates multi-scale representations of EEG from both the model input and optimization objective sides. Specifically, ScaleBrain introduces multi-scale EEG tokenization to represent the same EEG segment through analysis windows with different temporal spans and shared temporal anchors, and pairs these representations with scale-specific reconstruction to align with the multi-scale input structure and provide supervision across temporal resolutions during self-supervised learning. We further develop an axial spatio-temporal attention mechanism to contextualize the fused multi-scale representation along spatial and temporal dimensions. Extensive evaluations on six public BCI benchmarks against 12 representative baselines show that ScaleBrain achieves the highest mean Balanced Accuracy on five datasets and ranks third on the remaining one, with only 5.0M parameters, demonstrating strong performance and favorable parameter efficiency.",
+        "paper_url": "http://arxiv.org/abs/2611.14035v1",
+        "published": "2026-11-10T13:03:41Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 84,
+        "reason": "论文聚焦EEG基础模型与BCI应用，涉及深度学习、自监督预训练和多尺度表示，并采用时空注意力机制，与EEG、脑机接口、深度学习及Transformer相关兴趣高度匹配。摘要未明确涉及运动想象分类或跨被试迁移学习，因此这两项兴趣缺乏直接证据支持。",
+        "summary": "论文提出ScaleBrain，一个尺度一致的EEG预训练框架，通过多尺度EEG tokenization和尺度特定重建，使模型输入与自监督目标在多时间尺度上对齐。该框架还引入轴向时空注意力机制，对融合后的多尺度表示进行空间和时间建模。在六个公开BCI基准上与12个代表性基线比较，ScaleBrain仅用5.0M参数，在五个数据集上取得最高平均平衡准确率，在剩余一个数据集上排名第三。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -917,13 +1077,19 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:283ef8ea00e34ea9821235bb27ab4ccff5362f1ec6b9e95f7703980ff326943a": "2026-11-29T05:59:36.091613+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:cc6723f239c7070421eaca88da5fc9a9a4cc89a048fb4e9e2da7d5425beb3308": "2026-11-29T05:59:36.091613+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:98ad1b8c189bab8f80b5da65d61ff8f8840254a8043c7ee9553ed711c0e7999f": "2026-11-29T05:59:36.091613+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:22e8c4d87952fdc8681d54cbb5cf7f0429ce5eaeffee30a04e08869be9f5a0ec": "2026-11-29T05:59:36.091613+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:22e8c4d87952fdc8681d54cbb5cf7f0429ce5eaeffee30a04e08869be9f5a0ec": "2026-11-29T05:59:36.091613+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c0b61ebc8393d8c0bcaf3a38654b9cb9dda0fd2e5372c22533998e10afd35e11": "2026-11-30T06:40:45.521900+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:dae868df5feae9458e16af5c416ad7a070425e38ccdb3ad60dcb62c8073fce48": "2026-11-30T06:40:45.521900+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2d240e9e779242cbd02d6f8bc1d3489d3283946c114e6ef8aaa77f45cb1adaf5": "2026-11-30T06:40:45.521900+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d55eb9384f09dad07d17a24c9c5f35a1784c66349be51ca55e8cd5e6900565cc": "2026-11-30T06:40:45.521900+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:7a1382d48e6be291a67259ade64adbc1fb1940f700c6439e93df1034d470a017": "2026-11-30T06:40:45.521900+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-26": "2026-11-26T07:10:46.415572+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-27": "2026-11-27T07:07:52.697038+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-28": "2026-11-28T06:40:02.266756+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-29": "2026-11-29T05:59:36.091613+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-29": "2026-11-29T05:59:36.091613+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-30": "2026-11-30T06:40:45.521900+00:00"
   }
 }
