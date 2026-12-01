@@ -1050,6 +1050,166 @@
         "summary": "论文提出ScaleBrain，一个尺度一致的EEG预训练框架，通过多尺度EEG tokenization和尺度特定重建，使模型输入与自监督目标在多时间尺度上对齐。该框架还引入轴向时空注意力机制，对融合后的多尺度表示进行空间和时间建模。在六个公开BCI基准上与12个代表性基线比较，ScaleBrain仅用5.0M参数，在五个数据集上取得最高平均平衡准确率，在剩余一个数据集上排名第三。",
         "recommended": true
       }
+    },
+    "2a5a2f90c3fd6c727ddf114754f57cad184872468c01f20d620e789066342ece": {
+      "scored_at": "2026-12-01T14:42:48.212678+00:00",
+      "paper": {
+        "paper_title": "EdgeWizard: Motion-Resilient EEG Wearable with On-Device Processing",
+        "paper_abstract": "Existing EEG systems struggle with degraded signal fidelity under motion and limited responsiveness due to latency and power constraints of tethered processing - limiting their use in real-world Brain-Computer Interface (BCI) applications. We present EdgeWizard, a fully integrated, motion-resilient EEG wearable that combines spring-loaded dry electrodes, a six-layer flexible PCB with a dedicated noise electrode layer, and a low-power SoC with a coarse-grained reconfigurable accelerator (CGRA). To enable efficient edge inference, we developed LPEEGNet, a 6-bit quantized, hardware-aware EEGNet variant that achieves 794x speedup and 25x memory reduction over the float32 baseline at 59.2GOPS/W. In a 15-participant IRB-approved trials, EdgeWizard achieved 95% Steady State Visual Evoked Potential (SSVEP) classification accuracy while users were walking at 3km/h, with end-to-end latency at 34.1ms and 71mW total power consumption (23 hours on a 500 mAh battery). To demonstrate the system's architectural robustness, we further validated the CGRA running LPEEGNet using the Siena Scalp EEG dataset, achieving 94.96% balanced accuracy, nearly matching the performance of the full-precision EEGNet (95.21%) across high-density, wet-electrode clinical data.",
+        "paper_url": "http://arxiv.org/abs/2611.40625v1",
+        "published": "2026-11-30T07:54:08Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "论文涉及EEG、脑机接口和深度学习，提出面向边缘推理的量化EEGNet变体，与这些核心兴趣有明确关联；但任务是SSVEP分类而非运动想象分类，摘要中也没有Transformer或跨被试迁移学习的证据，因此不能直接匹配后几项兴趣。",
+        "summary": "论文提出EdgeWizard，一种集成弹簧干电极、柔性PCB和低功耗SoC加CGRA的运动鲁棒EEG可穿戴系统。为支持边缘推理，作者开发了6比特量化的硬件感知EEGNet变体LPEEGNet，并报告相比float32基线的加速和内存降低。15名参与者试验中，系统在用户以3km/h行走时取得95%的SSVEP分类准确率，端到端延迟34.1ms、总功耗71mW。作者还用Siena Scalp EEG数据集验证CGRA运行LPEEGNet，平衡准确率为94.96%，接近全精度EEGNet的95.21%。",
+        "recommended": true
+      }
+    },
+    "c536b5fc6ae49748dd7b122b119a70c284d3c732936219424bbd226c4c0267d3": {
+      "scored_at": "2026-12-01T14:42:53.206412+00:00",
+      "paper": {
+        "paper_title": "UniEQA: Benchmarking Hierarchical EEG Understanding through a Unified Question-Answering Formulation",
+        "paper_abstract": "Understanding users' intentions and states is important for personalized and interactive Web systems. Electroencephalography (EEG) captures neural activity related to intention, cognition, and affect, offering physiological evidence that can complement language and behavioral signals. Recent EEG foundation models learn transferable representations, but their downstream application commonly uses a separate prediction head for each dataset and retains dataset-specific target spaces and protocols. Natural language question offers a shared output format, yet existing evaluations either recast dataset-specific labels through fixed prompts or confine richer question sets to short clinical EEG segments. Fine-grained comparison across EEG domains and levels of interpretation therefore remains limited. We introduce UniEQA, a question-conditioned benchmark that casts diverse EEG targets within a common question-answering framework. UniEQA integrates 14 public datasets into 1.52M traceable question--answer pairs over 575K EEG segments. It organizes six hierarchical EEG understanding task families into three signal-to-answer abstraction levels and supports both closed-ended and open-ended evaluation on a subject-disjoint benchmark split. Experiments with signal-native EEG-language models and waveform-based vision-language models reveal distinct capability profiles across tasks and answer formats, limited zero-shot performance, and substantial gains from supervised adaptation. We will release the dataset, the construction and evaluation protocols, and the baseline results after publication.",
+        "paper_url": "http://arxiv.org/abs/2611.39805v1",
+        "published": "2026-11-29T15:57:29Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 62,
+        "reason": "论文与EEG和深度学习相关，且采用subject-disjoint划分，可能对跨被试评估有间接参考价值；但摘要未涉及运动想象分类、脑机接口范式或Transformer结构，核心任务也不是跨被试迁移学习。整体属于EEG通用理解基准，与用户核心研究方向只有邻近领域关联，匹配证据不足。",
+        "summary": "论文提出UniEQA，一个以问题条件化的EEG基准，将14个公开数据集整合为152万条问答对，覆盖57.5万个EEG片段。它将六类分层EEG理解任务组织为三个信号到答案的抽象层级，并支持封闭式和开放式评估，采用subject-disjoint划分。实验比较了信号原生EEG-语言模型和基于波形的视觉-语言模型，发现不同任务与答案格式下能力表现不同、零样本性能有限，而监督适配带来明显提升。",
+        "recommended": false
+      }
+    },
+    "d21c3ed464d77f2ccdd2e8699bef4a7b20f2d51555906b30ca1f7da23cd6f183": {
+      "scored_at": "2026-12-01T14:42:57.022419+00:00",
+      "paper": {
+        "paper_title": "SpikeEEGNet: Spike-Driven Masked Autoencoder for Efficient EEG Modeling",
+        "paper_abstract": "Electroencephalography (EEG) reflects the dynamics of underlying neuronal activity. However, most EEG decoding methods rely on artificial neural networks (ANNs), which use dense, continuous-valued computations that differ fundamentally from the discrete, spike-driven (0/1) communication of biological neural systems. Spiking neural networks (SNNs) provide a biologically inspired alternative by modeling spike timing explicitly, offering fine-grained spatiotemporal processing and potential advantages for transient EEG event prediction and brain-state classification. Nevertheless, their sparse spike representations can constrain feature expressiveness. To address this challenge, we propose SpikeEEGNet, a highly efficient SNN framework coupled with a self-supervised spike-driven masked autoencoder (SMAE) pretraining paradigm. By reconstructing randomly tube-masked EEG signals, the model learns robust spatiotemporal representations from unlabeled data and supports efficient downstream fine-tuning and personalized clinical adaptation. Experiments on five datasets, including three motor-imagery benchmarks and two early seizure-prediction cohorts--one of which is a private clinical cohort comprising 20 subjects--show that SpikeEEGNet consistently matches or surpasses state-of-the-art (SOTA) ANN-based methods. It achieves an ultra-low inference latency of $19.9\\,μ\\text{s}$, less than 10\\% of that of recent Transformer-based ANNs, while attaining SOTA accuracy of 76.8\\% on the large-scale OpenBMI dataset. In the challenging early seizure prediction task on our private clinical cohort, SpikeEEGNet achieves the highest AUROC of 0.734 and improves sensitivity to 67.8\\%, demonstrating its potential for efficient clinical EEG monitoring.",
+        "paper_url": "http://arxiv.org/abs/2611.39745v1",
+        "published": "2026-11-29T15:08:21Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文与EEG建模、脑机接口及运动想象分类直接相关，并在三个运动想象基准上评估；采用自监督掩码自编码器和脉冲神经网络，属于深度学习邻近方法。Transformer仅作为对比基线出现，摘要未明确涉及跨被试迁移学习，个性化临床适应也不等同于跨被试迁移，因此这两项兴趣证据不足。",
+        "summary": "论文提出SpikeEEGNet，一个结合脉冲神经网络与自监督脉冲驱动掩码自编码器预训练的EEG框架，通过重建随机管状掩码的EEG信号学习时空表征。实验覆盖五个数据集，包括三个运动想象基准和两个早期癫痫预测队列，其中一个为20名受试者的私有临床队列。结果显示其在OpenBMI上达到76.8%准确率，推理延迟19.9微秒，并在私有队列早期癫痫预测中取得0.734 AUROC和67.8%敏感度。",
+        "recommended": true
+      }
+    },
+    "44bfffb2bd113920894a77bc2253cb1a2214fc98f08f8a4445f0ec0e91669ca3": {
+      "scored_at": "2026-12-01T14:43:01.116337+00:00",
+      "paper": {
+        "paper_title": "Disentangling EEG Signals for Visual Decoding",
+        "paper_abstract": "In EEG-based visual decoding, when images are shown in quick succession, the brain is still processing one image when the next arrives. Every second of EEG recorded this way therefore contains the brain responses to several images at once. Despite this fact, EEG decoders treat each window as the response to a single image and treat the rest as noise. We take the opposite view and build on the premise that the signal is an overlap of the brain's responses to different stimuli. We derive a mathematical representation of the signal in which the input window corresponds to the sum of the responses to all images being processed. Each response is shifted by the moment of appearance and transformed spatially as it propagates through the brain. We turn this representation directly into a decoder. The resulting decoder distinguishes several images from a single window, including images that published decoders cannot detect at all. On single trials, as in live BCI decoding, it is more accurate than every published model we evaluated, in all ten subjects (16.8\\% vs.\\ 14.1\\% top-1 for the strongest on THINGS-EEG2), and it reaches 68.3\\% top-1 on the standard benchmark and 71.5\\% when decoding each repetition before averaging, with only 4.1\\,M parameters. Because each part of the decoder corresponds to a term of the signal representation, the model becomes interpretable.",
+        "paper_url": "http://arxiv.org/abs/2611.39737v1",
+        "published": "2026-11-29T14:59:13Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 60,
+        "reason": "该论文属于EEG与BCI领域，关注单试次视觉解码和可解释解码器，与用户的EEG、脑机接口兴趣有间接关联。但没有证据表明涉及运动想象分类、Transformer架构或跨被试迁移学习，因此与这些核心方向的匹配有限。",
+        "summary": "论文指出快速连续呈现图像时，EEG窗口包含多张图像响应的重叠，而现有解码器通常把每个窗口当作单一图像响应。作者建立信号重叠的数学表示并直接转化为解码器，使其能从单个窗口区分多张图像。该解码器在单试次和标准基准上取得更高准确率，且参数较少并具有可解释性。",
+        "recommended": false
+      }
+    },
+    "97516ba1a04f6b77bc6662a243323e9a5d32b2b3611d8198f34ce59aa0f2b2fe": {
+      "scored_at": "2026-12-01T14:43:05.821674+00:00",
+      "paper": {
+        "paper_title": "Global Response Normalization in CTNet for Cross-Session Motor Imagery EEG",
+        "paper_abstract": "Global response normalization (GRN) adjusts feature gains for each trial. We test this mechanism in cross-session motor imagery EEG decoding with CTNet. Prespecified comparisons pair training across five seeds, and an affine bridge controls for the 32 added parameters. On BCI Competition IV-2a and IV-2b, GRN changed accuracy by $+0.25\\pp$ (95\\% subject-bootstrap interval $[-0.06,+0.56]\\pp$, $p=0.191$) and $-0.02\\pp$ ($[-0.21,+0.15]\\pp$, $p=0.859$), respectively. IV-2a CTNet accuracy varied from 76.47\\% to 81.71\\% across three training and validation protocols, while paired GRN estimates ranged from $-0.31$ to $+0.25\\pp$. Replacing the trial-dependent response with its training-set mean changed 28 of 12,960 decisions on IV-2a and 13 of 14,200 on IV-2b. An energy-weighted fixed response minimized fitting-set feature error, with more class flips observed on both evaluation sets. Sensor stress tests and a short masked reconstruction pilot yielded no evidence of an accuracy benefit from the adaptive response in the tested settings.",
+        "paper_url": "http://arxiv.org/abs/2611.39636v1",
+        "published": "2026-11-29T12:49:30Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 82,
+        "reason": "论文直接涉及运动想象EEG解码、BCI Competition IV数据集和CTNet深度学习模型，与用户的EEG、脑机接口、运动想象分类和深度学习兴趣高度相关；跨会话设定也与迁移学习方向相邻。摘要未涉及Transformer，也未明确验证跨被试迁移学习，因此这些兴趣缺乏直接证据。",
+        "summary": "该研究在跨会话运动想象EEG解码中测试CTNet的全局响应归一化（GRN）机制，并用仿射桥接控制新增的32个参数。在BCI Competition IV-2a和IV-2b上，GRN带来的准确率变化分别为+0.25个百分点和-0.02个百分点，统计上不显著。IV-2a上CTNet准确率随三种训练与验证协议在76.47%到81.71%之间变化，配对GRN估计范围为-0.31到+0.25个百分点。将试次相关响应替换为训练集均值仅改变少量决策，传感器压力测试和短掩码重建试点也未发现自适应响应带来准确率收益的证据。",
+        "recommended": true
+      }
+    },
+    "1e192604531c7cd54d460110c942637c3e20f6c6bc39154317a7593c8a7c8102": {
+      "scored_at": "2026-12-01T14:43:11.238164+00:00",
+      "paper": {
+        "paper_title": "Patient-wise evaluation of sleep-disorder classifiers on the CAP Sleep Database: a benchmark, record-wise inflation, and recording-system and age confounds",
+        "paper_abstract": "Sleep disorders are diagnosed per patient, yet automated classifiers built on the CAP Sleep Database report near-perfect accuracies for short segments evaluated under record-wise splits, in which segments of the same night appear in both training and test data. This study asks what performance remains when every test patient is unseen. Five classes (healthy controls, insomnia, nocturnal frontal lobe epilepsy, periodic leg movements and REM sleep behaviour disorder) were classified in 94 patients from harmonised central EEG, ECG and chin EMG, with one decision per patient, repeated patient-wise cross-validation, empirical chance levels and analyses of recording system and age. Four published methods were re-implemented and moved towards this protocol one safeguard at a time. When their record-wise splits were replaced by patient-wise cross-validation, their segment-level balanced accuracy fell from 0.680-0.991 to 0.177-0.415 in every seed of every method, and one decision per patient gave 0.331-0.447. The best model of this study, chosen by nested cross-validation, reached a patient-level balanced accuracy of 0.572, and a multimodal convolutional network did not improve on it; this exceeded chance, but age alone reached 0.504. Harmonisation lowered the recording-system signal among the healthy controls (area under the curve from 1.000 to 0.852) without removing it. Near-perfect results for these methods on this database are therefore consistent with recognition of individual recordings under record-wise splits.",
+        "paper_url": "http://arxiv.org/abs/2611.39604v1",
+        "published": "2026-11-29T12:15:06Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文使用EEG等多模态生理信号和深度学习分类器，并强调患者级（未见被试）评估，这与EEG分析和跨被试泛化评估的方法学有间接关联；但研究对象是睡眠障碍分类，不是脑机接口或运动想象分类，摘要中也未涉及Transformer或跨被试迁移学习。整体属于邻近领域的方法学参考，而非核心研究问题的直接匹配。",
+        "summary": "该研究在CAP睡眠数据库的94名患者上对五类睡眠障碍进行分类，使用统一的中枢EEG、ECG和下颌EMG，并采用患者级交叉验证、经验随机水平和记录系统与年龄分析。作者重新实现四种已发表方法，发现将按记录划分替换为患者级交叉验证后，片段级平衡准确率从0.680–0.991降至0.177–0.415，每患者一个决策时为0.331–0.447。本研究最佳模型达到患者级平衡准确率0.572，多模态卷积网络未带来提升，且年龄单独即可达到0.504。 harmonisation降低了健康对照中的记录系统信号但未消除，说明该数据库上近完美结果可能与按记录划分下识别个体记录有关。",
+        "recommended": false
+      }
+    },
+    "75f92ae8e8013c6f9a7a157039b43c68a2365f071d04a3930840d4abfaba513a": {
+      "scored_at": "2026-12-01T14:43:16.200227+00:00",
+      "paper": {
+        "paper_title": "Interpretable EEG Microstates: Improving Modified K-Means Temporal Dynamics with a Recurrent, Person-Specific Variational Deep Embedding",
+        "paper_abstract": "Electroencephalographic (EEG) microstates are the elemen- tary units of large-scale cortical dynamics, but the standard method, Modified K-Means, returns only a hard label per frame and offers no representation to inspect. A generative deep embedding, the Convolu- tional Variational Deep Embedding model (Conv-VADE), learns mi- crostate templates jointly with a continuous latent space. The current study asks whether Conv-VADE reproduces the established temporal dynamics of microstate sequences while providing an organised, tempo- rally structured latent representation that the geometric baseline cannot offer. This is evaluated on the eyes-closed resting-state EEG data from 203 LEMON participants against a matched Modified K-Means baseline at cluster counts K = 3 to 20. It combines a five-axis recurrence suite with three interpretability lenses: capacity, internal dynamics and mani- fold faithfulness. The model recovers almost equivalent maps, near-parity variance explained after interpolation correction, richer transition syn- tax and strong long-range correlations. Its 32-dimensional latent space uses nearly all its capacity and is strongly recurrent beyond a phase- randomised null (determinism 0.700, z = 23.88, 100% of the 203 sub- jects). Microstate determinism arises almost entirely from dwell time on observable axes in both methods. The latent representation, not the label sequence, carries the learned temporal structure, making generative deep embeddings an inspectable alternative to geometric Modified K-Means microstate analysis.",
+        "paper_url": "http://arxiv.org/abs/2611.38379v1",
+        "published": "2026-11-27T23:59:27Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "该论文属于EEG分析与深度学习交叉方向，使用生成式深度嵌入分析EEG微状态及其时间动态，因此与“EEG”和“深度学习”兴趣有间接关联。摘要未涉及脑机接口、运动想象分类、Transformer或跨被试迁移学习；标题中的“person-specific”也不足以证明其研究跨被试迁移。总体属于邻近领域的EEG表征学习，而非核心任务匹配。",
+        "summary": "论文研究EEG微状态分析，比较Conv-VADE生成式深度嵌入与Modified K-Means基线。数据为203名LEMON参与者的闭眼静息态EEG，聚类数K=3至20，评估映射、方差解释、转移语法、长程相关及潜空间可解释性。结果显示Conv-VADE能恢复近似模板并学习到强递归的32维潜表征，作者认为生成式深度嵌入可作为可检查的替代方法。",
+        "recommended": false
+      }
+    },
+    "e568758babd135820edc4f89ebfe3c07c13cf568ef7930cd664d73423a4ed098": {
+      "scored_at": "2026-12-01T14:43:21.001472+00:00",
+      "paper": {
+        "paper_title": "Cross-Modal Prediction of fNIRS Haemodynamics From Infra-Slow EEG: Ridge Regression, Shared Low-Rank Space and Two-Run Calibration",
+        "paper_abstract": "Objective: Estimating haemodynamic signals from scalp electroencephalography (EEG) would allow low-cost monitoring, but cross-person prediction is close to chance after conventional filtering. We tested whether the band removed by that filtering carries the missing information. Methods: We analysed simultaneous EEG and functional near-infrared spectroscopy (fNIRS) from 88 people in four cohorts from three laboratories, and EEG with functional magnetic resonance imaging (fMRI) from 27 people. Ridge regression on EEG below 0.5 Hz was compared with band-power models under leave-one-person-out, leave-one-run-out and frozen-transfer validation. Pass rules were set before each test, amended tests are labelled, and Bonferroni correction covered all attempts. Results: In hBCI, a 0.5-45 Hz band-pass cut cross-person oxyhaemoglobin prediction by a deep network from Pearson r = 0.158 to 0.019. Infra-slow EEG gave r = 0.135-0.203 in three cohorts, against 0.006-0.045 for band power; one had poor optical coupling, the advantage was not established in a fourth cohort, and it depended on the analysis form in two. One shared EEG space predicted fNIRS and fMRI in unseen people (fMRI p = 0.0001) without loss for either. After two calibration runs, EEG-only models exceeded each person's mean response by 0.059-0.176, and the calibration score predicted later accuracy (Spearman rho = 0.56-0.90). Band power led local oxyhaemoglobin by 6 s in hBCI (29 of 29 people, Wilcoxon p < 0.0001). Models frozen in one laboratory did not transfer to another. Conclusions: Infra-slow EEG carries person-specific information about haemodynamics. Calibration with paired recordings is a promising route to EEG-only monitoring.",
+        "paper_url": "http://arxiv.org/abs/2611.38196v1",
+        "published": "2026-11-27T19:17:28Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文涉及EEG信号和跨被试/跨实验室迁移验证，与用户对EEG及跨被试迁移学习的兴趣有间接关联；但任务是从EEG预测fNIRS血流动力学，不是运动想象分类或脑机接口范式，也未以深度学习或Transformer为核心方法。摘要仅提到深度网络作为对照，不能支持其在运动想象分类或Transformer方面的参考价值。",
+        "summary": "论文研究能否从EEG估计fNIRS血流动力学信号，并比较0.5 Hz以下超慢EEG的岭回归与频带功率模型。研究使用88人的同步EEG-fNIRS数据及27人的EEG-fMRI数据，采用留一被试、留一运行和冻结迁移验证。结果显示超慢EEG在部分队列中可跨人预测fNIRS，且共享EEG空间可预测未见被试的fNIRS和fMRI；经两次校准后EEG-only模型表现优于个体平均响应，但模型跨实验室迁移失败。",
+        "recommended": false
+      }
+    },
+    "4767fbc95fc1ba2947bfb12aa0dd97f585f547df018fce8deaeb9170d499f3a4": {
+      "scored_at": "2026-12-01T14:43:24.662765+00:00",
+      "paper": {
+        "paper_title": "NeuroPredict: EEG Based Deep Learning Framework for SSRI Response Prediction in Major Depressive Disorder",
+        "paper_abstract": "Major Depressive Disorder (MDD) is a leading cause of disability worldwide, yet selective serotonin reuptake inhibitors (SSRIs) yield highly variable outcomes across patients . To address the need for individualized treatment prediction, we introduce NeuroPredict, a non-invasive EEG-based framework that leverages rich time-frequency representations of pre-treatment signals. EEG data were rigorously preprocessed with artifact removal and transformed using Wigner-Ville distribution (WVD), continuous wavelet transform (CWT), and constant-Q transform (CQT), then classified with a tailored convolutional neural network (CNN). We systematically benchmarked NeuroPredict against state-of-the-art pretrained models (Xception, DenseNet201, MobileNetV2) and EEG-specific baselines (EEGNet, DeepSleepNet, DeepConvNet). Our proposed CNN consistently outperformed these approaches, achieving a peak accuracy of 90.23% (95% CI for AUC: 96.3-97.1%), alongside strong sensitivity, specificity, and F1 score. These findings establish NeuroPredict as a scalable and clinically viable tool for precision prediction of SSRI treatment response, advancing the integration of data-driven methods into personalized psychiatry.",
+        "paper_url": "http://arxiv.org/abs/2611.38096v1",
+        "published": "2026-11-26T23:47:10Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文与用户兴趣在EEG信号和深度学习方面有明确重合，但研究任务是重度抑郁症患者SSRI治疗反应预测，并非脑机接口或运动想象分类。摘要未涉及Transformer、跨被试迁移学习，也未提供这些方向的证据，因此属于邻近领域的间接关联。",
+        "summary": "论文提出NeuroPredict，一个基于治疗前EEG时频表示的非侵入式框架，用于预测重度抑郁症患者对SSRI的治疗反应。EEG经伪迹去除等预处理后，采用Wigner-Ville分布、连续小波变换和恒定Q变换，并用定制CNN分类。作者将模型与Xception、DenseNet201、MobileNetV2及EEGNet、DeepSleepNet、DeepConvNet等基线比较，报告所提CNN取得最高90.23%准确率及较强的敏感度、特异度和F1。",
+        "recommended": false
+      }
+    },
+    "c572b72d55ecc5fdce23a375ace02b55da10a1ed1ddac20f98e458c35b1bab4f": {
+      "scored_at": "2026-12-01T14:43:30.265402+00:00",
+      "paper": {
+        "paper_title": "Target Selection with a Disappearing-Stimulus Mixed-Reality P300 Interface: Feasibility and Object-Distinguishable Versus Uniform Cues",
+        "paper_abstract": "Mixed-reality (MR) P300 interfaces can register selectable destinations, such as wheelchair goals, directly in the user's surroundings. When the cues disappear between flashes, however, the user must retain an intended target that is no longer visible. We tested whether such an interface supports target selection and whether giving each cue a stable colour-shape identity improves it compared with visually uniform spheres. Six healthy adults completed four trials in each cue condition of a 5x5 row/column task on a head-mounted MR display, with EEG from Fz, Cz, and Pz. Shrinkage linear discriminant analysis was evaluated with nested validation in which complete trials were held out from class balancing, hyperparameter selection, and fitting. Both conditions evoked a parietal target-related positivity. The decoded cell was correct in 18 of 48 held-out trials, against 1.9 expected by chance (binomial p < 1e-12), and in three participants individually. Cue format made no detectable difference: complete-target accuracy was 9/24 in both conditions (paired difference 0.0 percentage points, 95% CI [-37, 37]), and held-out AUC was 0.609 for spheres and 0.585 for object cues. Disappearing-stimulus MR P300 selection is therefore feasible under strict trial-level evaluation, but the benefit of object identity, if any, is too small to resolve in a pilot of this size.",
+        "paper_url": "http://arxiv.org/abs/2611.13906v1",
+        "published": "2026-11-10T11:01:32Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文涉及EEG与脑机接口中的P300目标选择，与用户的EEG、BCI兴趣有直接交集；但未涉及运动想象分类、深度学习、Transformer或跨被试迁移学习，这些核心方向均无证据支持。方法为收缩线性判别分析，属于传统解码流程，因此相关性为中等偏下。",
+        "summary": "研究在头戴式混合现实显示中测试消失刺激的P300目标选择界面，比较稳定颜色-形状身份线索与统一球体线索。六名健康成人完成5x5行列任务，采集Fz、Cz、Pz的EEG，并用嵌套验证评估收缩线性判别分析。两种条件均诱发出顶叶目标相关正波；留出试验中解码正确18/48，随机期望为1.9。线索形式未检测到差异，完整目标准确率两种条件均为9/24，留出AUC分别为0.609和0.585。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -1082,7 +1242,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:dae868df5feae9458e16af5c416ad7a070425e38ccdb3ad60dcb62c8073fce48": "2026-11-30T06:40:45.521900+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2d240e9e779242cbd02d6f8bc1d3489d3283946c114e6ef8aaa77f45cb1adaf5": "2026-11-30T06:40:45.521900+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d55eb9384f09dad07d17a24c9c5f35a1784c66349be51ca55e8cd5e6900565cc": "2026-11-30T06:40:45.521900+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:7a1382d48e6be291a67259ade64adbc1fb1940f700c6439e93df1034d470a017": "2026-11-30T06:40:45.521900+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:7a1382d48e6be291a67259ade64adbc1fb1940f700c6439e93df1034d470a017": "2026-11-30T06:40:45.521900+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:97516ba1a04f6b77bc6662a243323e9a5d32b2b3611d8198f34ce59aa0f2b2fe": "2026-12-01T14:43:33.153908+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d21c3ed464d77f2ccdd2e8699bef4a7b20f2d51555906b30ca1f7da23cd6f183": "2026-12-01T14:43:33.153908+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2a5a2f90c3fd6c727ddf114754f57cad184872468c01f20d620e789066342ece": "2026-12-01T14:43:33.153908+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c536b5fc6ae49748dd7b122b119a70c284d3c732936219424bbd226c4c0267d3": "2026-12-01T14:43:33.153908+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:44bfffb2bd113920894a77bc2253cb1a2214fc98f08f8a4445f0ec0e91669ca3": "2026-12-01T14:43:33.153908+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -1090,6 +1255,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-27": "2026-11-27T07:07:52.697038+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-28": "2026-11-28T06:40:02.266756+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-29": "2026-11-29T05:59:36.091613+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-30": "2026-11-30T06:40:45.521900+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-30": "2026-11-30T06:40:45.521900+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-01": "2026-12-01T14:43:33.153908+00:00"
   }
 }
