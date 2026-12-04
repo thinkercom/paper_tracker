@@ -1210,6 +1210,166 @@
         "summary": "研究在头戴式混合现实显示中测试消失刺激的P300目标选择界面，比较稳定颜色-形状身份线索与统一球体线索。六名健康成人完成5x5行列任务，采集Fz、Cz、Pz的EEG，并用嵌套验证评估收缩线性判别分析。两种条件均诱发出顶叶目标相关正波；留出试验中解码正确18/48，随机期望为1.9。线索形式未检测到差异，完整目标准确率两种条件均为9/24，留出AUC分别为0.609和0.585。",
         "recommended": false
       }
+    },
+    "427e62088c18bd43e5c549bde098506d22fb0300bf10f71e0cf040a03b16b024": {
+      "scored_at": "2026-12-04T00:02:52.611339+00:00",
+      "paper": {
+        "paper_title": "An Empirical Comparison of Pretraining Objectives for EEG Foundation Models",
+        "paper_abstract": "Pretraining objectives are a central design choice for EEG foundation models, yet their effects are difficult to isolate because existing models also differ in data, architecture, and evaluation. We compare masked autoencoding (MAE), autoregressive prediction (AR), and subject-level contrastive learning (SLCL) using a shared tokenizer and backbone pretrained on 50,894 hours of consumer EEG, and evaluate them on eight downstream tasks. The objective shapes both downstream strengths and their distribution across layers. MAE learns the most broadly useful representations, with performance peaking at intermediate layers. AR and SLCL specialize in temporal prediction and subject-specific information, respectively. However, specialization can reduce downstream usefulness: SLCL falls below an untrained network on two tasks. To investigate these differences, we remove linear associations with six classical EEG feature families at every layer. Each task uses a different combination of classical EEG features, which form a shared foundation across objectives in early layers. Pretraining adds task-relevant information beyond their linear contribution: these gains emerge early for SLCL, in the middle layers for MAE, and later for AR. Together, these findings show how pretraining formulations shape the development and retention of task capabilities, supporting the joint selection of objective and layer for each downstream task.",
+        "paper_url": "http://arxiv.org/abs/2612.04233v1",
+        "published": "2026-12-02T17:48:06Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 65,
+        "reason": "论文聚焦EEG基础模型的预训练目标比较，与EEG深度学习、表征学习和迁移相关，尤其subject-level对比学习可能对跨被试信息建模有参考价值。但摘要未涉及脑机接口、运动想象分类或Transformer架构，也未明确验证跨被试迁移学习，因此与核心任务仅间接相关。",
+        "summary": "该研究在共享tokenizer和骨干网络、50,894小时消费级EEG上预训练，比较MAE、自回归预测和subject-level对比学习三种目标，并在八个下游任务上评估。结果显示MAE表示最通用且中间层性能峰值，AR偏向时间预测，SLCL偏向被试特定信息但可能降低下游可用性。通过移除六类经典EEG特征的线性关联，作者分析各目标在不同层引入的任务相关信息，并建议针对下游任务联合选择预训练目标和层。",
+        "recommended": false
+      }
+    },
+    "3c2f6789cd8496e559a4e680e50889ad44af3979eb3f4802ea57d7d83dad5b0a": {
+      "scored_at": "2026-12-04T00:02:55.728908+00:00",
+      "paper": {
+        "paper_title": "Cyclic Brain Network Gradients in Epilepsy",
+        "paper_abstract": "Conventional network gradients assign a value to each node to summarize variation in brain connectivity. However, differences between these node values cannot capture circulation around closed loops. We extend network-gradient analysis with a Hodge-theoretic framework that separates directed lagged interactions into orthogonal gradient and cyclic components. We applied this framework to high-density resting-state electroencephalography (EEG) in juvenile myoclonic epilepsy (JME) and healthy controls. Group-average cyclic interactions showed differences in anterior--posterior organization and frequency-specific cyclic patterns. Cyclic interaction strength and reorientation speed were associated with seizure-related clinical measures. The framework captures cyclic organization beyond scalar network gradients and characterizes both its spatial structure and temporal variation.",
+        "paper_url": "http://arxiv.org/abs/2612.03116v1",
+        "published": "2026-12-02T04:16:52Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 38,
+        "reason": "该论文仅与“EEG”这一研究兴趣有交集，属于静息态脑电网络分析；未涉及脑机接口、运动想象分类、深度学习、Transformer 或跨被试迁移学习。由于缺少与核心任务和方法直接相关的证据，相关性偏弱。",
+        "summary": "论文提出基于 Hodge 理论的框架，将高密度静息态 EEG 中有向滞后交互分解为正交的梯度分量和循环分量。研究比较青少年肌阵挛癫痫患者与健康对照，发现组平均循环交互在前—后组织及频率特异性模式上存在差异。循环交互强度与重定向速度还与癫痫相关临床指标有关。该框架旨在刻画超越标量网络梯度的循环组织结构及其时空变化。",
+        "recommended": false
+      }
+    },
+    "f3fc640fc3c7e27e5d1ec7e1e7c666b301940a18122d022b814e04bbc2f2fd3a": {
+      "scored_at": "2026-12-04T00:02:59.373343+00:00",
+      "paper": {
+        "paper_title": "Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones",
+        "paper_abstract": "EEG foundation models have shown strong transfer performance, but the added value of EEG-specific pretraining relative to readily available cross-modal pretrained models remains insufficiently characterized. We ask whether a structured visual expression of EEG can enable strong decoding without EEG-specific pretraining. We introduce exactly invertible phase-interleaved temporal folding, a parameter-free interface that rearranges a channel-time EEG segment into a two-dimensional tensor without discarding samples. Temporal morphology becomes visible as local amplitude contrasts and repeated bands, with an explicit mapping from visual neighborhoods to temporal offsets. Across 12 downstream benchmarks, ImageNet- and DINOv3-initialized EfficientNet-B0, ConvNeXt-Tiny, and ViT-Small models provide a strong full-fine-tuning baseline without EEG-specific pretraining. The same ConvNeXt-Tiny architecture, fine-tuned separately for each task, exceeds the strongest available published EEG foundation-model reference on both primary metrics for 8 of 12 datasets. Matched random-initialization and layout controls show that both visual initialization and sample ordering at fixed input shape contribute to the result. These results establish vision pretraining with a reversible EEG interface as a strong cross-modal baseline for full-fine-tuning EEG decoding.",
+        "paper_url": "http://arxiv.org/abs/2612.03068v1",
+        "published": "2026-12-02T03:26:17Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "论文核心是EEG解码，使用深度学习与Transformer类视觉骨干（ViT-Small等），与用户的EEG、深度学习、Transformer兴趣直接相关；但摘要未涉及运动想象分类、脑机接口或跨被试迁移学习，这些方向缺乏证据支持。",
+        "summary": "该论文探究不依赖EEG特定预训练能否实现强EEG解码，提出一种无参数、可逆的相位交织时间折叠接口，将通道-时间EEG片段重排为二维张量。研究在12个下游基准上使用ImageNet和DINOv3初始化的EfficientNet-B0、ConvNeXt-Tiny和ViT-Small进行全微调，其中ConvNeXt-Tiny在8/12数据集上超过最强已发表EEG基础模型参考。匹配的随机初始化与布局控制表明视觉初始化和固定输入形状下的样本排序均有贡献。",
+        "recommended": true
+      }
+    },
+    "7d7cbbfb927752ba6b58ee08255e875588aa7d4b6faed91a6b55cf4bd70f9b75": {
+      "scored_at": "2026-12-04T00:03:04.199138+00:00",
+      "paper": {
+        "paper_title": "BlockDTW: Efficient, Parallel and Differentiable Time-Series Alignment for Neural Learning Systems",
+        "paper_abstract": "Dynamic Time Warping (DTW) is a cornerstone technique for measuring similarity between time-series under temporal distortions, but its quadratic time and space complexity limits scalability, real-time deployment, and its use as a loss function in neural networks. Existing approximations often trade off accuracy, differentiability, or computational efficiency. We introduce BlockDTW, a block-wise, differentiable temporal-alignment loss that partitions time-series into non-overlapping segments, computes local alignments independently, and aggregates them into a global objective compatible with gradient-based optimization. By constraining the admissible warping paths to block junctions (\\emph{islands}), BlockDTW reduces complexity from $\\mathcal{O}(N^2)$ to $\\mathcal{O}(bN)$, and its parallel implementation processes blocks concurrently. We evaluate BlockDTW on three tasks: (i) similarity measurement and alignment of synthetic frequency-varying sinusoids, (ii) time-series prediction with feedforward networks on the Trace dataset and $73$ UCR Archive datasets, and (iii) training a deep model (hvEEGNet) for high-fidelity reconstruction of multichannel EEG signals. Results show that BlockDTW closely approximates SoftDTW, achieves prediction and reconstruction performance comparable to established differentiable alignment losses, and substantially reduces computational cost, with hardware-dependent speedups up to $120\\times$ in parallel-runtime benchmarks. BlockDTW is thus an efficient and scalable differentiable objective for neural models on temporally distorted sequences, with particular potential for real-time and biomedical applications.",
+        "paper_url": "http://arxiv.org/abs/2612.02276v1",
+        "published": "2026-12-01T17:33:46Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 65,
+        "reason": "论文与用户兴趣中的EEG和深度学习有间接关联：它提出可微时间序列对齐损失，并在多通道EEG信号重建任务上评估深度模型。但摘要没有证据支持脑机接口、运动想象分类、Transformer或跨被试迁移学习等核心方向，因此匹配程度有限。",
+        "summary": "论文提出BlockDTW，一种分块、可微的时间序列对齐损失，通过将序列划分为不重叠片段并并行计算局部对齐来降低DTW复杂度。方法将可允许的扭曲路径约束到块连接处，使复杂度从O(N^2)降至O(bN)。评估包括合成正弦波相似度与对齐、前馈网络在Trace和73个UCR数据集上的时间序列预测，以及用hvEEGNet重建多通道EEG信号。结果显示BlockDTW接近SoftDTW，预测与重建性能可与已有可微对齐损失相比，并显著降低计算成本。",
+        "recommended": false
+      }
+    },
+    "1b919baf42a116f83d012b4fe5c45b2430a8d509dea15f622949f4363a00720a": {
+      "scored_at": "2026-12-04T00:03:09.704945+00:00",
+      "paper": {
+        "paper_title": "Lattice: From Tabular Foundation Models to General-Purpose Predictive Systems",
+        "paper_abstract": "Large-scale pretraining has enabled foundation models to acquire transferable generative capabilities. Complementing content generation, prediction aims to infer unknown outcomes from observed data and constitutes a fundamental capability of intelligent systems. We present Lattice, a family of tabular foundation models designed as the predictive core of general-purpose predictive systems. Through large-scale synthetic pretraining, Lattice acquires transferable predictive capabilities and adapts to new tasks via in-context learning without fine-tuning. We develop classification and regression models with approximately 10M and 38M parameters. Evaluations on TabArena, TALENT, BeyondArena, and TabBench-Bio show that Lattice outperforms strong task-specific tabular methods and is competitive with tabular foundation models of comparable size, with favorable trade-offs between predictive accuracy and inference efficiency. Our native multi-output model, Lattice-MT, shares computation across targets to substantially reduce inference costs while maintaining competitive predictive quality. Pretrained solely on synthetic tabular tasks, Lattice also transfers directly to frozen image and audio embeddings for few-shot classification without modality-specific training. For broader applications, we introduce the Predictive Harness, which maps domain-specific problems to a unified context-query prediction interface and converts predictions into application-specific outputs or decisions. We demonstrate its effectiveness in robotic manipulation, game-based decision making, EEG decoding, SAT solver selection, causal effect estimation, and black-box optimization. These results demonstrate the reusability of pretrained predictive capabilities across target structures, input modalities, and application domains, providing a foundation for general-purpose predictive systems.",
+        "paper_url": "http://arxiv.org/abs/2612.02229v1",
+        "published": "2026-12-01T17:08:56Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "摘要仅在应用演示列表中一句提及EEG decoding，未涉及运动想象分类、脑机接口范式或跨被试迁移学习；其表格基础模型、上下文学习和少样本分类与迁移学习有间接方法关联，但缺少核心任务证据。Transformer也未在摘要中出现。",
+        "summary": "论文提出Lattice系列表格基础模型，作为通用预测系统的预测核心，通过大规模合成预训练获得可迁移预测能力，并可通过上下文学习适配新任务而无需微调。作者开发了约10M和38M参数的分类与回归模型，在多个表格基准上优于强任务特定方法，并与规模相近的表格基础模型具有竞争力。Lattice-MT通过多输出共享计算降低推理成本；模型还能迁移到冻结的图像和音频嵌入进行少样本分类。论文还介绍Predictive Harness，并在机器人操作、游戏决策、EEG解码、SAT求解器选择、因果效应估计和黑盒优化等应用中展示其效果。",
+        "recommended": false
+      }
+    },
+    "5199c1a8a3492bdea23fc0857cdd653c5030ad6332c8587dfef67e2f79282462": {
+      "scored_at": "2026-12-04T00:03:15.063012+00:00",
+      "paper": {
+        "paper_title": "Spectral Quantized Tensorization: One Compressed Log-Spectrum for All Powers of Covariance and Precision Operators",
+        "paper_abstract": "High-dimensional EEG, sensor-array and spatio-temporal signal processing applies several matrix functions of one structured covariance or precision operator $A$, such as whitening, sampling and Wiener filters. Tensor-train (TT) formats compress $A$, but a low TT rank does not carry over to its powers $A^β$. The usual TT approximation of each power $A^β$ itself needs a representation per exponent, tolerance and criterion. We therefore propose Spectral Quantized Tensorization (Spectral QT), which keeps a structured eigenbasis $V$ as it is and holds only the log-eigenvalues (log-spectrum) $\\logλ$ as one quantized TT (QTT) $g$. All real powers $A^β\\approx V\\mathrm{diag}(e^{βg})V^{-1}$ share the QTT ranks of $g$ and one error guarantee. Spectral QT thus changes the unit of representation from one operator to the matrix-function family at $O(dR^2)$ numbers ($N=2^d$, QTT rank $R$). One log-spectral error $γ=\\|\\logλ-g\\|_\\infty$ bounds the relative per-signal error of every power by $κ_2(V)(e^{|β|γ}-1)$. For orthogonal $V$, the representation is positive definite, and $γ$ also bounds whitening, likelihood, sampling and Wiener errors. A certified TT-SVD computes $g$. On grids, one QTT served up to 100 powers within this bound at constant storage. On 64-channel EEG, it stored 2.6-9 times fewer parameters than dense spectra in the same eigenbasis and, decompressed, was as fast. Per-operator TT matrices were 70 times slower and $2.2\\times10^3$ times larger, 250 times from dense Kronecker factors. On a $2^{22}$-point sea-surface-temperature field, one QTT served likelihood, Wiener filtering, kriging and sampling with the lowest kriging error of all models and 534 times fewer numbers than the raw estimate.",
+        "paper_url": "http://arxiv.org/abs/2612.01758v1",
+        "published": "2026-12-01T13:08:50Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG信号处理中的协方差算子压缩表示，与用户兴趣中的EEG有间接关联；但未涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习，核心方法是谱量化张量分解而非分类或迁移学习。",
+        "summary": "论文提出Spectral Quantized Tensorization (Spectral QT)，用单个量化张量训练表示对数谱，从而统一压缩协方差/精度算子的所有实数幂。该方法保留特征基，仅将对数特征值存为QTT，并用一个对数谱误差界约束各幂次的逐信号相对误差。在64通道EEG上存储参数比稠密谱少2.6-9倍且解压后速度相当；在2^22点海表温度场上，一个QTT服务似然、Wiener滤波、克里金和采样，且克里金误差最低。",
+        "recommended": false
+      }
+    },
+    "fc3aa3248b5b90fdd66487bde170fa57629d27b318890e1488b4222f25882d08": {
+      "scored_at": "2026-12-04T00:03:19.680791+00:00",
+      "paper": {
+        "paper_title": "A 65 nm Sleep Monitoring IC with Integrated Multi-Modal Neural Interface and Mixed-Precision Deep Learning Accelerator",
+        "paper_abstract": "Sleep modulation has shown promise for treating sleep disorders and enhancing memory consolidation, motivating low-power wearable devices for overnight sleep monitoring and real-time sleep staging. This paper presents a multi-modal sleep monitoring IC integrating low-noise EEG and PPG front ends with a mixed-precision DL accelerator. A lightweight mixed-precision DL model, MS-EEGNet, is developed for sleep staging, particularly deep-sleep detection required for sleep modulation. Fabricated in 65 nm CMOS technology, the IC integrates an EEG amplifier that achieves an input-referred noise of $0.9\\,μ\\mathrm{V}_{\\mathrm{rms}}$ over 0.5 to 70 Hz, a PPG front end that provides a dynamic range of 95.9 dB, and a DL accelerator that achieves a peak efficiency of 6.42 TOPS/W. The IC has been integrated into a miniature wearable device and validated in overnight sleep experiments. Measured results clearly show essential sleep-related patterns in both EEG and PPG signals. The quantized MS-EEGNet model successfully detects deep sleep with an average sensitivity of 95.59% and a specificity of 90.76% across four nights of custom recordings, yielding results comparable to those obtained on a public dataset. Overall, this work demonstrates unique capabilities and robust performance, showing promise for enabling high-impact sleep monitoring and modulation applications.",
+        "paper_url": "http://arxiv.org/abs/2612.01100v1",
+        "published": "2026-12-01T06:41:37Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG信号采集与深度学习模型，与用户对EEG和深度学习的兴趣有间接关联；但其核心任务是睡眠监测与睡眠分期，不是脑机接口或运动想象分类，也未涉及Transformer或跨被试迁移学习。因此仅在EEG硬件/应用和轻量深度学习方面有邻近参考价值。",
+        "summary": "本文提出一款65 nm CMOS睡眠监测芯片，集成低噪声EEG与PPG前端以及混合精度深度学习加速器，并开发轻量模型MS-EEGNet用于睡眠分期，尤其是深睡检测。芯片实现0.9 μVrms输入参考噪声、95.9 dB PPG动态范围和6.42 TOPS/W峰值能效。作者将其集成到微型可穿戴设备并进行整夜睡眠实验，报告MS-EEGNet在四晚自采数据上深睡检测平均敏感度95.59%、特异度90.76%。",
+        "recommended": false
+      }
+    },
+    "e6e50d0798492d03f8d77be8286ca88e54de29cc6be162eee1652e07e37a4e52": {
+      "scored_at": "2026-12-04T00:03:24.614166+00:00",
+      "paper": {
+        "paper_title": "Mixed Signals: Weight-Space Programming for EEG and ECG",
+        "paper_abstract": "Weight-space programming allows language models to read a trained neural network's weights and edit them. This opens the door to ``training'' by reasoning rather than through gradient descent. Prior work has demonstrated its functionality and promise for game-playing networks and fixing specific failures in language models, even extending to diffusion models. In this work, we present its applicability to models trained on biosignal data, specifically EEG and ECG data. We show that frontier models are not only able to debug specific faults planted in biosignal-based models without being told what these faults are, but are even capable of writing all the weights of a network from scratch, given only the architecture, the task, and a minimal set of training subjects. In particular, in one set of experiments, a language model was able to match standard gradient-descent training using $6\\times$ fewer training subjects, through reasoning alone and without any gradient descent step. Networks written by Claude Opus 5.5 also scored higher than classic hand-crafted EEG pipelines (alpha band power, and common spatial patterns with linear discriminant analysis) when built from the same 5 subjects. We also highlight some of the limitations, which include the inability of language models to improve already well-trained classification models, and their incapacity to reliably recognize, from the weights alone, the task a network was trained on. Overall, our results indicate that weight-space programming can be useful for small networks, such as those deployed on edge devices and wearables, but the concept still requires further investigation before it can be used in practice.",
+        "paper_url": "http://arxiv.org/abs/2611.13758v1",
+        "published": "2026-11-10T08:59:09Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 62,
+        "reason": "论文明确涉及EEG数据和深度学习模型，与用户的EEG及深度学习兴趣有直接交集；但它关注语言模型对网络权重的读写与调试，并未涉及脑机接口、运动想象分类、Transformer或跨被试迁移学习等核心方向。摘要中“减少训练被试”与跨被试迁移有间接关联，但缺少迁移学习方法和跨被试泛化实验的证据。",
+        "summary": "论文探讨“权重空间编程”，即让语言模型读取并编辑已训练神经网络的权重，从而通过推理而非梯度下降来“训练”网络。作者将该方法应用于EEG和ECG生物信号模型，展示语言模型能在不知情下调试植入故障，并能仅凭架构、任务和少量训练被试从头写出网络权重。实验中，语言模型仅用少6倍的训练被试即可匹配标准梯度下降训练；Claude Opus 5.5生成的网络在相同5名被试上得分高于经典手工EEG流程。论文也指出局限，包括无法改进已训练良好的分类模型、难以仅从权重可靠识别任务，并认为该方法对边缘设备小网络有用但仍需进一步研究。",
+        "recommended": false
+      }
+    },
+    "14a09d5541ef9c0360041ccf21c2d5ace3aef23dac17bc10d4daf6ca2d87fe53": {
+      "scored_at": "2026-12-04T00:03:28.747842+00:00",
+      "paper": {
+        "paper_title": "Seeing Without Seeing: A Methodological Review of Visual Mental Imagery Reconstruction from Brain Activity",
+        "paper_abstract": "Reconstructing visual mental imagery from brain activity differs from reconstructing perceived images. Imagery is generated top-down, its signal is weak, and the imagined content is never observed, so decoders are trained and scored against a proxy such as a cue or a seen exemplar. This criterion-guided methodological review of mainly non-invasive studies (fMRI, EEG, MEG) is narrative rather than systematic. We organise the field into a two-stage pipeline, two design axes and four method families, and formalise target-free evaluation, in which the proxy gap is a systematic bias rather than noise. A two-dimensional admissibility criterion crosses trial-level separability from working-memory maintenance with the memory source of the imagined content. Among the studies reviewed, every image-scored reconstruction concerns a recalled exemplar, none builds a scorable target for concept-generated content, and all come from fMRI, consistent with missing image-level targets in electrophysiological data. Published values for five decoders, compared under a common human forced-choice framing, show seen-to-imagined drops of 5.9 to 26.1 percentage points and a change in method ordering. We treat this as a diagnostic signal, not a controlled benchmark result, and specify a within-subject test for an altered neural code. Beyond this synthesis, we make two proposals. First, because frozen generative priors can produce photorealistic images weakly tied to neural signals, we combine existing null-signal controls into a normalised neural dependence with a within-category null, an unvalidated diagnostic quantity. Second, we propose a candidate ten-item reporting checklist with illustrative pass criteria. In an exploratory application to ten studies, none reports all items in a fully checkable form; this describes reporting practice, not study quality.",
+        "paper_url": "http://arxiv.org/abs/2611.13691v1",
+        "published": "2026-11-10T07:39:13Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG等非侵入式脑活动解码与视觉心理意象重建，与EEG脑解码有间接关联；但未涉及运动想象分类、脑机接口范式、深度学习/Transformer方法或跨被试迁移学习，因此与核心研究兴趣匹配有限。",
+        "summary": "该文是一篇以非侵入式研究为主的叙述性方法综述，覆盖fMRI、EEG和MEG，讨论从脑活动重建视觉心理意象与重建感知图像的差异。文章将领域组织为两阶段流程、两个设计轴和四类方法，并形式化无目标评估中的代理差距问题。作者还比较了五种解码器在共同人类强制选择框架下的已发表数值，指出从看到到想象存在性能下降，并提出报告清单等建议。",
+        "recommended": false
+      }
+    },
+    "26e20781ea8ed5885c01d04fe5d4752707caea1a918d1f70c4658adb421d651d": {
+      "scored_at": "2026-12-04T00:03:32.596110+00:00",
+      "paper": {
+        "paper_title": "MambaPD: Bidirectional Selective State Space Model for Parkinson's Disease Detection from Resting-State EEG",
+        "paper_abstract": "Typical diagnosis of Parkinson's disease (PD) occurs only after significant dopaminergic loss, while resting-state EEG abnormalities like alpha slowing and reduced coherence occur earlier. While many published EEG-based PD detectors claim accuracy greater than 95%, many use epoch-level splits which leak subject identity. I introduce MambaPD, a bidirectional selective state space model for resting-state EEG-based PD detection, blending the channel mixing, patch tokenization and bidirectional Mamba encoder. It is compared with four baselines (TCN, BiLSTM with attention, EEGNet and a patch Transformer) in two public datasets (UNM, SanDiego) using subject-independent 5-fold cross-validation (checkpoints were selected on the held-out fold, so absolute estimates are optimistic). On UNM the accuracy is between 0.67 and 0.71, and MambaPD (0.714) is not statistically distinguishable from the Transformer (0.715), and TCN (0.708), with the highest sensitivity (0.82), while the lowest specificity (0.52). For the smaller SanDiego cohort, accuracy is in the range of 0.60 to 0.70, with the highest scores (0.703) from TCN and the lowest (0.601) from EEGNet, while MambaPD scores 0.631, with the lowest specificity (0.46) among the five models. The differences among the models on UNM are minor compared to the differences among folds. I report the whole pipeline, per-fold results, and the shortcomings of the protocol.",
+        "paper_url": "http://arxiv.org/abs/2611.12026v1",
+        "published": "2026-11-09T08:03:18Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 62,
+        "reason": "论文使用静息态EEG和深度学习模型做帕金森病检测，并采用被试独立交叉验证，与用户的EEG、深度学习及跨被试泛化兴趣有间接关联。但研究任务不是脑机接口或运动想象分类，Transformer仅作为基线，未提出跨被试迁移学习方法。",
+        "summary": "论文提出MambaPD，一种用于静息态EEG帕金森病检测的双向选择性状态空间模型，结合通道混合、patch tokenization和双向Mamba编码器。它在UNM和SanDiego两个公开数据集上，与TCN、带注意力的BiLSTM、EEGNet和patch Transformer进行被试独立5折交叉验证比较。UNM上准确率约0.67–0.71，MambaPD为0.714，与Transformer和TCN统计上不可区分，敏感性最高但特异性最低。SanDiego上准确率约0.60–0.70，MambaPD为0.631，特异性最低。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -1257,7 +1417,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:bc33bdf1819634d243a6bc304296f6c10d1bd9151ec3f28cf2b2ba5c283581c5": "2026-12-02T20:29:09.346790+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:75f92ae8e8013c6f9a7a157039b43c68a2365f071d04a3930840d4abfaba513a": "2026-12-02T20:29:09.346790+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e568758babd135820edc4f89ebfe3c07c13cf568ef7930cd664d73423a4ed098": "2026-12-02T20:29:09.346790+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4767fbc95fc1ba2947bfb12aa0dd97f585f547df018fce8deaeb9170d499f3a4": "2026-12-02T20:29:09.346790+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4767fbc95fc1ba2947bfb12aa0dd97f585f547df018fce8deaeb9170d499f3a4": "2026-12-02T20:29:09.346790+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:f3fc640fc3c7e27e5d1ec7e1e7c666b301940a18122d022b814e04bbc2f2fd3a": "2026-12-04T00:03:35.283778+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:427e62088c18bd43e5c549bde098506d22fb0300bf10f71e0cf040a03b16b024": "2026-12-04T00:03:35.283778+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:7d7cbbfb927752ba6b58ee08255e875588aa7d4b6faed91a6b55cf4bd70f9b75": "2026-12-04T00:03:35.283778+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e6e50d0798492d03f8d77be8286ca88e54de29cc6be162eee1652e07e37a4e52": "2026-12-04T00:03:35.283778+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:26e20781ea8ed5885c01d04fe5d4752707caea1a918d1f70c4658adb421d651d": "2026-12-04T00:03:35.283778+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -1268,6 +1433,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-30": "2026-11-30T06:40:45.521900+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-01": "2026-12-01T14:43:33.153908+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-02": "2026-12-01T22:03:17.229951+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-03": "2026-12-02T20:29:09.346790+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-03": "2026-12-02T20:29:09.346790+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-04": "2026-12-04T00:03:35.283778+00:00"
   }
 }
