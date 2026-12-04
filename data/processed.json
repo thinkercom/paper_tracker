@@ -1370,6 +1370,166 @@
         "summary": "论文提出MambaPD，一种用于静息态EEG帕金森病检测的双向选择性状态空间模型，结合通道混合、patch tokenization和双向Mamba编码器。它在UNM和SanDiego两个公开数据集上，与TCN、带注意力的BiLSTM、EEGNet和patch Transformer进行被试独立5折交叉验证比较。UNM上准确率约0.67–0.71，MambaPD为0.714，与Transformer和TCN统计上不可区分，敏感性最高但特异性最低。SanDiego上准确率约0.60–0.70，MambaPD为0.631，特异性最低。",
         "recommended": false
       }
+    },
+    "66b45c3189516967de6dd47a657bddc5c709e7fa86c6ef05f76c88d74189824e": {
+      "scored_at": "2026-12-04T20:02:37.873406+00:00",
+      "paper": {
+        "paper_title": "GLANCE: Global-Local Alignment of Neural and Contextual Embeddings for Brain-Language Sentence Retrieval",
+        "paper_abstract": "Identifying heard language from neural activity requires models that align distributed, time-varying brain signals with linguistic representations. We introduce GLANCE (Global-Local Alignment of Neural and Contextual Embeddings), a framework for sentence retrieval from stereo-electroencephalography (sEEG) recorded during naturalistic movie viewing. GLANCE combines recurrent temporal encoding and spatial attention with complementary global and local matching pathways. The global pathway aligns a neural sentence representation with candidate sentence embeddings, while the local pathway compares time-resolved neural features with contextual candidate-word embeddings, without requiring word-onset supervision or a fixed word-to-time alignment. Training combines a multi-positive contrastive objective that accounts for repeated transcripts, lightweight adaptation of frozen text features, and paired full and partially masked neural views. We evaluate GLANCE on 13 recordings from four Brain Treebank participants using temporally blocked splits. Under 100-way within-movie retrieval, GLANCE achieves subject-averaged Recall@10 of 15.13% with standard candidates and 14.20% with duration-matched candidates. Mean Recall@10 exceeds the 10% random-ranking reference in all 13 recordings under both protocols. These findings support global-local embedding alignment for retrieving heard sentences from intracranial activity during naturalistic movie viewing.",
+        "paper_url": "http://arxiv.org/abs/2612.06225v1",
+        "published": "2026-12-03T18:30:10Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 35,
+        "reason": "论文使用sEEG进行自然观影下的句子检索，属于神经信号解码与语言对齐，与深度学习这一通用方向有间接关联；但它不涉及EEG运动想象分类、脑机接口范式、Transformer或跨被试迁移学习，核心任务与用户兴趣匹配较弱。标题和摘要中也没有证据支持运动想象或跨被试迁移方法。",
+        "summary": "GLANCE是一个从自然观影时记录的立体脑电（sEEG）中检索所听句子的框架，结合循环时间编码、空间注意力以及全局和局部匹配路径。全局路径对齐神经句子表示与候选句子嵌入，局部路径将时间分辨神经特征与上下文候选词嵌入比较，不依赖词起始监督或固定词-时间对齐。训练使用多正例对比目标、冻结文本特征的轻量适配以及完整和部分掩码的神经视图。在4名Brain Treebank参与者的13段记录上，100路电影内检索的受试者平均Recall@10为15.13%（标准候选）和14.20%（时长匹配候选），所有记录均超过10%随机参考。",
+        "recommended": false
+      }
+    },
+    "78e62bf236e16e65335ff307268a637c80d1b1902ad1bc0453dda2849e30582f": {
+      "scored_at": "2026-12-04T20:02:42.367202+00:00",
+      "paper": {
+        "paper_title": "DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark",
+        "paper_abstract": "Objective. Imagined-speech brain-computer interfaces are evaluated almost entirely on Indo-European languages and on corpora recorded in a single session. We release DarijaEEG, to our knowledge the first EEG corpus of imagined and articulated speech in Moroccan Darija, together with a reproducible decoding benchmark. Approach. One native speaker produced fifteen care-giving words, imagined and articulated, fifteen times each per condition in each of eight sessions on separate days: 1797 imagined and 1796 articulated trials of 64-channel EEG with synchronised audio, released in XDF and BIDS. The benchmark predefines leave-one-session-out and sub-block partitions, balanced accuracy reported with the detectability bound implied by sample size, and reference results for ten representations and two convolutional networks, with nested pipeline selection and temporal, spectral and electrode controls. Main results. Event timing was stable to 1.1 ms, and the visual evoked response to the written cue was consistent across the eight days. Articulated speech decoding reached 30.5% balanced accuracy across sessions (chance 6.7%). Imagined speech decoding reached 7.6% under nested selection (p = 0.056), at the resolution limit of the corpus, and no representation or network performed above chance after correction for the configurations searched. Imagery nonetheless produced a theta-to-beta desynchronisation, strongest in mu over left central electrodes and without the low-gamma increase of articulation. Three apparently positive imagined-speech results did not survive the controls of the benchmark. Significance. DarijaEEG gives Darija imagined-speech research a common starting point: a multi-session corpus, predefined partitions, reference results, code that recomputes every number, and an evaluation protocol that separates real decoding gains from pipeline selection and artifact.",
+        "paper_url": "http://arxiv.org/abs/2612.06184v1",
+        "published": "2026-12-03T18:10:17Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "该论文与EEG、脑机接口和深度学习解码有明确关联，提供想象言语/发声言语的多session语料与可复现基准，对EEG-BCI实验设计和评估有参考价值。但它不涉及用户核心的运动想象分类，也未使用Transformer；其跨session评估是单被试内部划分，不能支持跨被试迁移学习兴趣。",
+        "summary": "论文发布DarijaEEG，一个摩洛哥达里贾语想象言语与发声言语的64通道EEG语料，包含8个不同日期的session，并以XDF和BIDS格式发布。基准预定义留一session和子块划分，报告平衡准确率及十种表征和两种卷积网络的参考结果，并加入时间、频谱和电极控制。发声言语跨session解码达到30.5%平衡准确率，想象言语在嵌套选择下为7.6%，处于语料分辨率极限；想象仍出现theta到beta去同步，但未观察到发声相关的低gamma增加。",
+        "recommended": false
+      }
+    },
+    "3ee8aaa14b1dffe0d681732b324e5194e747cfebdb110265457314589170882c": {
+      "scored_at": "2026-12-04T20:02:45.532889+00:00",
+      "paper": {
+        "paper_title": "A Unified Algebraic and Geometric Framework for Neural Fragility, Source-Sink Dynamics, and Propagation in VAR($p$) Epilepsy Networks",
+        "paper_abstract": "An important problem in the surgical treatment of focal epilepsy is to distinguish regions involved in seizure generation from those recruited during propagation. Neural fragility and source-sink analysis approach this problem through the sensitivity of network dynamics to perturbations and the distribution of incoming and outgoing influences, respectively. We develop a mathematical framework for EEG networks described by vector autoregressive processes of order $p$. Their companion representation on a channel-delay space allows us to study neural fragility, source-sink organization, spectral localization and propagation within a common setting. We distinguish the regions in which dynamical modes are expressed, those through which they can be preferentially excited, and those whose interactions contribute to network stability. We examine the dependence of these quantities on temporal delays and the effects of removing or restoring selected interactions. The algebra generated by the lag operators describes the dependence of propagation on the order and composition of delayed interactions. Exterior powers of response operators distinguish the magnitude of a response from the number of independent directions along which it is transmitted. Clifford algebra provides a geometric representation of directed interactions and spectral subspaces, while strongly connected components of the companion graph separate recurrent dynamics from intercomponent transmission. The framework recovers first-order constructions when $p=1$ and extends them to networks with arbitrary finite memory. It suggests new directions for the study of seizure initiation, maintenance and propagation, and introduces quantities of potential interest for seizure prediction, localization of the seizure onset zone and prediction of surgical outcomes.",
+        "paper_url": "http://arxiv.org/abs/2612.06084v1",
+        "published": "2026-12-03T17:09:40Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG网络建模，与用户的EEG研究兴趣有间接关联，但核心是癫痫的VAR网络、神经脆弱性和源汇传播分析，未涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习。摘要中没有证据支持这些核心方向，因此相关性有限。",
+        "summary": "该论文针对局灶性癫痫手术中区分致痫区与传播区的问题，基于p阶向量自回归过程构建EEG网络的代数与几何框架。研究在通道-延迟伴随表示下统一分析神经脆弱性、源汇组织、频谱定位和传播，并考察时延及移除/恢复交互的影响。框架使用滞后算子代数、响应算子的外幂、Clifford代数与伴随图强连通分量等工具，可退化为p=1的一阶情形并推广到任意有限记忆网络。作者提出该框架可能有助于癫痫发作预测、致痫区定位和手术结果预测。",
+        "recommended": false
+      }
+    },
+    "969fa81de75cf7f4acff15db46281741ea747b028803b0f77a6a4f3b3e7f6240": {
+      "scored_at": "2026-12-04T20:02:49.092554+00:00",
+      "paper": {
+        "paper_title": "Diffusion-based restoration and learning of motor cortical representations for continuous movement decoding",
+        "paper_abstract": "For chronic intracortical neural recordings, accurate continuous movement trajectory decoding requires careful consideration of neural signal heterogeneity and the dynamical relationships between high-dimensional neural population activity and motor behaviour. Here we propose a two-stage trajectory-conditioned diffusion distillation framework for decoding movement trajectories from intracortical neural signals. Using 512-channel MERF ultraflexible microelectrode arrays, we collected neural spike data from the motor cortex of non-human primate rhesus macaque over a period of approximately one year. Through an eight-direction center-out reaching task, we found that partially degraded neural activity retains behaviour-related information available for motor decoding, and that trajectory-conditioned diffusion preserves population activity statistics, direction tuning of recorded neural units and direction-dependent population response patterns. Our offline evaluation demonstrated high trajectory-decoding correlations for the diffusion distillation framework, outperforming the other evaluated decoding models and diffusion methods. Trajectory-conditioned diffusion distillation exhibited particularly favourable decoding performance in challenging trajectory regions, such as movement endpoints. Experiments using a controlled neural simulation system showed that the diffusion distillation framework could recover behaviour-related neural structures and preserve more movement-related information. Our study highlights the potential of diffusion distillation to exploit high-dimensional neural-behavioural dynamics retained in degraded neural activity for improving motor decoding in intracortical brain-computer interfaces.",
+        "paper_url": "http://arxiv.org/abs/2612.05765v1",
+        "published": "2026-12-03T14:12:50Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 50,
+        "reason": "论文涉及侵入式脑机接口和连续运动轨迹解码，并使用扩散模型进行深度学习，因此在脑机接口和深度学习方向上有间接关联。但用户核心兴趣中的EEG、运动想象分类、Transformer和跨被试迁移学习均未在标题或摘要中体现；摘要明确使用的是皮层脉冲信号和非人灵长类数据，而非EEG或运动想象范式，因此匹配度有限。",
+        "summary": "该论文提出一种两阶段、以轨迹为条件的扩散蒸馏框架，用于从皮层内神经信号解码连续运动轨迹。研究使用512通道超柔性微电极阵列采集非人灵长类运动皮层脉冲数据约一年，通过八方向中心外伸展任务发现部分退化的神经活动仍保留运动解码信息。离线评估显示该框架在轨迹解码相关性上优于其他对比解码模型和扩散方法，并在运动端点等困难区域表现较好；受控神经模拟实验表明其能恢复行为相关神经结构。",
+        "recommended": false
+      }
+    },
+    "8c2ca7cb4e1d6eee4de0f37900676e063b40e94ce6fc2ea4cad0fd1be0b1f1b0": {
+      "scored_at": "2026-12-04T20:02:52.703246+00:00",
+      "paper": {
+        "paper_title": "Spectral Parameterization Reveals a Dissociation Between Chronological Age Prediction and Clinical Discrimination in EEG Brain-Age Modeling",
+        "paper_abstract": "Electroencephalography (EEG) brain-age models fit chronological age regressions on reference cohorts and evaluate the residual brain-age gap (BAG) as a clinical marker. Whether lower chronological age error improves clinical discrimination remains unresolved, and patient cohorts frequently exhibit negative BAGs. We examined how separating aperiodic 1/f background activity (including spectral knee frequency) from periodic oscillatory peaks affects age prediction and case-control discrimination across 3,812 participants from TUAB (N=2,314), TDBRAIN V3.1 (N=1,299), and LEMON (N=199). On TUAB, four converged raw-waveform deep networks achieved the lowest normal-test mean absolute error (MAE, 7.92 to 8.83 yr) alongside near-chance clinical discrimination (negative-BAG ROC AUC, 0.461 to 0.563). Conversely, parameterized spectral models preserved within-cohort discrimination (combined random forest AUC 0.727; aperiodic knee Ridge five-fold cross-validation AUC 0.747; knee frequency alone without explicit missingness indicators, 0.715), with comparable discrimination from direct age-residualized aperiodic parameters. Trajectory analysis and controlled 1/f whitening supported training-dependent attenuation of early-epoch aperiodic alignment in raw deep models. Locally fitted TDBRAIN models replicated transdiagnostic aperiodic discrimination (sex- and age-matched within 5 yr, AUC 0.712 to 0.780), whereas evaluated zero-shot TUAB-to-TDBRAIN spectral models showed near-chance clinical discrimination (0.473 to 0.535) despite LEMON healthy young-versus-older discrimination (0.907). Normal-only anomaly detection (0.798) achieved a higher AUC than scalar BAG. These findings support evaluating chronological age accuracy and clinical discrimination as distinct objectives in EEG normative modeling.",
+        "paper_url": "http://arxiv.org/abs/2612.05334v1",
+        "published": "2026-12-03T09:30:36Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG、深度学习建模和跨数据集零样本迁移评估，与用户的EEG分析和跨被试/跨队列迁移学习兴趣有间接关联；但未涉及脑机接口、运动想象分类或Transformer，核心任务是脑龄预测与临床判别而非运动想象分类，因此相关程度中等。",
+        "summary": "该研究在TUAB、TDBRAIN和LEMON三个EEG队列中比较了原始波形深度网络与参数化频谱模型对年龄预测和临床判别的效果。原始深度网络在TUAB上取得较低年龄预测误差但临床判别接近随机水平，而参数化频谱模型保留较好的队列内判别能力。TDBRAIN本地模型可复现跨诊断的非周期频谱判别，但TUAB到TDBRAIN的零样本频谱模型临床判别接近随机。作者据此提出应将年龄预测准确性与临床判别作为EEG规范建模中的不同目标来评估。",
+        "recommended": false
+      }
+    },
+    "5471f192401ce9a41c7cd1cff95a4ffdb0c5122ba228260ee0b8c45be2921c3c": {
+      "scored_at": "2026-12-04T20:02:58.895568+00:00",
+      "paper": {
+        "paper_title": "Evaluating Resting-State EEG Foundation Models for Psychiatric Classification: Clinical Specificity, Cohort Composition, and Zero-Shot Cross-Site Transfer",
+        "paper_abstract": "Pretrained electroencephalography (EEG) foundation models achieve high single-center accuracy, yet their psychiatric specificity and cross-site generalization remain insufficiently characterized. We evaluated 21 core EEG classifiers spanning spectral baselines, Riemannian geometry, scratch deep networks, and seven foundation models across 968 participants from four countries. On TDBRAIN release 3.1 (N=736, 1,472 recordings), we benchmarked eight tasks under subject-disjoint cross-validation covering major depressive disorder (MDD) and ADHD case-control classification, matched differential diagnosis, and rTMS prognosis, alongside 19-channel transfer to Malaysia, China, and the United States (N=232). Several families reached high primary MDD vs. control AUROC (up to 0.923 for filter-bank Riemannian geometry and 0.843 for REVE), yet MDD-trained models separated original from release 3.1 healthy controls alone (up to 0.863, $p<10^{-16}$), while five EEG-derived signal-quality features reached 0.738. Across all four within-clinic tasks, eyes-closed EEG models stayed near chance (0.427-0.591), and nested stacking across six representative models yielded no statistically supported gain over clinical covariates. Externally, internal rankings did not reliably predict three-country generalization: filter-bank Riemannian geometry dropped from 0.878 to 0.401, whereas LaBraM (no documented overlap) transferred modestly across all three sites (mean 0.638). Size-matched retraining (N=216) showed that replacing original with release 3.1 controls raised internal AUROC while lowering external AUROC across five classifiers. These findings emphasize evaluating clinical specificity and control-cohort provenance alongside external generalization.",
+        "paper_url": "http://arxiv.org/abs/2612.05228v1",
+        "published": "2026-12-03T08:25:43Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 68,
+        "reason": "该论文与EEG、深度学习基础模型及跨站点迁移学习有明确关联，零样本跨站点泛化可为跨被试迁移提供间接参考；但未涉及BCI或运动想象分类，摘要也未明确Transformer架构或标准跨被试迁移设置，因此相关性中等。",
+        "summary": "研究评估了21个EEG分类器，涵盖频谱基线、黎曼几何、从头训练深度网络和七种基础模型，数据来自四国968名参与者。在TDBRAIN数据上测试MDD、ADHD、鉴别诊断和rTMS预后等任务，并进行向马来西亚、中国和美国的19通道跨站点迁移。结果显示部分模型内部AUROC较高，但控制组来源和外部泛化排名不稳定，LaBraM在三个外部站点仅中等迁移。",
+        "recommended": false
+      }
+    },
+    "ccb609bd1dd99cc1c821d1ae247511c5ca1991bd5242d56ec6e3e1177f7a7084": {
+      "scored_at": "2026-12-04T20:03:02.637967+00:00",
+      "paper": {
+        "paper_title": "EgoPVA: When and Where Must We Look? Benchmarking Precise Visual Attention on Egocentric AI Glasses",
+        "paper_abstract": "Many everyday actions, such as inserting a key or threading a needle, succeed only if the wearer looks closely at one small target at the right moment. Existing egocentric datasets annotate actions, gaze, and intent, but none marks when and where such close looking is needed. We call these moments precise visual attention (PVA) events. EgoPVA contains 220 recordings (23.9 h): our own recordings of scripted tasks in four scenes (an office, an electrical engineering bench, a biochemistry wet lab, and a gym) and annotated recordings from Aria Everyday Activities (AEA). Each recording has synchronized egocentric video, inertial measurement unit (IMU), and gaze streams from Meta Project Aria AI glasses, and our recordings add simultaneous mobile electroencephalography (EEG). Each PVA event is annotated with its temporal boundaries and a tight bounding box around the target, whose center is the task-critical image coordinate. The benchmark has three tasks: (1) deciding, from the video clip of a candidate PVA event, whether the wearer's action requires precise visual attention; (2) localizing, in the same clip, the image coordinate of the small PVA target; and (3) classifying PVA and non-PVA intervals from EEG. We evaluate eight open-source and two closed-source vision-language models on the first two tasks. Without task-specific training, most open models fail to beat a trivial baseline that marks every clip as PVA, and they locate the target poorly; fine-tuning one on EgoPVA raises its accuracy from 67.2% to 87.2% and puts 71% of its predicted targets within 5% of the image width (26% before). We present two downstream applications of EgoPVA: implicit eye-tracking calibration for egocentric AI glasses, where each detected PVA event provides a pseudo-calibration target, and EEG-based PVA classification toward brain-computer interfaces that sense when the wearer needs precise vision.",
+        "paper_url": "http://arxiv.org/abs/2612.04747v1",
+        "published": "2026-12-02T23:39:45Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 48,
+        "reason": "论文包含同步EEG信号并开展基于EEG的PVA/非PVA区间分类，且面向脑机接口应用，因此与用户的EEG和脑机接口兴趣有间接关联；但核心任务是自我中心视觉中的精确视觉注意力基准，不涉及运动想象分类、Transformer架构或跨被试迁移学习，这些核心方向缺乏证据支持。",
+        "summary": "EgoPVA是一个针对自我中心AI眼镜的精确视觉注意力（PVA）事件基准，包含同步视频、IMU、眼动流，部分录制还加入移动EEG。该基准设三个任务：判断候选事件是否属于PVA、定位PVA目标图像坐标、以及从EEG分类PVA与非PVA区间。论文评估了多种视觉语言模型在判断和定位任务上的表现，并展示了下游应用，包括眼动校准和面向脑机接口的EEG PVA分类。",
+        "recommended": false
+      }
+    },
+    "a3725ad6024c06581e73f6be9795c3c7705c321d94a6c95bde7475b19ca364c7": {
+      "scored_at": "2026-12-04T20:03:05.752660+00:00",
+      "paper": {
+        "paper_title": "LBSNet: Lightweight Brain State Modeling via Learnable Spectral Prototypes for EEG-Based Fatigue Detection",
+        "paper_abstract": "EEG-based fatigue detection requires modeling spectral information across bands and its temporal variation. Recent methods combine multi-band modeling with adaptive temporal processing, yet how spectral structure across bands should influence the contribution of each temporal interval remains insufficiently explored. We propose LBSNet, a lightweight network that uses prototype-based brain-state modeling to link local spectral structure with temporal aggregation. LBSNet extracts compact multi-band features through band-specific temporal convolution, shared spatial projections, and cross-band recalibration. Within each window, relative spectral activity is encoded as a normalized descriptor and softly matched to learnable spectral prototypes. Prototype assignments and learned prototype importance jointly determine temporal weights for power aggregation, allowing the spectral pattern of each window to guide its contribution to the prediction. Subject-independent experiments on SEED-VIG and SADT show that LBSNet outperforms seven baselines while maintaining low computational cost. Ablation and visualization analyses support prototype-guided temporal weighting, while the learned prototypes reveal a gradual redistribution of relative cross-band spectral states with increasing fatigue. The code is publicly available at https://github.com/zy0929/LBSNet.",
+        "paper_url": "http://arxiv.org/abs/2611.11916v1",
+        "published": "2026-11-09T05:39:52Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 65,
+        "reason": "论文属于EEG信号分析与深度学习建模，并采用subject-independent实验，与EEG和跨被试迁移学习有一定关联；但任务是疲劳检测，不是运动想象分类或脑机接口范式，摘要中也未涉及Transformer。整体属于邻近方向，有参考价值但非核心任务直接匹配。",
+        "summary": "LBSNet是一个轻量级EEG疲劳检测网络，通过频带特定时间卷积、共享空间投影和跨频带重校准提取多频带特征。它将每个窗口的相对频谱活动编码为归一化描述符，并与可学习频谱原型软匹配，原型分配和重要性共同决定时间权重以聚合功率。在SEED-VIG和SADT上的subject-independent实验显示其优于七个基线且计算成本低，消融与可视化支持原型引导的时间加权。",
+        "recommended": false
+      }
+    },
+    "04e8422620279107d17d6c0ea74040ce0514a451bfe5ad6b78d0dcaad9f172cc": {
+      "scored_at": "2026-12-04T20:03:08.563220+00:00",
+      "paper": {
+        "paper_title": "CABrain: A Correlation-Aware Brain Foundation Model for EEG Decoding",
+        "paper_abstract": "Electroencephalography (EEG) foundation models have emerged as promising paradigms for decoding brain activity through large-scale self-supervised pretraining. Notably, most existing approaches employ masked patch reconstruction, in which randomly selected EEG patches are masked and recovered by the network. However, purely random masking may limit representation learning as informative patches from highly correlated channels often remain unmasked, causing the network to underutilize weakly correlated channels or serial dependencies. Furthermore, because these models are typically based on transformer architectures, their performance is influenced by the choice of positional encoding. Although positional encoding has been extensively explored in natural language processing and computer vision, few studies have adapted it to the unique characteristics of EEG signals. To address these limitations, this study introduces a conditional positional encoding method based on graph convolutional networks (GCNs) to explicitly model inter-channel correlations, along with an adaptive masking strategy that enhances representation learning by modulating the difficulty of masked patch reconstruction. To the best of our knowledge, this is the first study to integrate graph-based representations into conditional positional encoding and introduce adaptive masking within EEG foundation model pretraining. Experimental results on ten benchmark datasets demonstrate that the proposed GCN-based positional encoding and adaptive masking strategies, both individually and in combination, achieve state-of-the-art or competitive performance, highlighting their effectiveness in EEG foundation modeling.",
+        "paper_url": "http://arxiv.org/abs/2611.11782v1",
+        "published": "2026-11-09T02:39:34Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文聚焦EEG基础模型的解码与预训练，涉及Transformer架构、位置编码和掩码策略，与EEG、深度学习、Transformer兴趣直接相关；但摘要未提及运动想象分类、脑机接口具体任务或跨被试迁移学习，因此这些方向缺少证据支持。",
+        "summary": "该论文指出EEG基础模型多采用随机掩码 patch 重建，可能因高相关通道的信息性 patch 未被掩码而限制表征学习，同时Transformer的位置编码对EEG特性适配不足。作者提出基于图卷积网络的条件位置编码来建模通道间相关性，并引入自适应掩码策略调节掩码 patch 重建难度。实验在十个基准数据集上表明，两种策略单独或组合均达到state-of-the-art或竞争性性能。",
+        "recommended": true
+      }
+    },
+    "b327c127e10b7286146d957adbc7df44fcbee905f1f69bcc71636c07193a208f": {
+      "scored_at": "2026-12-04T20:03:11.568863+00:00",
+      "paper": {
+        "paper_title": "ZarrFM: A Canonical Tensor Storage Architecture for EEG Foundation-Model Pretraining",
+        "paper_abstract": "Statistical models for brain-computer interfaces (BCIs) increasingly require large, heterogeneous EEG corpora, yet existing datasets vary in sampling rates, channel layouts, window lengths, and storage formats, creating substantial preprocessing and I/O overhead. We propose ZarrFM, an execution-oriented representation that complements BIDS by storing a corpus as a single Zarr v3 hierarchy with indexed metadata, canonical channel spaces, explicit masks, hash-stable subject splits, verified event tables, and block-aligned sharding. On real PhysioNet recordings and synthetic corpora, we compare ZarrFM with EDF, FIF, NPY, HDF5, and Parquet. Across 200 recordings, its two-level index reduces metadata queries from 601 requests to 14. Preserving native signal codes reduces storage from 42.4 MB/hour in EDF to 22.7 MB/hour, while block-aligned sampling reaches 3,131 windows/s, up to 11 times faster than Parquet. Reads remain bit-identical across independent Zarr implementations, and concurrent failure-injected appends recover without data loss. These results show that ZarrFM can provide a compact, interoperable, and execution-efficient storage layer for large-scale EEG pretraining.",
+        "paper_url": "http://arxiv.org/abs/2611.11149v1",
+        "published": "2026-11-08T05:42:17Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文聚焦EEG数据的存储格式与I/O效率，与用户兴趣中的EEG及大规模EEG预训练数据基础设施有间接关联；但没有证据表明其涉及运动想象分类、深度学习/Transformer模型或跨被试迁移学习。因此属于邻近领域的基础设施工作，而非核心研究问题的直接匹配。",
+        "summary": "论文提出ZarrFM，一种面向EEG基础模型预训练的数据表示与存储架构，用单一Zarr v3层级组织语料，并包含索引元数据、规范通道空间、显式掩码、受试者划分和事件表等设计。作者在PhysioNet真实记录和合成语料上，将ZarrFM与EDF、FIF、NPY、HDF5和Parquet进行比较，报告元数据查询减少、存储压缩和采样吞吐提升。结果强调其可作为大规模EEG预训练的紧凑、可互操作且执行高效的存储层。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -1422,7 +1582,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:427e62088c18bd43e5c549bde098506d22fb0300bf10f71e0cf040a03b16b024": "2026-12-04T00:03:35.283778+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:7d7cbbfb927752ba6b58ee08255e875588aa7d4b6faed91a6b55cf4bd70f9b75": "2026-12-04T00:03:35.283778+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e6e50d0798492d03f8d77be8286ca88e54de29cc6be162eee1652e07e37a4e52": "2026-12-04T00:03:35.283778+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:26e20781ea8ed5885c01d04fe5d4752707caea1a918d1f70c4658adb421d651d": "2026-12-04T00:03:35.283778+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:26e20781ea8ed5885c01d04fe5d4752707caea1a918d1f70c4658adb421d651d": "2026-12-04T00:03:35.283778+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:04e8422620279107d17d6c0ea74040ce0514a451bfe5ad6b78d0dcaad9f172cc": "2026-12-04T20:03:14.515611+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:5471f192401ce9a41c7cd1cff95a4ffdb0c5122ba228260ee0b8c45be2921c3c": "2026-12-04T20:03:14.515611+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:a3725ad6024c06581e73f6be9795c3c7705c321d94a6c95bde7475b19ca364c7": "2026-12-04T20:03:14.515611+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:78e62bf236e16e65335ff307268a637c80d1b1902ad1bc0453dda2849e30582f": "2026-12-04T20:03:14.515611+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8c2ca7cb4e1d6eee4de0f37900676e063b40e94ce6fc2ea4cad0fd1be0b1f1b0": "2026-12-04T20:03:14.515611+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -1434,6 +1599,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-01": "2026-12-01T14:43:33.153908+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-02": "2026-12-01T22:03:17.229951+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-03": "2026-12-02T20:29:09.346790+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-04": "2026-12-04T00:03:35.283778+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-04": "2026-12-04T00:03:35.283778+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-05": "2026-12-04T20:03:14.515611+00:00"
   }
 }
