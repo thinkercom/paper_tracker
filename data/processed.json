@@ -1530,6 +1530,86 @@
         "summary": "论文提出ZarrFM，一种面向EEG基础模型预训练的数据表示与存储架构，用单一Zarr v3层级组织语料，并包含索引元数据、规范通道空间、显式掩码、受试者划分和事件表等设计。作者在PhysioNet真实记录和合成语料上，将ZarrFM与EDF、FIF、NPY、HDF5和Parquet进行比较，报告元数据查询减少、存储压缩和采样吞吐提升。结果强调其可作为大规模EEG预训练的紧凑、可互操作且执行高效的存储层。",
         "recommended": false
       }
+    },
+    "5bb2bf29da830c8d3a70b5aeb6c6f498d67777fe99f26893a4828be1815e1ab4": {
+      "scored_at": "2026-12-06T06:10:59.316041+00:00",
+      "paper": {
+        "paper_title": "An In-Ear Sleep Modulation SoC Featuring a CNN-LSTM Accelerator with Long-Kernel Memory Reuse and Runtime Dynamic Quantization",
+        "paper_abstract": "This work presents a 65 nm SoC for closed-loop in-ear sleep modulation. The SoC performs low-noise in-ear EEG sensing, CNN-LSTM-based sleep stage classification, and phase-specific auditory stimulation under 1 mW. A dedicated accelerator is developed, featuring a memory reuse technique to efficiently process long kernels required for low-frequency EEG feature extraction. A runtime dynamic quantization is incorporated, reducing model size by 3.88 times with only a 0.28% loss in accuracy. A sensitivity of 98.3% is achieved for deep sleep detection, enabling effective sleep modulation.",
+        "paper_url": "http://arxiv.org/abs/2611.11103v1",
+        "published": "2026-11-08T03:34:55Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 60,
+        "reason": "论文涉及EEG传感与基于CNN-LSTM的睡眠分期分类，与用户兴趣中的EEG和深度学习有明确关联；但未涉及运动想象分类、脑机接口范式、Transformer或跨被试迁移学习，核心任务属于睡眠调制而非运动想象BCI。相关证据主要停留在EEG信号处理和深度学习分类的邻近层面。",
+        "summary": "该工作提出一款65 nm闭环耳内睡眠调制SoC，集成低噪声耳内EEG传感、CNN-LSTM睡眠分期分类和相位特异性听觉刺激，功耗低于1 mW。专用加速器采用长核内存复用技术处理低频EEG特征提取，并引入运行时动态量化，使模型尺寸缩小3.88倍、精度仅损失0.28%。深度睡眠检测灵敏度达到98.3%，用于支持有效的睡眠调制。",
+        "recommended": false
+      }
+    },
+    "32e7f6f26e3d4f2b5e86dea514faff58a9e991d8e2e58422553d9fb0e7d3315a": {
+      "scored_at": "2026-12-06T06:11:03.109047+00:00",
+      "paper": {
+        "paper_title": "EEGFaceSem: An EEG Benchmark with Paired Generative Latents for Semantic Visual Modeling",
+        "paper_abstract": "Electroencephalography (EEG) is widely used to measure brain activity for brain-computer interface applications for its non-invasive nature and high temporal resolution. However, progress in modeling the neural responses to visual semantics has been limited by a reliance on fixed image collections that lack the fine-grained control needed to isolate fine-grained changes in visual features and their relation to perception. In this work, we present EEGFaceSem, a large-scale dataset pairing high-quality EEG with photorealistic face images synthesized from a generative model. We provide the generative latent vector for each stimulus, enabling research into the continuous mapping between a visual latent space and neural representations. Each participant's brain responses were recorded while they attended to specific semantic features (e.g., smiling, hair color) in a rapid serial visual presentation paradigm. The dataset contains EEG signals from 30 participants, totaling 67,200 time-locked EEG recordings. We present benchmarks for single-trial semantic classification under single-subject, cross-subject, and subject-adapted settings, as well as for cross-subject voting that aggregates per-stimulus predictions across participants. We further demonstrate the dataset's unique utility with two complementary applications: deriving semantic directions in the latent space for brain-supervised image editing, and conditioning a generative model on brain-decoded labels for brain-supervised image generation. Our dataset paves the way for advancing brain-computer interfaces (BCI) for semantic-level visual saliency detection and brain-supervised generative modeling. Our dataset and code are openly released at OSF (https://osf.io/2guk3/) and at HuggingFace https://huggingface.co/datasets/yefllower/EEGFaceSem.",
+        "paper_url": "http://arxiv.org/abs/2611.10781v1",
+        "published": "2026-11-07T15:07:32Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "论文属于EEG与脑机接口方向，并包含跨被试语义分类基准，与用户的EEG、BCI和跨被试迁移学习兴趣有明确关联；但任务为语义视觉分类而非运动想象分类，摘要也未提及Transformer或具体的深度迁移学习模型。",
+        "summary": "论文提出EEGFaceSem，一个将高质量EEG与生成模型合成的逼真人脸图像配对的大规模数据集，并为每个刺激提供生成潜在向量，以研究视觉潜在空间与神经表征之间的连续映射。30名参与者在快速序列视觉呈现范式中注意特定语义特征，数据集包含67,200段时间锁定EEG记录。论文给出了单试次语义分类在单被试、跨被试和主体适应设置下的基准，以及跨被试投票方法，并展示了脑监督图像编辑和脑监督图像生成两个应用。",
+        "recommended": true
+      }
+    },
+    "d9e621866637e296d9aef2d8d36405f4d4745693ba021eb7e0240d948b3ca177": {
+      "scored_at": "2026-12-06T06:11:07.869404+00:00",
+      "paper": {
+        "paper_title": "Expert Spindles in the Wild: Enriched Supervision for a Dense Detector",
+        "paper_abstract": "Sleep spindles are a hallmark of healthy NREM sleep whose frequency, amplitude, density, duration and topography vary with brain maturation, age and disease. Their manual annotation is impractical and variable between scorers, yet the public references used to train automatic detectors cover these characteristics only partially: stage N2 only, a single central derivation, or short pre-selected segments. Measuring duration and density requires dense detectors that learn event boundaries from annotated onsets and offsets, and therefore inherit the protocol under which those boundaries were scored. We introduce Expert Spindles in the Wild (ESW), a stage-agnostic expert spindle annotation set covering 19 complete MASS-SS2 recordings ($\\approx$150 h of continuous EEG, 29,819 events). A sleep neurophysiologist annotated the recordings using the full EEG montage, blinded to sleep-stage labels and prior spindle annotations. On the 15 nights shared with historical scorers, ESW recovers 92.7% of E1 and 73.7% of E2 events, while recovering 81.6% of the MODA expert-consensus events on the common excerpts. Despite stage-blind annotation, 99.0% of ESW events occur in N2/N3. Used to train a fixed dense detector on a frozen SleepFM encoder, ESW reaches an event-level $F_1$ of 0.680 on 166 unseen MODA subjects, compared with 0.635 for E2 ($ΔF_1$ = +0.045, paired-bootstrap 95% CI [0.024, 0.065]). ESW is thus useful supervision for cross-dataset detection, and closer annotation-level agreement with the MODA consensus did not translate into better transfer performance in this experiment. The annotations are released under the MASS data-use terms (https://doi.org/10.5281/zenodo.23894975).",
+        "paper_url": "http://arxiv.org/abs/2611.09576v1",
+        "published": "2026-11-06T15:12:42Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 48,
+        "reason": "论文属于EEG睡眠纺锤波检测与专家标注，涉及密集事件检测、深度学习编码器和跨数据集迁移，因此与“EEG、深度学习、迁移学习”有间接关联；但未涉及脑机接口、运动想象分类或Transformer，且其迁移是跨数据集检测而非跨被试运动想象迁移，核心任务不匹配。",
+        "summary": "论文提出ESW专家睡眠纺锤波标注集，覆盖19个完整MASS-SS2记录、约150小时连续EEG和29,819个事件，由睡眠神经生理学家在不知睡眠分期和既往标注的情况下使用全导联标注。ESW在共享夜晚中恢复了92.7%的E1和73.7%的E2事件，并在共同片段中恢复81.6%的MODA专家共识事件，99.0%的事件位于N2/N3。用ESW训练冻结SleepFM编码器上的固定密集检测器，在166名未见MODA受试者上达到事件级F1 0.680，高于E2的0.635，ΔF1为+0.045。作者认为ESW可作为跨数据集检测的有效监督，但本实验中与MODA共识更接近的标注一致性并未带来更好的迁移性能。",
+        "recommended": false
+      }
+    },
+    "03452bbb1e8865bc488d4f85af70504e80c5b55cd99f4e38be93b9e936d1a77b": {
+      "scored_at": "2026-12-06T06:11:10.996681+00:00",
+      "paper": {
+        "paper_title": "fNIRSAtlas: A Large-Scale Benchmark for Functional Near-Infrared Spectroscopy Classification",
+        "paper_abstract": "Functional near-infrared spectroscopy (fNIRS) is a promising modality for brain-computer interfaces and cognitive state decoding, but progress in machine learning for fNIRS has been limited by small, isolated datasets and inconsistent evaluation protocols. We introduce fNIRSAtlas, the largest open benchmark for fNIRS classification to date, comprising 23 classification tasks from 19 public data collections, spanning diverse experimental paradigms, including motor execution, motor imagery, mental arithmetic, working memory, and emotion recognition. fNIRSAtlas provides a fully automated pipeline from raw data to evaluation and defines standardized benchmark tasks for both cross-subject and within-subject classification, ensuring reproducible comparison of methods. We evaluate a variety of baseline models from fNIRS and related neuroimaging and time-series machine learning literature on the benchmark. Our results demonstrate that performance varies substantially across tasks and that methods validated on limited data -- especially deep learning approaches -- often fail to generalize beyond their original evaluation. fNIRSAtlas serves as an extensible, open, and reproducible benchmark to support more robust and cumulative progress in machine learning for fNIRS data. Our code and data can be found at https://fnirsatlas.github.io.",
+        "paper_url": "http://arxiv.org/abs/2611.10082v1",
+        "published": "2026-11-06T14:17:51Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "论文聚焦fNIRS脑机接口分类基准，包含运动想象任务、跨被试与试次内分类，并评估深度学习等基线，与脑机接口、运动想象分类和跨被试泛化密切相关。它不涉及EEG或Transformer的具体方法，因此对这些兴趣方向缺乏直接证据支持。",
+        "summary": "该文提出fNIRSAtlas，一个面向fNIRS分类的大规模开放基准，汇集19个公开数据集的23个分类任务，涵盖运动执行、运动想象、心算、工作记忆和情绪识别等范式。它提供从原始数据到评估的自动化流程，并定义跨被试和试次内标准化任务。作者在基准上评估了多种fNIRS及相关神经影像和时间序列机器学习基线，发现任务间性能差异明显，且在有限数据上验证的方法（尤其是深度学习方法）常难以泛化。",
+        "recommended": true
+      }
+    },
+    "8f9cab34abc85c8fc60874bc757d709fdc0c4d47334a95ac9193f2f2a9077b19": {
+      "scored_at": "2026-12-06T06:11:16.039274+00:00",
+      "paper": {
+        "paper_title": "Mosaic:montage-agnostic self-distilled graph learning for subject-independent ieeg seizure detection",
+        "paper_abstract": "Intracranial EEG provides high signal-to-noise ratio and spatial resolution for detecting epileptic activity, but patient-specific electrode placement leads to substantial variation in channel count and montage across subjects. This heterogeneity limits the generalization of existing detectors under subject-independent evaluation. We propose MOSAIC (MOntage-agnostic Self-distilled Adaptive Inter-channel Connectivity learning), a lightweight graph-learning framework for subject-independent iEEG seizure detection. MOSAIC pairs a shared convolutional channel encoder with a patient-agnostic channel-attention module that infers a weighted inter-channel adjacency matrix from the encoded features, requiring no fixed montage graph. An exponential moving average self-distillation objective regularizes each prediction toward a slowly updated per-patient teacher. Across four public iEEG corpora (SWEC-ETHZ long- and short-term, Mayo, FNUSA), MOSAIC outperforms state-of-the-art baselines in F2 and Cohen's $κ$ while learning more stable inter-channel adjacencies, demonstrating that self-distilled connectivity learning transfers across unseen implantations.",
+        "paper_url": "http://arxiv.org/abs/2611.09496v1",
+        "published": "2026-11-06T14:15:57Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "论文涉及iEEG信号、深度学习以及跨被试/受试者独立评估下的通道异质性建模，与用户的EEG和跨被试迁移学习兴趣有明确关联；但其任务是癫痫检测而非BCI或运动想象分类，摘要中也未涉及Transformer。整体属于相关但非核心任务匹配。",
+        "summary": "论文提出MOSAIC，一种用于受试者独立iEEG癫痫检测的轻量图学习框架。该方法结合共享卷积通道编码器与患者无关的通道注意力模块，从编码特征推断加权通道邻接矩阵，无需固定蒙太奇图。它使用指数移动平均自蒸馏目标，将每个预测正则化到缓慢更新的患者教师模型。在四个公开iEEG数据集上，MOSAIC在F2和Cohen's κ上优于现有基线，并学习到更稳定的通道邻接关系。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -1587,7 +1667,11 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:5471f192401ce9a41c7cd1cff95a4ffdb0c5122ba228260ee0b8c45be2921c3c": "2026-12-04T20:03:14.515611+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:a3725ad6024c06581e73f6be9795c3c7705c321d94a6c95bde7475b19ca364c7": "2026-12-04T20:03:14.515611+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:78e62bf236e16e65335ff307268a637c80d1b1902ad1bc0453dda2849e30582f": "2026-12-04T20:03:14.515611+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8c2ca7cb4e1d6eee4de0f37900676e063b40e94ce6fc2ea4cad0fd1be0b1f1b0": "2026-12-04T20:03:14.515611+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8c2ca7cb4e1d6eee4de0f37900676e063b40e94ce6fc2ea4cad0fd1be0b1f1b0": "2026-12-04T20:03:14.515611+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:32e7f6f26e3d4f2b5e86dea514faff58a9e991d8e2e58422553d9fb0e7d3315a": "2026-12-06T06:11:19.470896+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:03452bbb1e8865bc488d4f85af70504e80c5b55cd99f4e38be93b9e936d1a77b": "2026-12-06T06:11:19.470896+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8f9cab34abc85c8fc60874bc757d709fdc0c4d47334a95ac9193f2f2a9077b19": "2026-12-06T06:11:19.470896+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:5bb2bf29da830c8d3a70b5aeb6c6f498d67777fe99f26893a4828be1815e1ab4": "2026-12-06T06:11:19.470896+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -1600,6 +1684,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-02": "2026-12-01T22:03:17.229951+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-03": "2026-12-02T20:29:09.346790+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-04": "2026-12-04T00:03:35.283778+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-05": "2026-12-04T20:03:14.515611+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-05": "2026-12-04T20:03:14.515611+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-06": "2026-12-06T06:11:19.470896+00:00"
   }
 }
