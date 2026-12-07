@@ -1610,6 +1610,70 @@
         "summary": "论文提出MOSAIC，一种用于受试者独立iEEG癫痫检测的轻量图学习框架。该方法结合共享卷积通道编码器与患者无关的通道注意力模块，从编码特征推断加权通道邻接矩阵，无需固定蒙太奇图。它使用指数移动平均自蒸馏目标，将每个预测正则化到缓慢更新的患者教师模型。在四个公开iEEG数据集上，MOSAIC在F2和Cohen's κ上优于现有基线，并学习到更稳定的通道邻接关系。",
         "recommended": true
       }
+    },
+    "36798852cd1421018192dc70f98363b4c1bd9570306d33bd5fc721d097e17e59": {
+      "scored_at": "2026-12-07T06:39:42.370048+00:00",
+      "paper": {
+        "paper_title": "Exact test-trial copies in motor-imagery EEG benchmarks: controlled effects on scores and decoder rankings, and a separate-run test of model selection",
+        "paper_abstract": "Exact copies of test trials in training data can inflate electroencephalography (EEG) decoding accuracy, distort decoder rankings and alter model selection. We investigated these consequences using four public motor-imagery datasets and five decoder architectures. Fixed-support identity swaps showed that, relative to a matched partner-trial copy, a trial's own copy increased its mean correct-class probability in every participant at the final-epoch or deterministic linear read-out, with mean effects ranging from 1.18 to 34.20 probability points on the respective pipelines' scales. On matched Lee2019 training sets, own-copy exposure changed 17.9-29.6% of scored-trial decisions between correct and incorrect, compared with 1.1-4.0% under placebo swaps. In HS-Stroke, natural duplicates inflated balanced accuracy (BA) by 2.25, 9.40 and 19.25 percentage points for tangent-space logistic regression, EEGNet and ShallowConvNet, respectively, reversing the ranking of the two convolutional decoders (distortion: 9.85 BA points; 95% CI [8.28, 11.43]). Direct exposure accounted for 12.18 of EEGNet's 14.15 BA points of inflation on exposed trials along a half-density decomposition path. Single-copy effects only partially predicted sliding-window inflation and did not reliably predict ranking distortion. In a separate-run evaluation involving 83 participants, contamination changed the early-stopped model selection but not the final-epoch selection. The estimated cost of the early-stopped selection change was 9.01 BA points (95% re-selection interval [0.00, 11.16]), leaving its statistical significance inconclusive. These findings highlight the need to assess performance inflation, decoder rankings and model-selection changes separately, and to evaluate the cost of model selection on uncontaminated data.",
+        "paper_url": "http://arxiv.org/abs/2612.07565v1",
+        "published": "2026-12-04T14:39:45Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "该论文直接涉及脑电运动想象分类基准、深度学习解码器评估与模型选择，与用户关注的EEG、运动想象分类和深度学习高度相关，对实验评估和数据泄漏问题有参考价值。摘要未涉及Transformer架构，也未明确研究跨被试迁移学习，因此这两个兴趣方向缺乏证据支持。",
+        "summary": "论文研究了训练数据中出现测试试次精确副本时，对运动想象EEG解码准确率、解码器排名和模型选择的影响。作者使用四个公开数据集和五种解码器架构，发现自身副本会提高正确类概率并改变试次判定，自然重复样本还会显著抬高平衡准确率并可能反转卷积解码器排名。另一项涉及83名参与者的独立运行评估显示，污染改变了早停模型选择但未改变最终轮次选择，且该变化成本的不确定性较大。作者强调应分别评估性能膨胀、解码器排名和模型选择变化。",
+        "recommended": true
+      }
+    },
+    "4791d6c78cfe208790b814db0c276d4c34671570d332b3d1e4f17a5196f8469a": {
+      "scored_at": "2026-12-07T06:39:46.384144+00:00",
+      "paper": {
+        "paper_title": "MDFNet: Multi-Dimension Fusion of EEG Features for Auditory Spatial Attention Decoding",
+        "paper_abstract": "Auditory spatial attention decoding (ASAD) aims to identify the attended direction in multi-speaker environments using EEG signals. Although several ASAD algorithms report high decoding accuracy with within-trial evaluation strategies on specific EEG datasets, their performance typically declines significantly when the evaluation strategy deviates from predefined settings, revealing limited generalizability for practical applications. We propose MDFNet, a novel model that performs multi-dimension fusion of EEG signals across spatial, frequency-band, and temporal dimensions to extract key neural features associated with auditory spatial attention. Experiments on two ASAD datasets demonstrate that MDFNet consistently outperforms the compared baselines across various decoding window lengths, while reducing model complexity. Furthermore, analyses of region-restricted and single-band inputs reveal decoding patterns consistent with previous findings on auditory spatial attention, providing evidence that MDFNet captures task-relevant EEG information and supporting its design rationale. Code is available at https://github.com/xuxiran/MDFNet.",
+        "paper_url": "http://arxiv.org/abs/2612.07083v1",
+        "published": "2026-12-04T08:45:11Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文与用户兴趣在EEG信号解码和深度学习模型上有明确关联，且属于脑机接口中的听觉注意解码方向；但未涉及运动想象分类、Transformer或跨被试迁移学习，摘要中的泛化性讨论也不能等同于跨被试迁移。整体属于邻近任务的方法参考，而非核心问题直接匹配。",
+        "summary": "该论文研究听觉空间注意解码，目标是用EEG识别多说话人环境中的注意方向。作者提出MDFNet，在空间、频带和时间维度上融合EEG特征，以提取与听觉空间注意相关的神经特征。在两个ASAD数据集上的实验显示，MDFNet在不同解码窗口长度下优于对比基线，并降低模型复杂度；区域限制和单频带输入分析给出了与既往听觉空间注意发现一致的解码模式。",
+        "recommended": false
+      }
+    },
+    "858f77e38dba2c6ac03b9923433a3fa0529f2ce47ac1cc56565a6b1ede3c5bdf": {
+      "scored_at": "2026-12-07T06:39:50.739268+00:00",
+      "paper": {
+        "paper_title": "Meditation Induced Modulation of Functional Connectivity",
+        "paper_abstract": "Focused attention meditation (FAM) is both a sustained cognitive task and a therapeutic tool, yet how training changes large-scale brain coordination is not well understood. We study how six weeks of Japa meditation training with two different mantras, the Hare Krishna (HK) mantra and the shorter Sa-Ta-Na-Ma (SA) mantra, changes alpha-band functional connectivity in novice meditators. Phase synchrony between 12 frontoparietal EEG channels is estimated with a reduced interference Rihaczek time-frequency distribution, and the change in phase locking value (PLV) during silent meditation from before to after training is compared between groups in the lower (8-10 Hz) and upper (10-12 Hz) alpha bands. The two groups change in opposite directions: frontoparietal synchrony increases after HK training and decreases after SA training. Edge-wise tests show more group differences in the upper alpha band, with the strongest effect on the CP3-CPz connection. While classifiers trained on session-averaged PLV changes perform poorly, classifiers using window-level PLV changes reach up to 78.2% accuracy and an area under the curve of 0.87, indicating that the time-varying structure of connectivity carries information lost by averaging.",
+        "paper_url": "http://arxiv.org/abs/2612.06460v1",
+        "published": "2026-12-03T19:29:17Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 42,
+        "reason": "论文使用EEG并涉及分类器，与用户对EEG信号分析的兴趣有间接关联；但核心任务是冥想训练引起的alpha频段功能连接变化，未涉及运动想象分类、脑机接口、深度学习、Transformer或跨被试迁移学习，因此与核心研究方向匹配有限。",
+        "summary": "研究六周Japa冥想训练（Hare Krishna与Sa-Ta-Na-Ma两种咒语）对新手冥想者alpha频段功能连接的影响。使用Rihaczek时频分布估计12个额顶EEG通道的相位同步，并比较训练前后静默冥想中低、高alpha频段的相位锁定值变化。两组变化方向相反：HK训练后额顶同步增强，SA训练后减弱，高alpha频段组间差异更明显，CP3-CPz连接效应最强。基于窗口级PLV变化的分类器最高达到78.2%准确率和0.87的AUC，而基于会话平均PLV变化的分类器表现较差。",
+        "recommended": false
+      }
+    },
+    "a8e1da5a373cfc797c5f71c72fa371b01f829ceaab24945148967ae3296423be": {
+      "scored_at": "2026-12-07T06:39:55.943381+00:00",
+      "paper": {
+        "paper_title": "Spike tracking tunes a low-bandwidth analog feature for intracortical brain-computer interfaces",
+        "paper_abstract": "Intracortical brain-computer interfaces (iBCIs) require informative neural features to decode motions or intentions. Traditional threshold-crossing rates (TCRs) discard spikes below the threshold. Features built from filtering, rectification and integration avoid the threshold, but their frequency bands have been selected without a principled metric and their integration has not been examined systematically. We propose leaky-integrated spiking activity (LISA), a causal feature whose frequency band is set for each subject by a label-free metric, the spike-tracking signal-to-noise ratio (st-SNR), and whose RC integrator weights recent activity exponentially. Across five datasets from three species, the st-SNR band lay close to the best decoding band, the RC integrator improved decoding performance over a window of equal smoothing with recurrent and transformer decoders, and LISA achieved decoding performance comparable to or superior to that of other baselines. LISA can also be computed in the analog domain, reducing the bandwidth by 800x. These results demonstrate that LISA offers a promising low-bandwidth solution for next-generation, fully implantable wireless iBCI systems.",
+        "paper_url": "http://arxiv.org/abs/2612.06449v1",
+        "published": "2026-12-03T19:21:19Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文属于脑机接口领域，涉及神经特征提取与解码，与用户的脑机接口兴趣有间接关联；但研究对象是颅内脑机接口的脉冲/模拟特征，不是 EEG，也未涉及运动想象分类或跨被试迁移学习。摘要仅将 Transformer 解码器作为对比方法之一，没有围绕 Transformer 架构或迁移学习展开，因此匹配证据有限。",
+        "summary": "论文提出一种用于颅内脑机接口的因果特征 LISA（leaky-integrated spiking activity），其频带通过无标签指标 st-SNR 按被试设定，并使用 RC 积分器对近期活动进行指数加权。作者在来自三个物种的五个数据集上评估，发现 st-SNR 频带接近最佳解码频带，RC 积分器在等平滑窗口下优于 recurrent 和 transformer 解码器，LISA 解码性能与其他基线相当或更优。LISA 还可在模拟域计算，将带宽降低 800 倍，作者认为这为下一代全植入无线 iBCI 系统提供了有前景的低带宽方案。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -1671,7 +1735,10 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:32e7f6f26e3d4f2b5e86dea514faff58a9e991d8e2e58422553d9fb0e7d3315a": "2026-12-06T06:11:19.470896+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:03452bbb1e8865bc488d4f85af70504e80c5b55cd99f4e38be93b9e936d1a77b": "2026-12-06T06:11:19.470896+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8f9cab34abc85c8fc60874bc757d709fdc0c4d47334a95ac9193f2f2a9077b19": "2026-12-06T06:11:19.470896+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:5bb2bf29da830c8d3a70b5aeb6c6f498d67777fe99f26893a4828be1815e1ab4": "2026-12-06T06:11:19.470896+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:5bb2bf29da830c8d3a70b5aeb6c6f498d67777fe99f26893a4828be1815e1ab4": "2026-12-06T06:11:19.470896+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:36798852cd1421018192dc70f98363b4c1bd9570306d33bd5fc721d097e17e59": "2026-12-07T06:39:59.104715+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4791d6c78cfe208790b814db0c276d4c34671570d332b3d1e4f17a5196f8469a": "2026-12-07T06:39:59.104715+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:a8e1da5a373cfc797c5f71c72fa371b01f829ceaab24945148967ae3296423be": "2026-12-07T06:39:59.104715+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -1685,6 +1752,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-03": "2026-12-02T20:29:09.346790+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-04": "2026-12-04T00:03:35.283778+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-05": "2026-12-04T20:03:14.515611+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-06": "2026-12-06T06:11:19.470896+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-06": "2026-12-06T06:11:19.470896+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-07": "2026-12-07T06:39:59.104715+00:00"
   }
 }
