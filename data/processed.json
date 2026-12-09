@@ -1674,6 +1674,166 @@
         "summary": "论文提出一种用于颅内脑机接口的因果特征 LISA（leaky-integrated spiking activity），其频带通过无标签指标 st-SNR 按被试设定，并使用 RC 积分器对近期活动进行指数加权。作者在来自三个物种的五个数据集上评估，发现 st-SNR 频带接近最佳解码频带，RC 积分器在等平滑窗口下优于 recurrent 和 transformer 解码器，LISA 解码性能与其他基线相当或更优。LISA 还可在模拟域计算，将带宽降低 800 倍，作者认为这为下一代全植入无线 iBCI 系统提供了有前景的低带宽方案。",
         "recommended": false
       }
+    },
+    "1b708d8031987eeba133b45116d860f250f1d10a8baef8427409410826449fdc": {
+      "scored_at": "2026-12-09T17:29:53.399868+00:00",
+      "paper": {
+        "paper_title": "Impact of the shape parameter on the maximum likelihood estimator of the covariance matrix for the $t$- distributions",
+        "paper_abstract": "This paper investigates the maximum likelihood estimation (MLE) of the covariance matrix for the matrix-variate centered $t$- distribution over $\\mathbb{R}^{p\\times n}$, an elliptical model with a shape parameter controlling the heaviness of its tails. The central contribution deals with the scenario where the shape parameter is unknown. Instead of performing joint estimation of the covariance matrix and the shape parameter, we propose a plug-in strategy. To justify this strategy, we study the behavior of the covariance MLE as a function of an arbitrary input shape parameter. The asymptotic estimation error incurred by using a misspecified shape parameter is explicitly characterized using the Fisher Information Metric distance, and an upper bound is derived. As a second contribution, we design three efficient methods to estimate the shape parameter, including two iterative algorithms, for which we provide theoretical guarantees of convergence and strong consistency. Numerical experiments on both simulated data and real electroencephalographic (EEG) recordings illustrate the theoretical findings and the benefits of accounting for the shape parameter in a brain-computer interface (BCI) classification task.",
+        "paper_url": "http://arxiv.org/abs/2612.13076v1",
+        "published": "2026-12-08T12:32:58Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文在真实EEG记录和BCI分类任务上验证方法，因此与EEG、脑机接口有应用层面的间接关联；其核心是矩阵变量t分布的协方差矩阵最大似然估计与形状参数估计，可能对BCI中的协方差特征建模有参考价值。但摘要没有涉及运动想象分类、深度学习、Transformer或跨被试迁移学习，无法支持这些核心方向的相关性。",
+        "summary": "本文研究矩阵变量中心t分布在R^{p×n}上的协方差矩阵最大似然估计，该模型含控制尾部厚度的形状参数。作者在形状参数未知时提出plug-in策略，并用Fisher信息度量距离刻画形状参数错误设定导致的渐近估计误差及上界。文章还设计三种估计形状参数的方法，其中两种为迭代算法，并提供收敛性与强一致性保证。数值实验在模拟数据和真实EEG记录上进行，并在BCI分类任务中说明考虑形状参数的收益。",
+        "recommended": false
+      }
+    },
+    "e12789e37417025da1069a4befd005425aa6dccf969b5152bcd3cda3d29b5436": {
+      "scored_at": "2026-12-09T17:29:57.675446+00:00",
+      "paper": {
+        "paper_title": "Beyond Reconstruction Error: Evaluating Missing-Channel EEG Recovery by Prediction Preservation in Brain-Computer Interfaces",
+        "paper_abstract": "When electrodes fail after a brain-computer interface (BCI) has been calibrated, the missing electroencephalography (EEG) channels are usually reconstructed so that the decoder can continue to operate, and the reconstruction method is typically chosen by signal error. Whether this choice preserves the decoder's predictions is unclear. We compared spherical-spline interpolation, three models trained for this study (two generative models and the self-attention model SAITS) and the pretrained ZUNA 1.1 model in nine BCI Competition IV Dataset 2a participants and 30 PhysioNet participants, at two channel-loss levels per dataset, with participant-specific Riemannian tangent-space classifiers held fixed. The ranking of methods depended on the criterion. SAITS achieved the lowest missing-channel mean absolute error (MAE) and spherical splines the lowest Frobenius covariance error, whereas all three study-trained models had lower log-Euclidean and affine-invariant Riemannian errors than splines in the BCI dataset. In participants excluded from model fitting and method selection, choosing the method by MAE rather than by prediction-change rate (the disagreement between predictions for reconstructed and fully observed signals) increased prediction changes by 7.9 and 7.0 percentage points with three and six missing BCI channels and by 7.4 points with eight missing PhysioNet channels, but decreased them by 6.9 points with 16. No criterion therefore transferred consistently to held-out participants. Reconstruction methods for covariance-based BCIs should be validated in held-out participants at the intended downstream endpoint, with prediction preservation reported separately from decoding accuracy.",
+        "paper_url": "http://arxiv.org/abs/2612.12584v1",
+        "published": "2026-12-08T06:58:04Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "该论文与EEG、脑机接口和运动想象数据集（BCI Competition IV 2a）密切相关，关注缺失通道恢复及其对下游解码预测的影响，并使用自注意力模型和生成模型，涉及深度学习在EEG信号恢复中的应用。但它不直接研究运动想象分类算法或跨被试迁移学习；分类器为被试特异的Riemannian分类器，跨被试仅体现为留出被试验证，证据有限。",
+        "summary": "论文比较球形样条插值、两个生成模型、自注意力模型SAITS和预训练ZUNA在BCI缺失EEG通道恢复中的表现，使用BCI Competition IV Dataset 2a和PhysioNet数据，并固定被试特异的Riemannian切空间分类器。结果显示不同误差准则下方法排名不同：SAITS缺失通道MAE最低，球形样条协方差Frobenius误差最低。在未参与模型拟合和方法选择的被试中，按MAE而非预测变化率选择方法，会在不同缺失通道数下使预测变化率有升有降，没有准则能一致迁移到留出被试。作者建议面向协方差BCI的重建方法应在留出被试和预期下游端点上验证，并单独报告预测保持情况。",
+        "recommended": true
+      }
+    },
+    "293785ca87ed2c973c123242d74105fd5b06b40f6df795138bffd9cd3c2640ac": {
+      "scored_at": "2026-12-09T17:30:01.489011+00:00",
+      "paper": {
+        "paper_title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
+        "paper_abstract": "Electroencephalography (EEG) foundation models have shown promising transferability across downstream decoding tasks, yet most studies focus on cross-subject generalization or static within-subject evaluation. In practice, EEG systems are often used repeatedly by the same individual, requiring sustained adaptation to temporally evolving subject-specific signals. In this work, we study multi-block within-subject EEG adaptation from a continual learning perspective. We show that preserving chronological structure is essential, as temporal disruption changes the causal evaluation structure and can overestimate practical adaptation performance. To this end, we introduce a rolling-origin benchmark for continual within-subject EEG adaptation, which preserves temporal structure and enables reproducible evaluation of fixed-label EEG decoding under within-subject temporal drift. We further propose Rolling-Origin Subject-specific Adaptation (ROSA), a continual adaptation framework for pretrained EEG encoders. ROSA combines context-specific low-rank adapters for plastic updates, a lightweight router for task-free context selection, and raw-EEG-free head consolidation for stability across blocks. Experiments on three datasets show that ROSA consistently outperforms representative CL baselines, achieving relative gains of at least 4.88%, 2.67%, and 1.68% on BCI2a, ISRUC, and HMC, respectively. These results highlight the potential of continual within-subject adaptation for long-term personalized EEG foundation models.",
+        "paper_url": "http://arxiv.org/abs/2612.12572v1",
+        "published": "2026-12-08T06:49:10Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 82,
+        "reason": "论文直接涉及EEG、脑机接口和深度学习，并围绕EEG基础模型的被试内持续适应展开；其中BCI2a实验与运动想象分类有一定关联。但摘要没有明确涉及Transformer结构，核心也不是跨被试迁移学习，而是同一被试随时间演化的持续学习，因此与部分研究兴趣仅有间接或未获证据支持。",
+        "summary": "论文从持续学习角度研究同一被试多block的EEG适应，指出保留时间顺序对因果评估和实际适应性能很重要。作者提出rolling-origin基准，以及面向预训练EEG编码器的ROSA框架，结合上下文特定低秩适配器、轻量router和head consolidation。三个数据集实验显示ROSA优于代表性持续学习基线，并报告了相对增益。",
+        "recommended": true
+      }
+    },
+    "a90cb5a41c7340ab63d2f2c2b2cc8095360340533ea99664dec2f6b847697d47": {
+      "scored_at": "2026-12-09T17:30:05.358460+00:00",
+      "paper": {
+        "paper_title": "Quantifying Neurophysiological Interpretations of Decoding Models for EEG-Based Brain-Computer Interfaces",
+        "paper_abstract": "Attribution maps are widely used to verify whether deep-learning EEG decoders rely on expected brain regions, but this verification remains visual. Visual comparison cannot distinguish whether a decoder uses the intended physiological mechanism, an adjacent signal, or structure in the data and architecture. This study makes the verification quantitative and falsifiable. We propose the Neurophysiological Interpretability Framework for EEG-Decoders (NIFE), which quantifies whether an EEG decoder relies on a neurophysiological prior, a brain region with a frequency band or time window stated in advance. NIFE checks that recordings carry class information in that brain region, scores the decoder's attribution there against the raw input, an untrained network and a signal-matched reference, and tests whether the decoder's accuracy depends on the brain region. We evaluate NIFE on deep learning architectures (EEGNet, ATCNet, and EEG-Conformer) across three BCI paradigms: SSVEP, P300, and motor imagery (MI). The SSVEP prior held on every test. A P300 prior whose brain region is known to be misspecified failed both the attribution and dependence tests for every decoder. An MI prior misspecified in sign was flagged before training. On SSVEP, the decoder whose attribution was most concentrated on the expected brain region depended on that region least specifically. Neurophysiological grounding cannot be established from accuracy or attribution alone. Validating or comparing decoders requires attribution and dependence tests together, against references from the data and the architecture. NIFE quantifies physiological grounding, which can inform the transparency expected of EEG-based medical devices.",
+        "paper_url": "http://arxiv.org/abs/2612.12559v1",
+        "published": "2026-12-08T06:36:20Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "论文直接涉及EEG脑机接口与深度学习解码器，并在运动想象（MI）等BCI范式上评估EEGNet、ATCNet、EEG-Conformer，因此与EEG、BCI、深度学习和MI有明确关联。其核心是解码模型的可解释性与神经生理先验量化，并未直接研究运动想象分类性能、Transformer架构或跨被试迁移学习，这些兴趣缺少证据支持。",
+        "summary": "论文提出NIFE框架，用定量且可证伪的方式检验EEG解码器是否依赖预先指定的脑区、频带或时间窗等神经生理先验。NIFE检查记录中该脑区是否包含类别信息，并将解码器归因与原始输入、未训练网络和信号匹配参考进行比较，同时检验解码器准确率是否依赖该脑区。研究在SSVEP、P300和运动想象三个BCI范式上评估EEGNet、ATCNet和EEG-Conformer，并报告SSVEP先验通过测试、P300先验未通过归因和依赖测试等结果。作者认为仅凭准确率或归因无法建立神经生理依据，需要结合归因与依赖测试及数据和架构参考。",
+        "recommended": true
+      }
+    },
+    "4e57979a92bbb6275076fca7b68acd69a9d8e22fcf1c9b66170c75e5386cd64f": {
+      "scored_at": "2026-12-09T17:30:09.741137+00:00",
+      "paper": {
+        "paper_title": "Unified Neural Population Tokenization for Generalizable Decoding Across Recording Conditions",
+        "paper_abstract": "Intracortical brain-computer interfaces require frequent recalibration as neural recordings drift across sessions. Self-supervised neural foundation models aim to eliminate this burden by learning representations from large multi-session data, yet none has achieved zero-shot cross-session decoding. We identify the tokenizer as a key bottleneck. Existing designs commonly introduce session-specific parameters that hinder generalization to unseen sessions. To address this, we introduce the Unified Tokenizer (UT), which contains no session-, subject-, or unit-specific parameters. UT applies a shared temporal encoder to each neuron independently, pools over the neuron dimension to produce a fixed-size representation regardless of population size, and compresses the result into a low-dimensional latent space. The tokenizer is trained with reconstruction and behavioral prediction losses. We prove permutation invariance and derive a finite-population bound on cross-condition token discrepancy. Empirically, on multi-session intracortical spiking recordings, UT recovers a stable latent manifold across sessions separated by over a year. When integrated into existing backbones (NDT2, NEDS), UT raises mean zero-shot cross-session decoding from near-chance (R$^2$ = $-0.01$) to R$^2$ = 0.31, improves few-shot adaptation by up to 58\\%, and with only 30\\% of calibration data, approaches the baseline that uses 60\\%. These results suggest that tokenizer design can improve transfer across recording conditions. Code is available at https://github.com/NinglingGe/Unified-Neural-Population-Tokenization-for-Generalizable-Decoding-Across-Recording-Conditions.",
+        "paper_url": "http://arxiv.org/abs/2612.12440v1",
+        "published": "2026-12-08T04:03:08Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文与脑机接口、跨记录条件泛化和减少校准负担相关，并涉及自监督神经基础模型与深度学习表示学习；但使用的是颅内脉冲记录而非EEG，也未涉及运动想象分类或Transformer。跨被试迁移没有直接证据，主要验证的是跨session零样本/few-shot解码，因此与用户核心兴趣只有部分间接关联。",
+        "summary": "论文指出颅内脑机接口因跨session神经记录漂移需要频繁校准，认为tokenizer是零样本跨session解码的瓶颈，并提出不含session、subject或unit特定参数的Unified Tokenizer。UT对每个神经元独立应用共享时间编码器，在神经元维度池化得到固定大小表示，再压缩到低维潜在空间，并用重建和行为预测损失训练。作者证明排列不变性并推导跨条件token差异的有限总体界；在多session颅内脉冲记录上，UT可跨相隔一年以上的session恢复稳定潜在流形，集成到NDT2、NEDS后把平均零样本跨session解码R²从接近随机（-0.01）提升到0.31，few-shot适应最多提升58%，仅用30%校准数据接近使用60%的基线。",
+        "recommended": false
+      }
+    },
+    "2e157159358fdc297b203dab283d1a5b57f09715a08fbba5aa295f29278a4114": {
+      "scored_at": "2026-12-09T17:30:13.494200+00:00",
+      "paper": {
+        "paper_title": "Flash timing shapes decoder transfer across stimulus codes in c-VEP brain-computer interfaces",
+        "paper_abstract": "Objective. Brain-computer interfaces based on code-modulated visual evoked potentials (c-VEPs) require calibration for new users and stimulus codes, limiting their flexibility. This study investigated which parts of a reconvolution decoder benefit from individual calibration and how flash timing affects temporal response transfer across codes. Approach. The decoder was evaluated in terms of a spatial filter, which forms a weighted sum of electroencephalography (EEG) channels, and a temporal response, which predicts the waveform evoked by a flash sequence. In three public datasets, each part was estimated from the target user or other users at matched training sizes. The effect of flash timing on decoding was tested in simulations and recorded EEG. Main results. Without target-user calibration, mean accuracy on 31.5 s Gold-code trials was 91.0% for new users and 92.4% for codes held out of training (chance 5%). On 2.2 s trials from new users, accuracy was 84.4% from m-sequence to burst codes and 72.2% in reverse (chance 25%). At the largest matched training sizes, individual spatial filters improved accuracy by 2.3 to 11.6 percentage points. Individual temporal responses improved accuracy by 2.3 to 11.3 percentage points within a code book but not detectably across the two code families. In the tested burst codes, every flash had the same duration, so onset and offset responses could not be estimated separately. This reproduced much of the transfer loss from burst to m-sequence codes in simulation, with partial support from recorded EEG. Significance. Training code timing can determine which response components a decoder learns for reuse with new codes. The planned code book and trial window can be assessed before EEG collection to determine whether onset and offset responses can be estimated separately.",
+        "paper_url": "http://arxiv.org/abs/2612.12405v1",
+        "published": "2026-12-08T03:32:49Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "论文属于EEG脑机接口中的c-VEP范式，关注解码器在新用户和新刺激编码间的迁移与校准，与“脑机接口”和“跨被试迁移学习”有明确关联。摘要未涉及运动想象分类、深度学习或Transformer，因此这些兴趣没有证据支持；其迁移对象更偏向跨刺激编码和新用户校准，而非典型运动想象跨被试迁移。",
+        "summary": "研究考察c-VEP脑机接口中重卷积解码器的空间滤波器和时间响应分别从个体校准中获益的程度，以及闪光时序如何影响跨编码的时间响应迁移。实验使用三个公开数据集，在匹配训练规模下比较目标用户与其他用户估计的解码器部件，并通过仿真和记录EEG测试闪光时序效应。结果显示，无目标用户校准下仍可获得较高准确率，个体空间滤波器能提升准确率，个体时间响应在同一码本内有效但跨码本家族迁移不明显。研究认为训练编码的时序会影响可复用响应成分，并可在采集EEG前评估码本和试次窗口。",
+        "recommended": true
+      }
+    },
+    "435ff4b78ad37551bf4fe367614828883004bb40c259fb20788bafef4794cd4c": {
+      "scored_at": "2026-12-09T17:30:17.261485+00:00",
+      "paper": {
+        "paper_title": "Is there a topological signature of spontaneous thought in sleep? A pre-registered test on pre-awakening EEG and dream reports",
+        "paper_abstract": "Dreaming is the most extended form of spontaneous thought, but it is accessible only through reports given after waking. Objective markers of whether a sleeper was experiencing anything would open it to neuroscience. Because spontaneous thought is increasingly characterised by its dynamics, we asked whether the shape of the brain's short-timescale dynamics, rather than its spectral power, carries such a marker. In a pre-registered analysis of five laboratory datasets from a public dream database (1,421 awakenings, 167 participants), we reconstructed the state space of the final 30 seconds of electroencephalography before each awakening and measured its loop structure with persistent homology. In all five datasets and 141 unseen participants, the recordings contained more loop structure than linear surrogates with matched spectra, and a null control on linear input was clean. In non-rapid-eye-movement sleep, topological features alone distinguished awakenings followed by reports of experience from those followed by reports of no experience, above chance but modestly (area under the curve 0.58; adjusted interval 0.53 to 0.63). They added no detectable information to spectral features, and no classifier transferred between laboratories. In rapid-eye-movement sleep only one dataset was eligible, and the test was uninformative. The sleeping brain's dynamics thus have nonlinear geometric structure that tracks the presence of spontaneous mentation in non-rapid-eye-movement sleep, but on present evidence it is not a signature distinct from known spectral correlates of dreaming. We discuss implications for neural markers of spontaneous thought and a blinding procedure for testing them on public report data.",
+        "paper_url": "http://arxiv.org/abs/2612.11605v1",
+        "published": "2026-12-07T18:11:45Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 35,
+        "reason": "论文使用EEG并涉及跨实验室分类器迁移的负面结果，与用户兴趣中的EEG和跨被试迁移有字面关联；但核心任务是睡眠中自发思维的拓扑标记，不是运动想象分类或脑机接口，也未使用深度学习/Transformer方法。整体属于邻近领域间接关联，证据不足以支持更高评分。",
+        "summary": "该研究在五个实验室数据集、167名参与者的1421次觉醒中，分析觉醒前30秒EEG状态空间的环状结构（持续同调），以寻找睡眠中自发思维的客观标记。在非快速眼动睡眠中，拓扑特征能以略高于随机水平（AUC 0.58）区分觉醒后有无体验报告，但对频谱特征没有额外信息，且分类器不能跨实验室迁移；快速眼动睡眠仅一个数据集可用，测试无信息。结论认为睡眠脑动力学具有非线性几何结构，但现有证据下它不是独立于已知频谱相关物的梦境标记。",
+        "recommended": false
+      }
+    },
+    "559bea437e42a6f4f7897222b883bfe95fb831cf452286b9da5bb646a05efa7e": {
+      "scored_at": "2026-12-09T17:30:21.962294+00:00",
+      "paper": {
+        "paper_title": "Electroencephalogram Signal Acquisition System with Machine Learning for Robotic Prosthesis Control: In Vivo Dataset",
+        "paper_abstract": "This study addresses the increasing global need for upper limb prostheses (ULPs), particularly those controlled by electroencephalogram (EEG) signals, due to the rising number of amputations. Focusing on an EEG signal acquisition system integrated with a machine learning (ML)-driven pattern recognition framework, the research investigates the control of a robotic ULP. The study is divided into two phases: EEG data acquisition and pattern recognition using an ensemble of K-nearest neighbors (KNN), support vector machines (SVM), and artificial neural networks (ANN) models within a brain-machine interface. Each ML model demonstrated distinct strengths, KNN in rapid pattern recognition, SVM in reliable state differentiation, and ANN in handling complex, non-linear data relationships. The ensemble ML (eML) leveraged these strengths, achieving approximately 90% accuracy in final training rounds and showing superior performance compared to individual models. The eML was successfully integrated into the robotic ULP control system, demonstrating high potential for real-world applications by efficiently processing brain activity signals and making precise control decisions.",
+        "paper_url": "http://arxiv.org/abs/2612.11012v1",
+        "published": "2026-12-07T13:05:57Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 65,
+        "reason": "论文与EEG、脑机接口和机器学习模式识别相关，属于BCI控制机械假肢的应用方向，对EEG/BCI研究有间接参考价值。但摘要未涉及运动想象分类、深度学习、Transformer或跨被试迁移学习，这些核心兴趣缺乏证据支持。",
+        "summary": "该研究面向上肢假肢的EEG控制，构建了EEG信号采集系统与机器学习模式识别框架，并分为数据采集和模式识别两个阶段。识别阶段集成KNN、SVM和ANN模型，利用各自优势形成集成模型，最终训练轮次准确率约90%。集成模型被接入机器人上肢假肢控制系统，用于处理脑活动信号并做出控制决策。",
+        "recommended": false
+      }
+    },
+    "5183125c5e91f39eca50bae6e91c4a912e94e438f0fcc08928b6cb5f45f8cfb6": {
+      "scored_at": "2026-12-09T17:30:25.359593+00:00",
+      "paper": {
+        "paper_title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+        "paper_abstract": "EEG measures neural electrical activity at millisecond resolution but localizes it poorly, whereas fMRI localizes activity at millimeter scale across the whole brain but only through a hemodynamic response that unfolds over seconds. Simultaneous EEG-fMRI records both from the same brain at the same time, which makes it a natural testbed for multimodal brain representation learning. Public recordings exist, but they differ in file formats, artifact-correction state, timing conventions, and spatial products, and there is no shared protocol that tells whether a model has learned temporally specific cross-modal correspondence or is exploiting recording identity, slow shared state, or artifacts. We present NeuroSync-Bench. First, we curate 16 public OpenNeuro EEG-fMRI datasets and release, as code, one source-aware pipeline that goes from the public accessions to harmonized EEG and ROI time series in any chosen atlas; the eight simultaneous datasets (163 subjects, 1024 runs, 179 hours) form the benchmark, which we process in five atlases. Second, we design a leakage-aware retrieval benchmark: bidirectional segment retrieval among non-overlapping candidates from the same run, subject-wise five-fold cross-validation, subject-cluster bootstrap intervals, and controls that bound what shortcuts can contribute. Under this protocol, retrieval is clearly above chance but far from solved: a dual encoder trained from scratch reaches 0.62-0.63 AUROC (chance 0.50), linear baselines 0.60-0.61, and a baseline that sees only three nuisance summary signals already 0.585. Among five frozen foundation models, one EEG model improves on training from scratch (0.65); frozen fMRI and joint models fall below it, in part because their tokens summarize contexts longer than a retrieval window. Code, timing tables, and candidate definitions will be released.",
+        "paper_url": "http://arxiv.org/abs/2612.10634v1",
+        "published": "2026-12-07T08:56:13Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 48,
+        "reason": "论文涉及EEG表征学习、深度学习模型与按被试划分的交叉验证，与用户对EEG和深度学习/跨被试评估的兴趣有间接关联；但任务是多模态EEG-fMRI检索与泄漏控制，未涉及脑机接口、运动想象分类或明确的跨被试迁移学习。摘要未提供Transformer结构细节，也未证明与运动想象或BCI应用相关。",
+        "summary": "论文提出NeuroSync-Bench，用于同步EEG-fMRI表征学习的泄漏感知基准。作者整理16个OpenNeuro数据集，将其中8个同步数据集（163名被试、1024次采集、179小时）统一处理为多种脑图谱下的EEG与ROI时间序列。基准设计同次采集内双向片段检索、按被试五折交叉验证、被试簇自助区间及捷径控制。结果显示检索显著高于随机但远未解决，从头训练双编码器AUROC约0.62–0.63，线性基线0.60–0.61，仅用三个干扰汇总信号的基线达0.585；五个冻结基础模型中一个EEG模型达0.65。",
+        "recommended": false
+      }
+    },
+    "513eb7ab1a221bbe903534d3717157d98f85feb368b3a53c083488f11638eaa3": {
+      "scored_at": "2026-12-09T17:30:30.162432+00:00",
+      "paper": {
+        "paper_title": "Center-Based Predictive Information for Pruning and Explainability of Mamba-Based EEG Classifiers: A Case Study on Depression Detection",
+        "paper_abstract": "Electroencephalography (EEG) is a promising, low-cost tool for screening major depressive disorder (MDD). Its clinical use, however, requires models that are accurate, compact, and interpretable. Mamba-based EEG classifiers are efficient, yet they are rarely compressed with criteria that assess whether a layer separates the diagnostic classes. This study therefore aims to prune Mamba-based EEG classifiers for MDD detection while preserving performance and explanations. We introduce Center-Based Predictive Information (CBPI), a bounded, directional, training-free measure of how well a layer's representation predicts the target, and use it to guide layer-wise pruning of MambaVision-T and EEGMamba. CBPI-guided pruning is compared with magnitude-based and random pruning on two cohorts, Mumtaz (58 subjects) and TDBRAIN (345 subjects), and explained with Integrated Gradients. On MambaVision-T, pruning removed 76% and 65% of the parameters on Mumtaz and TDBRAIN, accelerating inference by 2.1x and 1.55x, while subject-level AUC was preserved or higher. EEGMamba was already compact, so it lost only 8% and 24% of its parameters, with essentially unchanged performance. At approximately matched parameter budgets, CBPI gave the highest accuracy on Mumtaz, whereas its advantage on TDBRAIN depended on the backbone. Furthermore, Integrated Gradients topographies of the pruned EEGMamba remained nearly identical to the unpruned model (Pearson r >= 0.993) and retained a posterior MDD-related pattern, although this agreement serves as a consistency check rather than independent validation. These findings indicate that CBPI offers a simple route to compressing Mamba-based EEG classifiers with little loss, supporting efficient and interpretable depression screening.",
+        "paper_url": "http://arxiv.org/abs/2612.10062v1",
+        "published": "2026-12-06T22:24:26Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文涉及EEG分类与深度学习模型压缩/可解释性，与用户在EEG和深度学习方面的兴趣有间接关联；但研究对象是抑郁症检测，不是运动想象分类或脑机接口范式，也未涉及跨被试迁移学习或Transformer（Mamba为不同架构），因此核心任务匹配有限。",
+        "summary": "该研究提出Center-Based Predictive Information（CBPI），用于指导基于Mamba的EEG抑郁症检测分类器进行逐层剪枝，并与幅度剪枝和随机剪枝比较。实验在Mumtaz和TDBRAIN两个队列上评估MambaVision-T和EEGMamba，报告在保持或提升受试者级AUC的同时减少参数并加速推理。作者还用Integrated Gradients检查剪枝后模型解释图的一致性，指出该一致性仅是检查而非独立验证。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -1748,7 +1908,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e99472a85a28649e3494d748832ca4832d9815f83c81481acffc013a7237d7a9": "2026-12-09T10:04:46.963820+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1e192604531c7cd54d460110c942637c3e20f6c6bc39154317a7593c8a7c8102": "2026-12-09T10:04:46.963820+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1b919baf42a116f83d012b4fe5c45b2430a8d509dea15f622949f4363a00720a": "2026-12-09T10:04:46.963820+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:b327c127e10b7286146d957adbc7df44fcbee905f1f69bcc71636c07193a208f": "2026-12-09T10:04:46.963820+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:b327c127e10b7286146d957adbc7df44fcbee905f1f69bcc71636c07193a208f": "2026-12-09T10:04:46.963820+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:293785ca87ed2c973c123242d74105fd5b06b40f6df795138bffd9cd3c2640ac": "2026-12-09T17:30:32.506289+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e12789e37417025da1069a4befd005425aa6dccf969b5152bcd3cda3d29b5436": "2026-12-09T17:30:32.506289+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:a90cb5a41c7340ab63d2f2c2b2cc8095360340533ea99664dec2f6b847697d47": "2026-12-09T17:30:32.506289+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2e157159358fdc297b203dab283d1a5b57f09715a08fbba5aa295f29278a4114": "2026-12-09T17:30:32.506289+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:559bea437e42a6f4f7897222b883bfe95fb831cf452286b9da5bb646a05efa7e": "2026-12-09T17:30:32.506289+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -1765,6 +1930,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-06": "2026-12-06T06:11:19.470896+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-07": "2026-12-07T06:39:59.104715+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-08": "2026-12-08T10:06:00.979391+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-09": "2026-12-09T10:04:46.963820+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-09": "2026-12-09T10:04:46.963820+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-10": "2026-12-09T17:30:32.506289+00:00"
   }
 }
