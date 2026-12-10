@@ -1834,6 +1834,150 @@
         "summary": "该研究提出Center-Based Predictive Information（CBPI），用于指导基于Mamba的EEG抑郁症检测分类器进行逐层剪枝，并与幅度剪枝和随机剪枝比较。实验在Mumtaz和TDBRAIN两个队列上评估MambaVision-T和EEGMamba，报告在保持或提升受试者级AUC的同时减少参数并加速推理。作者还用Integrated Gradients检查剪枝后模型解释图的一致性，指出该一致性仅是检查而非独立验证。",
         "recommended": false
       }
+    },
+    "88e9680e160ef590ace2846a0f8e5f3d741c12a7584680f4f3bbcbda659b0998": {
+      "scored_at": "2026-12-10T19:02:42.031516+00:00",
+      "paper": {
+        "paper_title": "Reliability and stability of EEG features commonly used to predict neurodevelopmental outcomes",
+        "paper_abstract": "Features obtained from electroencephalography (EEG) need to be reliable within participants and to discriminate between participants to qualify as clinically relevant predictors of neurodevelopmental outcomes. Little is currently known about how reliability differs between commonly used experimental paradigms, such as visual evoked potentials, auditory oddball tasks, or face perception tasks. Moreover, it is unknown whether amplitude-related features obtained from classical event-related potentials (ERPs) are outperformed in terms of reliability by features derived from resting-state recordings, including power spectra, microstate analyses, or canonical time-series characteristics (catch22). To close these research gaps, we analyzed EEG data sets of over one thousand participants from the Healthy Brain and Child Development (HBCD) cohort, with a focus on the first year of life. Specifically, we scrutinized split-half reliability, long-term stability, and discriminability of the different electrophysiological markers. Our results suggest that simple power-spectral features derived from a resting-state experiment outperformed classical ERPs and microstate features in terms of reliability, long-term stability, and discriminability, followed by catch22-derived features. However, long-term stability was low across features, indicating that stable electrophysiological traits have not yet formed in early life or are not identifiable in such short experimental sessions. Lastly, features closely related to data quality were among the most reliable features. Our work advocates for a reliability-based feature selection approach, offering a decision framework for selecting EEG measures to predict later typical and clinical outcomes.",
+        "paper_url": "http://arxiv.org/abs/2612.15354v1",
+        "published": "2026-12-09T17:39:03Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "该论文属于EEG领域，涉及EEG特征可靠性、稳定性和特征选择，与用户对EEG的通用兴趣有间接关联；但未涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习，因此与核心研究方向匹配度有限。",
+        "summary": "论文利用HBCD队列中一千多名参与者的EEG数据，聚焦生命第一年，比较视觉诱发电位、听觉oddball、面孔知觉等任务以及静息态EEG特征的可靠性。研究考察了分半信度、长期稳定性和区分度，发现静息态简单功率谱特征在信度、稳定性和区分度上优于经典ERP和微状态特征，catch22特征次之。长期稳定性整体较低，且与数据质量密切相关的特征可靠性较高。作者主张采用基于可靠性的特征选择方法。",
+        "recommended": false
+      }
+    },
+    "60d3bec18867d66b6952416e43f65d3b90646b66b3bd983c38b70afcb1c541b0": {
+      "scored_at": "2026-12-10T19:02:48.904586+00:00",
+      "paper": {
+        "paper_title": "The Bonn EEG dataset was never designed for epilepsy diagnosis",
+        "paper_abstract": "Artificial intelligence (AI) systems are often reported to diagnose epilepsy from EEG with near-perfect accuracy, mostly on one public dataset from Bonn University. In this dataset, healthy volunteers were recorded from the scalp and people with epilepsy intracranially, five per group. We asked whether accuracy on this dataset predicts diagnostic performance in new patients. Ten open-source models (four feature-based classifiers and six deep neural networks, including a seizure-pattern network and a transformer) were trained to separate healthy (sets A and B) from interictal (sets C and D) Bonn EEG, evaluated by customary 10-fold cross-validation, and tested on routine scalp EEG from ten participants (five with epilepsy, five controls) of an independent clinical cohort. The models were also trained on 20 other participants and tested on new segments from these participants (subject leakage, as on Bonn) and on the ten held-out participants. On Bonn, every model reached an area under the ROC curve (AUC) of 0.99-1.00, and nine reached 90.5-99.0% accuracy. On clinical EEG, accuracy was 36.0-43.5% and AUC was 0.30-0.38 for all models. Models trained on clinical EEG reached up to 97.0% accuracy when the test segments came from training participants, but 42.7-49.0% (AUC 0.38-0.49) for new participants. Neither model family, size nor epilepsy-specific design altered this pattern. Near-perfect accuracy on the Bonn dataset is reached by every type of model and does not predict diagnostic performance in new patients. It reflects the design of the dataset: diagnosis coincides with recording modality (intracranial versus scalp), each class contains five individuals who cannot be identified, and segments are single channels. The dataset should not be used to support claims of epilepsy diagnosis, seizure detection or seizure prediction. We propose six questions for appraising such claims.",
+        "paper_url": "http://arxiv.org/abs/2612.15061v1",
+        "published": "2026-12-09T14:27:26Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "论文涉及EEG、深度学习、Transformer以及新受试者泛化/受试者泄漏评估，与用户的EEG建模和跨被试泛化兴趣有明确参考价值。但研究主题是癫痫诊断数据集偏差与临床外推，不涉及脑机接口或运动想象分类，因此这两项核心兴趣没有证据支持。",
+        "summary": "论文检验Bonn EEG数据集上的高准确率能否预测新患者的癫痫诊断表现。十种开源模型（含特征分类器和深度网络/Transformer）在Bonn上达到AUC 0.99–1.00，但在独立临床EEG上准确率仅36.0–43.5%、AUC 0.30–0.38。临床数据中同受试者分段可获得高准确率，但新受试者降至42.7–49.0%。作者认为Bonn上的近完美表现反映数据集设计问题，不应支持癫痫诊断、发作检测或发作预测声明。",
+        "recommended": true
+      }
+    },
+    "d4440b2f19eb5d13b5cc1d7ed51ecbf8bc89a7242ee8bb351955e54b5ca6e8f0": {
+      "scored_at": "2026-12-10T19:02:54.961924+00:00",
+      "paper": {
+        "paper_title": "Enhancing Multimodal Emotion Recognition with Swin Transformers and Dynamic Weighted Gating for Federated Learning on Edge Devices",
+        "paper_abstract": "In this paper, we present a deep learning pipeline for multimodal emotion recognition that utilizes Swin Transformers and Dynamic Weighted Gating (SWIN-DWG), where the encoder's mechanism is designed sequentially to alternate between cross-attention and self-attention, thereby enhancing the ability to learn multimodal features from the EEG-AudioVideo (EAV) dataset and achieving a mean accuracy of 79.24%, which represents an 8.38% improvement over a recent pipeline. Next, we propose a non-independent and identically distributed (non-IID) multimodal data partitioning criteria, specifically for the EAV dataset. In addition, with our FedSAP framework of three methods, including FedAvg, FedBN, and FedPer, we illustrate metric improvements compared to the traditional federated learning framework in terms of multimodal learning through two simulation scenarios. Finally, another two deployment cases were conducted on four different NVIDIA edge devices to test the learning capabilities with both personalization and missing modality.",
+        "paper_url": "http://arxiv.org/abs/2612.14667v1",
+        "published": "2026-12-09T09:49:56Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 62,
+        "reason": "论文涉及EEG、Transformer和深度学习，与用户兴趣中的EEG及Transformer方法有明确交集；但其任务是多模态情感识别与联邦学习边缘部署，并非运动想象分类或脑机接口核心任务，也未体现跨被试迁移学习。因此属于邻近方向有参考价值，但未直接匹配核心研究问题。",
+        "summary": "论文提出SWIN-DWG深度学习流程，利用Swin Transformer与动态加权门控，在EEG-AudioVideo数据集上进行多模态情感识别，编码器交替使用交叉注意力和自注意力，报告平均准确率79.24%，较近期流程提升8.38%。论文还提出面向该数据集的非独立同分布多模态数据划分标准，并通过FedAvg、FedBN和FedPer三种方法组成的FedSAP框架，在两种仿真场景下展示相较传统联邦学习框架的指标改进。最后在四种NVIDIA边缘设备上开展两个部署案例，测试个性化与缺失模态下的学习能力。",
+        "recommended": false
+      }
+    },
+    "48ca98a643007173766b714599ecf01e913cf6fa1c4b39d80299d3789175e433": {
+      "scored_at": "2026-12-10T19:02:58.322530+00:00",
+      "paper": {
+        "paper_title": "Social touch from a humanoid robot can modulate medial frontal negativity",
+        "paper_abstract": "This study explored the emotional effects of social touch in human-robot interaction (HRI) by examining participants' responses to the Ultimatum Game (UG). Social touch can be used to reduce stress, convey affection and build trust; however, its emotional effect in HRIs remains underexplored. We hypothesized that a robot's touch could modulate emotional responses to unfairness in the UG. To investigate this, brain activity in response to unfair proposals in the social game was measured, comparing participants who were touched by a humanoid robot (gentle stroking of the back of the hand; the \"touch\" group) to those who were not touched (the \"no-touch\" group). Since the amplitude of medial frontal negativity is correlated with feelings of unfairness, we used electroencephalography to measure brain activity and compared the results between the two groups. Our findings showed that the no-touch group exhibited a greater medial frontal negativity amplitude than the touch group when presented with unfair proposals. These findings suggest that touch from a robot can inhibit feelings of unfairness, enhance positive feelings towards the robot, and improve the overall interaction with social robots.",
+        "paper_url": "http://arxiv.org/abs/2612.14267v1",
+        "published": "2026-12-09T03:51:24Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 32,
+        "reason": "论文使用EEG测量社会触碰情境下的内侧额叶负波，与用户兴趣中的EEG有方法层面的弱关联；但未涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习，因此与核心研究方向匹配度低。标题和摘要信息足以判断其不属于运动想象或BCI分类任务。",
+        "summary": "该研究考察人形机器人社会触碰在人际互动中的情绪效应，采用最后通牒博弈任务比较被机器人触碰与未被触碰两组参与者。研究使用脑电测量不公平提议引发的内侧额叶负波，发现未触碰组的内侧额叶负波幅度大于触碰组。作者据此认为机器人触碰可能抑制不公平感并改善人机互动。",
+        "recommended": false
+      }
+    },
+    "77ab5020bcbb2e223003a5a4c8330a7455a6208d2aa5a7ca6231467b9f85cff5": {
+      "scored_at": "2026-12-10T19:03:02.209120+00:00",
+      "paper": {
+        "paper_title": "Learning Transferable Channels for Exact-Budget Domain Generalization in Cross-Subject EEG Emotion Recognition",
+        "paper_abstract": "Cross-subject electroencephalography (EEG) emotion recognition aims to generalize models trained on source subjects to unseen target subjects without target-domain calibration. Existing domain generalization methods address inter-subject shifts through representation learning while retaining full-channel inputs, which may preserve redundant or subject-specific signals and increase acquisition costs. To address these limitations, we propose TACL-DG, a transferability-aware channel learning framework that learns a fixed subset of $K$ channels from source data to achieve exact-budget domain generalization. Specifically, TACL-DG constructs source-to-source meta-transfer tasks in which the predictor is adapted on one source subject and evaluated on the remaining subjects, thereby learning channel utility based on cross-subject transferability. To enforce an exact channel budget, a straight-through estimator enables end-to-end optimization of a discrete hard Top-$K$ mask, allowing channel transferability to be evaluated under the resulting $K$-channel input structure. Furthermore, we introduce a Pareto gradient aggregation strategy to coordinate the transfer optimization directions induced by diverse source subjects. Once trained, the learned channel subset is used to prune the input space and corresponding model parameters, yielding a sparse predictor without target subject adaptation. Experiments on three benchmark EEG datasets demonstrate that TACL-DG achieves competitive performance using only 12 fixed channels, substantially reducing EEG acquisition requirements while lowering FLOPs by approximately 56\\% on 62-channel datasets.",
+        "paper_url": "http://arxiv.org/abs/2612.09349v1",
+        "published": "2026-12-06T03:18:13Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "论文直接涉及 EEG 与跨被试迁移/域泛化，并采用深度学习框架，与用户核心兴趣中的 EEG、跨被试迁移学习高度相关；但任务为 EEG 情感识别，摘要未提供运动想象分类、Transformer 或脑机接口应用的证据，因此这些方向匹配不足。",
+        "summary": "论文针对跨被试 EEG 情感识别，提出 TACL-DG，用源被试间的元迁移任务学习可迁移通道，并通过直通估计器优化硬 Top-K 掩码以实现固定通道预算。方法还引入 Pareto 梯度聚合来协调不同源被试带来的迁移优化方向，训练后剪枝输入空间和模型参数以获得稀疏预测器。实验在三个 EEG 基准数据集上进行，仅使用 12 个固定通道取得有竞争力的性能，并在 62 通道数据集上降低约 56% 的 FLOPs。",
+        "recommended": true
+      }
+    },
+    "f4b0038d8a1ac0e4a75e8bd4fbb31d1dfbc5f7ee9b0ceba6ec61d79f14e16a39": {
+      "scored_at": "2026-12-10T19:03:08.532882+00:00",
+      "paper": {
+        "paper_title": "From four electrodes to minutes-ahead forecasts: streaming, transferable and personal EEG models",
+        "paper_abstract": "We describe the winning solution of Track 3 (sleep onset) of the EEG/EMG Foundation Challenge 2026. From a stream of 5-second windows recorded at home with a four-electrode consumer headband, a model must state, at every window, how many seconds remain until the first epoch of N2 sleep. The score is a range-weighted mean absolute error that counts errors close to sleep onset up to ten times more than errors far from it. Our system is a streaming mixture of 74 compact causal networks in six families that read the same EEG through complementary views: raw waveforms, spectrograms and inter-electrode coherence, 413 engineered features, the stage probabilities of our own sleep stager, and ten minutes of context. The families are fused into one predictive distribution, which a time-dependent, cost-aware quantile rule turns into an answer. A calibration-free personalisation layer recognises returning users from 30 s of EEG and blends in networks fine-tuned on their earlier nights; on held-out nights it improves known users by 0.8 s per night at a cost of 0.1 s for new users. Outside data from 12 public sleep datasets (1,882 people; 4,427 countdown episodes, 991 h; 1,798 h of staged nights) entered training only after montage, spectral and amplitude harmonisation and a twin test for each model family. The final package scored 31.59 s on the sealed test set, first of 215 ranked entries, and passed the organizers' reproducibility audit.",
+        "paper_url": "http://arxiv.org/abs/2612.09130v1",
+        "published": "2026-12-05T19:18:33Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "该论文属于EEG建模与深度学习应用，并包含面向回访用户的个性化/迁移层，与“EEG、深度学习、跨被试迁移学习”有一定参考价值。但任务核心是睡眠起始倒计时预测，不是脑机接口或运动想象分类，摘要也未体现Transformer或严格的跨被试迁移实验，因此与核心BCI任务只是邻近关联。",
+        "summary": "论文描述EEG/EMG Foundation Challenge 2026睡眠起始赛道的获胜方案：用四电极消费级头带采集的5秒窗口流，在每个窗口预测距离首个N2睡眠 epoch 还有多少秒。系统是74个紧凑因果网络组成的流式混合模型，融合原始波形、频谱图、电极间相干性、工程特征、睡眠分期概率和十分钟上下文，并通过时间相关、代价敏感的量化规则输出预测。个性化层用30秒EEG识别回访用户并融合在其既往夜晚微调的网络，在留出夜晚对已知用户每晚提升0.8秒、对新用户代价0.1秒。训练还使用了12个公开睡眠数据集，经蒙太奇、频谱和幅度协调及模型家族配对测试后纳入，最终在密封测试集得分31.59秒，在215个排名条目中第一并通过可复现性审计。",
+        "recommended": true
+      }
+    },
+    "539c1afbf72623a934d24b2cbff0e1d44ee54fb23925e8b30e9c3906368f595c": {
+      "scored_at": "2026-12-10T19:03:12.627652+00:00",
+      "paper": {
+        "paper_title": "What Matters in sEMG-to-Pose Decoding? An empirical Study via a Human-governed Recursive Self-Improvement Harness",
+        "paper_abstract": "Decoding 3D hand pose from wrist surface electromyography (sEMG) complements vision- and glove-based tracking in unconstrained environments for dexterous robotics and mixed reality, yet stateless regression over independent 5-second windows without initial pose anchors remains challenging across unseen users and gestures. To map this design space, we ran 2278 controlled experiments ($\\approx 6038$ GPU-hours) on Track 4 of the NeurIPS 2026 EEG/EMG Foundation Challenge using a human-governed recursive self-improvement (RSI) harness. We identify five accuracy drivers: (1) prioritizing unique user breadth, multi-source diversity, and small ($\\pm 1$) circular electrode rolls over window repetition; (2) pretraining on discrete local spectral prototypes over continuous envelopes or cross-modal foundation models; (3) scaling backbone width proportionally while integrating circular electrode topology and spatial covariance as active main-path or post-projection features ($>5\\%$ RMS); (4) combining user-excluded out-of-fold distillation for single-model generalization with ground-truth-only diversity for ensembles; and (5) aggregating heterogeneous models via per-coordinate trimmed averaging under pooled, per-user, and per-stage guardrails. Combining these recipes yields ENS12, a 12-network, 732.12M-parameter ensemble reaching $9.098^\\circ$ pooled Val-User$^*$ MAE and $14.42^\\circ$ subject-averaged MAE (30/162) on the private Sealed test set. Orthogonal error decomposition shows window-level pose offsets account for 65.01% of MSE, while a 14/15 user overlap in Val-User$^*$ explains the $+5.32^\\circ$ local-to-sealed gap---pointing to two priorities for future sEMG decoding: overcoming the stateless offset ceiling via lightweight calibration or stateful context, and enforcing strictly user- and stage-disjoint holdouts under automated exploration.",
+        "paper_url": "http://arxiv.org/abs/2612.08903v1",
+        "published": "2026-12-05T13:49:52Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 35,
+        "reason": "论文核心是sEMG到3D手部姿态解码，并非EEG、脑机接口或运动想象分类，因此与用户最核心的研究方向不匹配。其跨用户泛化、用户排除蒸馏和严格用户/阶段不重叠评估与跨被试迁移学习有间接方法关联，但摘要未提供Transformer或EEG迁移学习的直接证据。",
+        "summary": "论文研究从腕部sEMG解码3D手部姿态，关注无初始姿态锚点、独立5秒窗口的无状态回归在未见用户和手势上的困难。作者在NeurIPS 2026 EEG/EMG Foundation Challenge的Track 4上进行了2278次受控实验，总结出数据多样性、离散局部频谱原型预训练、骨干宽度扩展、用户排除的折外蒸馏以及异质模型集成等五个精度驱动因素。最终ENS12集成在私有密封测试集上取得池化Val-User* MAE 9.098°和受试者平均MAE 14.42°。误差分解显示窗口级姿态偏移占MSE的65.01%，并指出未来需通过轻量校准或有状态上下文克服无状态偏移上限，以及采用严格用户和阶段不重叠的留出评估。",
+        "recommended": false
+      }
+    },
+    "30035ef4c674879cf4a58cd614da8f0121948847581119c038d518c25611ebaa": {
+      "scored_at": "2026-12-10T19:03:17.024269+00:00",
+      "paper": {
+        "paper_title": "Identity Leakage in EEG-BCI Command Streams and Causal On-Device Equalization",
+        "paper_abstract": "Wearable electroencephalography (EEG) brain-computer interfaces (BCIs) that stream raw signals or learned features expose the wearer's biometric identity. When an actuator requires only discrete commands, on-device decoding can restrict transmission to a finite command or abstention symbol. This paper quantifies the identity leakage remaining in such command streams and introduces causal on-device rules to reduce it. Across three held-out motor-imagery datasets, command-only release preserves decoding accuracy while sharply reducing single-trial user identification (from 38.27% to 5.21% on 103 unseen subjects), and composes monotonically with any feature-level privacy defense. Across repeated trials, however, command streams accumulate identity: on a 62-subject dataset, 64 commands still identify 56.12% of wearers (8.1% chance), whereas true-cue streams remain at chance, isolating subject-specific decoder error as the source. Adding confidence-based abstention improves actuator safety, but a global threshold leaks identity through user-specific abstention rates, which we isolate via an exact Kullback-Leibler decomposition. We introduce two causal on-device rules requiring no labels, retraining, or side information: Abstention-Rate Equalization (ARE), which adapts one threshold per device, and Message-Distribution Equalization (MDE), which adapts one threshold per command to reach the closest feasible release distribution to a public target. In a pre-specified evaluation on the unseen 62-subject dataset, MDE lowers 64-command identification relative to ARE from 55.48% to 43.60% within the same session and from 30.65% to 23.78% across sessions separated by a median of 71 days, while further reducing false activations at the cost of higher abstention.",
+        "paper_url": "http://arxiv.org/abs/2612.08884v1",
+        "published": "2026-12-05T13:29:32Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 66,
+        "reason": "论文与EEG-BCI、运动想象数据集及跨被试评估相关，涉及命令流中的身份泄漏和用户识别，但没有证据支持运动想象分类算法、深度学习、Transformer或跨被试迁移学习方法；其核心是隐私防御与设备端阈值均衡，因此与用户兴趣为间接关联。",
+        "summary": "论文量化了仅传输离散命令的EEG-BCI命令流中残留的身份泄漏，并在三个运动想象数据集上显示命令释放保持解码准确率的同时显著降低单试次用户识别率，但重复试验会累积身份信息。作者提出无需标签、重训或辅助信息的因果设备端规则ARE和MDE，通过按设备或按命令调整弃权阈值来均衡弃权率或消息分布。在62名未见被试的预指定评估中，MDE相比ARE降低了64命令识别率，并进一步减少误激活但提高弃权。",
+        "recommended": false
+      }
+    },
+    "7e8f8d0251e0735594c52e8010ff521c5673a5eecb305e6e34a755414ddc7aeb": {
+      "scored_at": "2026-12-10T19:03:20.520838+00:00",
+      "paper": {
+        "paper_title": "The statistics of an abstaining seizure advisory system: chance levels and a Monte Carlo test for false reassurance",
+        "paper_abstract": "Objective: A seizure advisory shows high risk (a warning), low risk or, if it abstains, unknown. Patients act on \"low risk\", yet only warning sensitivity has a chance level. Methods: Each lead seizure (none ended in the hour before) is classified by the advisory's state 5 min before onset. The reassurance improvement over chance (RIoC) is the share of time in low risk minus the share of seizures beginning there; a Monte Carlo test shifts each patient's advisory circularly against the seizure times. Advisories differing only in when they abstain were applied to 22 CHB-MIT cases (scalp electroencephalography, EEG; 66 test lead seizures), the main analysis pre-specified. Results: With simulated advisories independent of the seizures, type-I error was 2.1-3.2%. On CHB-MIT, in warning 54% of the time, warned seizures exceeded chance by 0.18 (0.21 by Snyder's pre-specified level; p = 0.002) and RIoC was +0.19 to +0.21 (p = 0.001). The rest is post hoc. Leaving out the hour after each seizure (16% of the time), effects were +0.23 to +0.25 (p <= 0.0003), and two seizure-history advisories were at chance (pre-specified: -0.22 and +0.21). A clock gave about half the warning effect; shifts also within sixths of each record left +0.13 to +0.16 (p <= 0.002). Conclusion: False reassurance can be tested against chance if chance respects the lead-seizure rule. A rejection shows coupling with the seizure times, which that rule, a trend along the record or seizure clustering can produce without EEG: studies need baselines without EEG.",
+        "paper_url": "http://arxiv.org/abs/2612.08439v1",
+        "published": "2026-12-05T00:03:26Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 25,
+        "reason": "论文仅在使用头皮EEG和CHB-MIT数据上与“EEG”有宽泛关联；其核心是癫痫预警系统的统计显著性、机会水平和蒙特卡洛检验，未涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习。因此与用户核心研究方向关联较弱。",
+        "summary": "论文讨论癫痫预警系统在给出高风险、低风险或弃权时，如何检验“低风险”带来的虚假安慰是否超过机会水平。作者提出以先兆发作规则定义机会水平，并用循环平移的蒙特卡洛检验评估预警状态与发作时间的耦合。方法应用于22例CHB-MIT头皮EEG病例和66次测试先兆发作，报告了模拟数据中的I类错误率及实际数据中的效应。结论强调若机会水平尊重先兆发作规则，则可检验虚假安慰，但拒绝结果也可能由发作时间趋势或聚集造成，研究需要无EEG基线。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -1913,7 +2057,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e12789e37417025da1069a4befd005425aa6dccf969b5152bcd3cda3d29b5436": "2026-12-09T17:30:32.506289+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:a90cb5a41c7340ab63d2f2c2b2cc8095360340533ea99664dec2f6b847697d47": "2026-12-09T17:30:32.506289+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2e157159358fdc297b203dab283d1a5b57f09715a08fbba5aa295f29278a4114": "2026-12-09T17:30:32.506289+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:559bea437e42a6f4f7897222b883bfe95fb831cf452286b9da5bb646a05efa7e": "2026-12-09T17:30:32.506289+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:559bea437e42a6f4f7897222b883bfe95fb831cf452286b9da5bb646a05efa7e": "2026-12-09T17:30:32.506289+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:60d3bec18867d66b6952416e43f65d3b90646b66b3bd983c38b70afcb1c541b0": "2026-12-10T19:03:23.556256+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:77ab5020bcbb2e223003a5a4c8330a7455a6208d2aa5a7ca6231467b9f85cff5": "2026-12-10T19:03:23.556256+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:f4b0038d8a1ac0e4a75e8bd4fbb31d1dfbc5f7ee9b0ceba6ec61d79f14e16a39": "2026-12-10T19:03:23.556256+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:30035ef4c674879cf4a58cd614da8f0121948847581119c038d518c25611ebaa": "2026-12-10T19:03:23.556256+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d4440b2f19eb5d13b5cc1d7ed51ecbf8bc89a7242ee8bb351955e54b5ca6e8f0": "2026-12-10T19:03:23.556256+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -1931,6 +2080,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-07": "2026-12-07T06:39:59.104715+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-08": "2026-12-08T10:06:00.979391+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-09": "2026-12-09T10:04:46.963820+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-10": "2026-12-09T17:30:32.506289+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-10": "2026-12-09T17:30:32.506289+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-11": "2026-12-10T19:03:23.556256+00:00"
   }
 }
