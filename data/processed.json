@@ -1978,6 +1978,102 @@
         "summary": "论文讨论癫痫预警系统在给出高风险、低风险或弃权时，如何检验“低风险”带来的虚假安慰是否超过机会水平。作者提出以先兆发作规则定义机会水平，并用循环平移的蒙特卡洛检验评估预警状态与发作时间的耦合。方法应用于22例CHB-MIT头皮EEG病例和66次测试先兆发作，报告了模拟数据中的I类错误率及实际数据中的效应。结论强调若机会水平尊重先兆发作规则，则可检验虚假安慰，但拒绝结果也可能由发作时间趋势或聚集造成，研究需要无EEG基线。",
         "recommended": false
       }
+    },
+    "1103f58159e4dcd0cfd4b885ad9cab0849638e0e63883e7afca192dee73fef4d": {
+      "scored_at": "2026-12-11T20:17:14.537601+00:00",
+      "paper": {
+        "paper_title": "Cognitive Zeitgeist: Interactive Framework to map how Tools impact Humans",
+        "paper_abstract": "Humans are fragile species, we evolved to survive in societies, working together, relying closely on how we model other humans' performance and behaviors, ultimately making information our survival currency. Cognitively, there is a tax on all information we input, output, process, keep, remember, and even when we forget. We built tools to help ourselves with all types of cognitive tasks, from students who are learning to older adults living with neurodegenerative diseases such as Alzheimer's or other forms of dementia. The distribution of our cognitive efforts around how we process information splintered starting with the first songs, cave paintings and all the way to the written books, calculators, websites, mobile phones, Large Language Models (LLMs), Brain-Computer Interfaces (BCIs). This work addresses the spectrum of cognitive abilities impacted by use of multitude of our current and future technologies, providing the summary for future cognitive anthropologists to dig deeper. We offer a multidimensional framework to map the impact on human cognition in temporal, attentional, augmentation, diminishment, and other dimensions. Our framework builds upon analysis of over 160 papers and provides an overview of each tool in the proposed framework and its cognitive impact on each age group. Finally, we introduce KChart interactive tool to be able to track the impact on the human cognition and differentiate between multiple tools.",
+        "paper_url": "http://arxiv.org/abs/2612.17326v1",
+        "published": "2026-12-10T18:58:48Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 18,
+        "reason": "论文仅在列举技术时提到脑机接口（BCI），未涉及EEG信号处理、运动想象分类、深度学习或Transformer模型，也未讨论跨被试迁移学习。其核心是认知影响评估框架与交互式工具，与用户的核心研究方向仅有非常间接的关联。",
+        "summary": "论文提出一个多维框架，用于映射各类工具对人类认知的影响，维度包括时间、注意力、增强、削弱等。该框架基于对160多篇论文的分析，概述不同工具对各年龄群体认知的影响。作者还介绍了KChart交互工具，用于追踪认知影响并区分不同工具。文中将脑机接口仅作为影响认知的技术之一提及。",
+        "recommended": false
+      }
+    },
+    "1b3706b08555cb51e09c04801061b5744728c450a9621a40ec899bc59076ad07": {
+      "scored_at": "2026-12-11T20:17:20.058149+00:00",
+      "paper": {
+        "paper_title": "How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns",
+        "paper_abstract": "Pretraining is what makes an EEG foundation model, yet nothing measures what it learns. Pretext losses say how well a model fills in masked signal. Benchmarks score the encoder together with fine-tuning, heads and datasets, and disagree. We define $η$, an ABX discriminability index computed on the frozen pretrained encoder with real EEG. Two independent windows of one patient in one state are compared with a third in which one clinical meaning is changed by a known amount in natural units: the background state, an interictal epileptiform discharge at its natural signal-to-noise ratio, or the discharge's location. We prove that $η$ is zero for maps blind to the change, unbiased, invariant to similarity transforms and driven to zero by noise. A random-initialisation twin of each model isolates what pretraining added. Under a frozen specification we scored 15 open foundation models and tested pre-registered predictions in held-out patients and three external datasets. $η$ was reliable across disjoint patients ($ρ=0.95$) and predicted how each embedding organises unedited EEG in held-out patients, across models and within architecture (six of six tests). Six of eight external predictions held after Holm correction, including eyes-open/closed geometry at a new centre (202 subjects, $ρ=0.84$), the effect of pretraining there ($ρ=0.90$), and seizure geometry in 48 patients from a third centre ($ρ=0.72$). Cross-subject nearest-neighbour accuracy was not predicted. Pretraining raised $η$ in 11 of 14 working models, almost entirely through background state. No model organised discharges beyond band-power level, and every standard embedding was blind to discharge location, mostly because it averages over channels. $η$ measures what pretraining has put into an EEG representation, without labels and in physiological units, and can be checked on every checkpoint.",
+        "paper_url": "http://arxiv.org/abs/2612.16910v1",
+        "published": "2026-12-10T15:16:01Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "该论文与EEG、深度学习以及跨被试泛化/表征评估密切相关，提出在冻结预训练编码器上衡量EEG基础模型所学内容，并在留出患者和外部数据集上检验跨被试一致性，对跨被试迁移学习有参考价值。摘要未涉及脑机接口、运动想象分类或Transformer架构，因此这些核心兴趣缺乏直接证据。",
+        "summary": "论文提出用ABX可辨别性指数η，在冻结的预训练EEG编码器上、无需标签地衡量预训练学到了什么。作者在15个开放基础模型上评分，并在留出患者和三个外部数据集中检验预注册预测；η在患者间可靠，并能预测嵌入对未编辑EEG的组织方式。结果显示预训练主要通过背景状态提升η，模型未能组织放电位置信息，且标准嵌入常因通道平均而对放电位置不敏感。",
+        "recommended": true
+      }
+    },
+    "837f118130376f5259a324d296af0900326ecb7afde0204fe37006445c22bc40": {
+      "scored_at": "2026-12-11T20:17:25.449873+00:00",
+      "paper": {
+        "paper_title": "Covariance Weighting and the Low Cross-Run Linkability of Motor EEG Decoder Scores, with Cross-Day Tests",
+        "paper_abstract": "A receiver that sees only the continuous outputs of a motor EEG decoder can still try to tell whether two scored trials came from the same person. We asked why such scores are much harder to link than the band-power features they are computed from, and whether this holds across recording days. In the EEG Motor Movement/Imagery Dataset (109 participants; same-person pairs from different runs), participant-macro pairing AUC was 0.906 for band power and 0.563 for a regularized Fisher score. Under an analysis protocol fixed in advance, discriminants refitted to labels shuffled within each person gave 0.558-0.591 (central 95% of 100 refits), Gaussian directions weighted by the inverse covariance gave 0.557-0.589, and unweighted ones 0.642-0.765 (1,000 each). Four-class scores behaved the same way. Task information thus had no detectable effect of its own, and we attribute the low linkability to the covariance weighting built into the discriminant estimator. The between-person share of variance along each direction, measured in training participants, tracked held-out AUC (per-fold Spearman rho 0.81-0.86). In a post hoc analysis, removing the weighting raised AUC from 0.561 to 0.774 and, once most of it was gone, lowered balanced accuracy from 54.7% to 50.3%. A tangent-space decoder with higher four-class accuracy (36.4% versus 31.5%) also released outputs far less linkable than its inputs (AUC 0.594 versus 0.996). Across two recording days, the AUC difference between band power and the score replicated in 42 OpenBMI participants (0.181; 0.128-0.234) and was attenuated in 92 M3CV participants (0.039; 0.025-0.053). In M3CV, band power linked days weakly (AUC 0.541) but trials within a session strongly (0.808; post hoc). The scalar score kept a small four-candidate selection advantage across days in OpenBMI (28.0%; chance 25%) but not in M3CV (25.4%).",
+        "paper_url": "http://arxiv.org/abs/2612.16291v1",
+        "published": "2026-12-10T07:51:07Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文使用运动想象EEG数据集并分析运动EEG解码器输出，与EEG、脑机接口和运动想象分类有明确关联；但其核心问题是解码器分数的跨运行/跨日可链接性与隐私，而非深度学习、Transformer或跨被试迁移学习方法。摘要中未提供跨被试迁移学习、深度学习模型或Transformer的证据，因此与这些兴趣的匹配有限。",
+        "summary": "研究考察仅观察运动EEG解码器连续输出时，能否判断两个评分试次是否来自同一人。在EEG Motor Movement/Imagery Dataset上，同人配对的AUC在带功率特征为0.906，在正则化Fisher分数为0.563；作者将低可链接性归因于判别估计器中的协方差加权。跨两天记录时，带功率与分数的AUC差异在OpenBMI中复现，在M3CV中减弱；四类分数表现类似。",
+        "recommended": false
+      }
+    },
+    "de40f18d09c221310545fc6d5abf17e1627ca58e1788946bfdee54c683665b2c": {
+      "scored_at": "2026-12-11T20:17:29.347555+00:00",
+      "paper": {
+        "paper_title": "EEG-Based Four-Level Fear Classification: Protocol-Dependent Performance and Variability in Few-Trial Personalization",
+        "paper_abstract": "Although electroencephalography (EEG)-based emotion recognition can achieve high classification performance, generalization to previously unseen trials and subjects remains challenging. The effectiveness and stability of personalization based on only a few trials also remain insufficiently understood. This study evaluated five deep learning models with distinct architectures using window-wise, trial-wise, and leave-one-subject-out (LOSO) cross-validation (CV) on 144 EEG trials from 28 participants. Fear levels were defined using valence, arousal, and dominance ratings from the Database for Emotion Analysis Using Physiological Signals (DEAP). We also conducted few-trial personalization for 16 target subjects by fine-tuning LOSO models with 1-3 calibration trials, measured calibration gains on matched test sets, and examined factors associated with calibration gain across subjects and calibration/test partitions. Macro-F1 scores ranged from 0.8989 to 0.9971 under window-wise CV but declined sharply to 0.2446-0.3667 across all models under trial-wise CV. LOSO CV also yielded low subject-averaged present-class Macro-F1 scores, ranging from 0.2857 to 0.3502. For few-trial personalization, the 1D-CNN and GIN-LSTM models showed positive mean calibration gains for all three calibration sizes. However, MLP showed negative mean calibration gains for all three calibration sizes. Calibration gains also varied substantially across target subjects and calibration/test partitions. The examined EEG feature-based distances showed no consistent association with calibration gain. In contrast, calibration gain was associated with calibration-set label composition for some models. These findings underscore the importance of verifying generalization using appropriate evaluation protocols and assessing the effectiveness and stability of few-trial personalization in EEG-based emotion recognition.",
+        "paper_url": "http://arxiv.org/abs/2612.16205v1",
+        "published": "2026-12-10T06:20:08Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "该论文属于EEG深度学习与跨被试泛化研究，使用LOSO交叉验证和少试次个性化校准，与用户的EEG、深度学习和跨被试迁移学习兴趣有明显关联。但任务为恐惧情绪分类而非运动想象分类，摘要也未体现脑机接口应用或Transformer方法，因此与核心任务并非直接匹配。",
+        "summary": "该研究基于28名参与者的144个EEG试次，将恐惧水平按DEAP中的效价、唤醒度和支配度评分划分为四级，并比较五种不同架构的深度学习模型。研究采用窗口级、试次级和LOSO交叉验证，发现窗口级交叉验证的Macro-F1较高，但试次级和LOSO交叉验证下性能显著下降。研究还对16名目标被试进行1至3个校准试次的少试次个性化，发现不同模型的校准增益不一致，且校准增益随被试及校准/测试划分变化较大。基于EEG特征的距度与校准增益无一致关联，而部分模型的校准增益与校准集标签组成有关。",
+        "recommended": true
+      }
+    },
+    "6d5d22c4276d392d273ef89fddaae45bbffa54c4b28004de18d98fb54120726e": {
+      "scored_at": "2026-12-11T20:17:33.667974+00:00",
+      "paper": {
+        "paper_title": "Physiological Parameter Recovery from Few-Qubit Quantum Encodings of Biosignals",
+        "paper_abstract": "Quantum machine learning models for biosignals encode signal descriptors into a few qubits, but it is unclear how accurately physiological parameters can be recovered after this step. We compared five quantum encoders across voice, electrocardiography (ECG), photoplethysmography (PPG) and electroencephalography (EEG). Synthetic signals with 33 known generating parameters enabled recovery assessment. Separate analyses evaluated prediction changes on four clinical datasets. At 12 qubits, half-range product encoding kept 85\\% of raw-descriptor recovery for voice and at least 95\\% for ECG, PPG and EEG. Classical principal component analysis (PCA) matched to the product-state dimension bound lost at most 6\\%. Angle encoding after PCA kept 33--80\\%. Halving the rotation range raised mean recovery in all four signals. Moving qubits towards the vocal-tract register increased F1 and F3 recovery by 8\\% and 19\\% but reduced speed-quotient and return-phase recovery by 18\\% and 28\\% relative to equal allocation. These directions recurred on a separately generated 1,500-item test set. In angle-PCA with fixed inputs, adding controlled-Z (CZ) gates lowered mean recovery by 5--43\\% relative to no CZ under the standard readout. Adjusting the observables restored no-CZ scores. Half-range product encoding changed clinical breathiness and PPG age $R^2$ by $-0.049$ (95\\% paired interval $[-0.080,-0.018]$) and $-0.064$ ($[-0.127,-0.007]$), approximately 11\\% below raw scores. Angle-PCA lowered these scores by 79\\% and 85\\%. Encoder studies should report rotation range, qubit allocation and measured observables.",
+        "paper_url": "http://arxiv.org/abs/2612.16002v1",
+        "published": "2026-12-10T02:14:31Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 30,
+        "reason": "论文涉及EEG等生物信号的量子编码与生理参数恢复，与用户兴趣中的EEG有弱关联；但没有证据支持脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习等核心方向。相关性主要是邻近的信号编码分析，而非BCI分类任务。",
+        "summary": "论文比较五种量子编码器在语音、ECG、PPG和EEG生物信号上的生理参数恢复能力，使用含33个已知生成参数的合成信号评估恢复效果，并在四个临床数据集上分析预测变化。结果显示12量子比特下半范围乘积编码对语音保留85%的原始描述符恢复，对ECG、PPG和EEG至少保留95%；PCA匹配维度最多损失6%，而PCA后的角度编码保留33–80%。改变量子比特分配和旋转范围会影响恢复，加入CZ门在标准读出下降低平均恢复，但调整可观测量可恢复无CZ分数。作者建议编码器研究应报告旋转范围、量子比特分配和测量可观测量。",
+        "recommended": false
+      }
+    },
+    "f94e204d2cfc837e1c5bfc0bfc479ee53b268297febe0f1f3c41eacc14fb017c": {
+      "scored_at": "2026-12-11T20:17:36.874460+00:00",
+      "paper": {
+        "paper_title": "Sleep Stage Monitoring: Sensing Modalities, Systems, and Trade-offs",
+        "paper_abstract": "Sleep stage monitoring supports the assessment of sleep quality and sleep disorders, but clinical polysomnography (PSG) is costly and intrusive for routine, long-term use. Alternative systems estimate sleep stages using physiological signals collected by wearable and contactless sensors. This survey examines the relationship between these signals and sleep stages, and reviews sensing modalities including EEG headbands, ECG chestbands, wrist-worn devices, smart rings, bed-based vibration sensors, microphones, and radio-frequency systems. We compare their signal acquisition methods, processing and learning pipelines, validation practices, and deployment trade-offs. The surveyed studies illustrate a central tension between physiological specificity and monitoring convenience: direct neural measurements support fine-grained staging, whereas less intrusive systems rely on indirect cardiovascular, respiratory, and movement cues. Reported performance also varies with the number of stage classes, reference labels, participant populations, and evaluation settings, limiting direct comparisons across systems. We highlight the need for independent, standardized validation and robust evaluation under real-world conditions. Rather than identifying a universally superior modality, this survey provides a framework for selecting sleep monitoring systems according to the required staging detail, acceptable sensing burden, and intended deployment context.",
+        "paper_url": "http://arxiv.org/abs/2612.15871v1",
+        "published": "2026-12-09T22:40:15Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 42,
+        "reason": "论文涉及EEG等生理信号与睡眠分期，和用户兴趣中的EEG信号分析有间接关联；但其核心是睡眠监测系统与传感模态综述，未明确涉及脑机接口、运动想象分类、Transformer或跨被试迁移学习。摘要只笼统提到处理与学习流程，不能据此认定其与深度学习或跨被试迁移直接相关。",
+        "summary": "该综述关注睡眠分期监测，指出临床多导睡眠图成本高且侵入性强，长期常规使用受限。文章回顾了EEG头带、ECG胸带、腕戴设备、智能戒指、床基振动传感器、麦克风和射频系统等替代传感模态，并比较信号采集、处理与学习流程、验证实践和部署权衡。作者强调生理特异性与监测便利性之间的张力，并指出性能受分期类别数、参考标签、人群和评估设置影响，难以直接比较。文章呼吁独立标准化验证，并提供按分期细节、传感负担和部署场景选择系统的框架。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -2062,7 +2158,10 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:77ab5020bcbb2e223003a5a4c8330a7455a6208d2aa5a7ca6231467b9f85cff5": "2026-12-10T19:03:23.556256+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:f4b0038d8a1ac0e4a75e8bd4fbb31d1dfbc5f7ee9b0ceba6ec61d79f14e16a39": "2026-12-10T19:03:23.556256+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:30035ef4c674879cf4a58cd614da8f0121948847581119c038d518c25611ebaa": "2026-12-10T19:03:23.556256+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d4440b2f19eb5d13b5cc1d7ed51ecbf8bc89a7242ee8bb351955e54b5ca6e8f0": "2026-12-10T19:03:23.556256+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d4440b2f19eb5d13b5cc1d7ed51ecbf8bc89a7242ee8bb351955e54b5ca6e8f0": "2026-12-10T19:03:23.556256+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1b3706b08555cb51e09c04801061b5744728c450a9621a40ec899bc59076ad07": "2026-12-11T20:17:39.735056+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:de40f18d09c221310545fc6d5abf17e1627ca58e1788946bfdee54c683665b2c": "2026-12-11T20:17:39.735056+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:837f118130376f5259a324d296af0900326ecb7afde0204fe37006445c22bc40": "2026-12-11T20:17:39.735056+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2081,6 +2180,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-08": "2026-12-08T10:06:00.979391+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-09": "2026-12-09T10:04:46.963820+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-10": "2026-12-09T17:30:32.506289+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-11": "2026-12-10T19:03:23.556256+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-11": "2026-12-10T19:03:23.556256+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-12": "2026-12-11T20:17:39.735056+00:00"
   }
 }
