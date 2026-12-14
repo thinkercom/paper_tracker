@@ -2074,6 +2074,22 @@
         "summary": "该综述关注睡眠分期监测，指出临床多导睡眠图成本高且侵入性强，长期常规使用受限。文章回顾了EEG头带、ECG胸带、腕戴设备、智能戒指、床基振动传感器、麦克风和射频系统等替代传感模态，并比较信号采集、处理与学习流程、验证实践和部署权衡。作者强调生理特异性与监测便利性之间的张力，并指出性能受分期类别数、参考标签、人群和评估设置影响，难以直接比较。文章呼吁独立标准化验证，并提供按分期细节、传感负担和部署场景选择系统的框架。",
         "recommended": false
       }
+    },
+    "8a6887bcc29c1f0f9483f72a8c8fec33123f6705476721d0deac90588dba14b1": {
+      "scored_at": "2026-12-14T20:11:39.245154+00:00",
+      "paper": {
+        "paper_title": "NEST: A Large-Scale Benchmark for Predicting fMRI in Native Anatomy from EEG and Structural MRI",
+        "paper_abstract": "Predicting functional MRI (fMRI) from non-invasive electrophysiology (EEG) could enable cost-effective, high-resolution brain imaging, yet existing benchmarks omit subject-specific anatomies and rely on small cohorts that include fewer than 40 subjects. We propose NEST (Native-anatomy EEG--sMRI--fMRI Tri-modal benchmark), a large-scale benchmark for predicting 4D fMRI in native anatomy from EEG and structural MRI during naturalistic viewing. By aligning separately recorded EEG and fMRI through a shared film timeline, rather than requiring simultaneous recording, NEST scales to 904 and 963 subjects watching two films, over 30x more subjects than any dataset used in prior EEG-to-fMRI benchmarks. Models are evaluated on unseen subjects by voxel-level reconstruction, regional temporal correlation, and functional connectivity. We also propose NESTOR, which uses modality-specific conditioning, in which the subject's sMRI serves as a static anatomical condition and the EEG as a time-varying condition. NESTOR outperforms existing EEG-to-fMRI models by a clear margin, highlighting the importance of the subject's native anatomy. We demonstrate that NESTOR transfers to unseen movies in a zero-shot setting, indicating that it truly predicts fMRI from EEG signals rather than merely memorizing stimulus-specific fMRI patterns. https://jd730.github.io/projects/NEST",
+        "paper_url": "http://arxiv.org/abs/2612.18127v1",
+        "published": "2026-12-11T08:10:12Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 50,
+        "reason": "论文涉及EEG信号建模与跨被试泛化评估（unseen subjects），与用户的EEG和跨被试迁移学习兴趣有间接关联；但核心任务是EEG-to-fMRI预测与原生解剖条件建模，未涉及运动想象分类或脑机接口任务，摘要也未提及Transformer。",
+        "summary": "论文提出NEST大规模基准，通过共享电影时间线对齐独立录制的EEG和fMRI，将受试者规模扩展到904和963人，用于从EEG和结构MRI预测原生解剖下的4D fMRI。同时提出NESTOR模型，以sMRI为静态解剖条件、EEG为时变条件，在体素级重建、区域时间相关和功能连接指标上优于现有EEG-to-fMRI模型，并展示零样本迁移到未见电影的能力。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -2169,7 +2185,8 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c599d6a23fadd7961f75ba10e753b2412d0a1fbb3ead16ba8844b3c6fa6458da": "2026-12-12T19:05:03.482378+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:cd7a8f3911ee715f69ebec8b2ce12ea46ecce039dc1a8bcd9ad59d6495ecedaa": "2026-12-13T18:37:51.548285+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:babf88f6e70cb17a1a758eb89f672460cf3f2458efd5a3c00ef023572dada96b": "2026-12-13T18:37:51.548285+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:969fa81de75cf7f4acff15db46281741ea747b028803b0f77a6a4f3b3e7f6240": "2026-12-13T18:37:51.548285+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:969fa81de75cf7f4acff15db46281741ea747b028803b0f77a6a4f3b3e7f6240": "2026-12-13T18:37:51.548285+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8a6887bcc29c1f0f9483f72a8c8fec33123f6705476721d0deac90588dba14b1": "2026-12-14T20:11:41.759481+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2191,6 +2208,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-11": "2026-12-10T19:03:23.556256+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-12": "2026-12-11T20:17:39.735056+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-13": "2026-12-12T19:05:03.482378+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-14": "2026-12-13T18:37:51.548285+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-14": "2026-12-13T18:37:51.548285+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-15": "2026-12-14T20:11:41.759481+00:00"
   }
 }
