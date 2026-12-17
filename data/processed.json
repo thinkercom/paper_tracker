@@ -2090,6 +2090,166 @@
         "summary": "论文提出NEST大规模基准，通过共享电影时间线对齐独立录制的EEG和fMRI，将受试者规模扩展到904和963人，用于从EEG和结构MRI预测原生解剖下的4D fMRI。同时提出NESTOR模型，以sMRI为静态解剖条件、EEG为时变条件，在体素级重建、区域时间相关和功能连接指标上优于现有EEG-to-fMRI模型，并展示零样本迁移到未见电影的能力。",
         "recommended": false
       }
+    },
+    "325c768a299688e6c2af22a3e0b6109b45cfbb265eb0db684e337981d2e1458c": {
+      "scored_at": "2026-12-17T17:25:34.985745+00:00",
+      "paper": {
+        "paper_title": "NeuroMDD: Frontal EEG Biomarker Discovery and Cross-Dataset Replication for Major Depressive Disorder",
+        "paper_abstract": "Major depressive disorder (MDD) is a prevalent psychiatric condition for which reliable and reproducible neurophysiological biomarkers remain difficult to establish. Electroencephalography (EEG) provides a noninvasive approach to investigating depression-related neural activity, yet variability across datasets, recording protocols, and analytical methods complicates biomarker identification and clinical translation. We present NeuroMDD, a frontal EEG biomarker discovery and cross-dataset replication study that integrates statistical association testing, temporal stability assessment, independent external replication, and permutation-validated machine learning. To assess cross-dataset reproducibility, we examine an independent NEMAR cohort of 56 participants (29 with MDD and 27 healthy controls), where frontal beta-power associations at Fp1 and Fp2 replicate in direction and remain significant after multiple-comparison correction. We further evaluate individual-level predictive performance using logistic regression with all 58 EEG features under repeated nested cross-validation and 1,000 participant-label permutations. The classifier achieves a mean balanced accuracy of 58.2\\% ($p=0.0949$), which does not reach statistical significance, while the secondary mean ROC AUC reaches 0.6272 ($p=0.0490$). These findings demonstrate that reproducible frontal EEG associations can be identified across independent depression cohorts, while highlighting the distinction between statistically replicated biomarkers and reliable individual-level diagnostic prediction. NeuroMDD provides an evidence-driven framework for evaluating EEG biomarkers through independent replication and rigorous statistical validation",
+        "paper_url": "http://arxiv.org/abs/2612.26612v1",
+        "published": "2026-12-16T14:00:18Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG生物标志物发现与跨数据集复现，与用户兴趣中的EEG和跨被试/跨数据集泛化有间接关联；但任务聚焦重度抑郁症诊断而非运动想象分类或脑机接口，方法使用统计检验与逻辑回归，未涉及深度学习、Transformer或运动想象迁移学习。",
+        "summary": "该研究提出NeuroMDD框架，整合统计关联检验、时间稳定性评估、独立外部复现和置换验证的机器学习，用于发现重度抑郁症的额叶EEG生物标志物。在独立NEMAR队列（56人）中，Fp1和Fp2的额叶beta功率关联在方向和多重比较校正后得到复现。使用58个EEG特征和重复嵌套交叉验证的逻辑回归分类器平均平衡准确率为58.2%（p=0.0949），未达统计显著；次要指标平均ROC AUC为0.6272（p=0.0490）。",
+        "recommended": false
+      }
+    },
+    "c76fed7aee47837e3fb2799ae61d0fb7b0f4154eb2d4ac0d3eca0ebe8527f97f": {
+      "scored_at": "2026-12-17T17:25:40.062320+00:00",
+      "paper": {
+        "paper_title": "CHORD: A State-Space EEG Foundation Model with Low-Rank Cross-Channel Coupling",
+        "paper_abstract": "Electroencephalography (EEG) non-invasively records brain activity with millisecond-scale temporal resolution, and advances in deep learning have broadened its use across clinical and brain-computer interface (BCI) applications. Recent EEG foundation models have shown that self-supervised pretraining on large unlabeled corpora yields representations that transfer across diverse downstream tasks. However, most use Transformer backbones, whose computational cost scales quadratically with sequence length. In response, approaches based on structured state-space models (SSMs) have emerged as an efficient alternative for long EEG recordings; however, such approaches either operate on a fixed channel subset or flatten channels into an arbitrary sequence, limiting their ability to explicitly model spatial organization and dynamic interactions across channels. To address these limitations, we introduce CHORD, an EEG foundation model that jointly captures channel-specific temporal dynamics and cross-channel interactions. Its Cross-Channel Low-Rank Coupling (CLC) coordinates recurrent channel states through a dynamically weighted shared core, inducing a diagonal-plus-low-rank transition Jacobian. This structure keeps the resulting recurrence tractable within a Newton-linearized scan, preserving time-parallel computation and supporting scalable pretraining. We pretrain CHORD on a large and heterogeneous EEG corpus and evaluate it on 13 downstream tasks across 17 public datasets. Against a broad range of task-specific methods and EEG foundation models, CHORD achieves state-of-the-art performance on most datasets, demonstrating strong transfer across clinical and BCI settings.",
+        "paper_url": "http://arxiv.org/abs/2612.26484v1",
+        "published": "2026-12-16T12:36:28Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 85,
+        "reason": "该论文直接涉及EEG基础模型与BCI应用，并强调自监督预训练后的跨任务/跨数据集迁移，与用户的EEG、脑机接口、深度学习和迁移学习兴趣高度匹配；但摘要未明确提及运动想象分类，且方法以状态空间模型替代Transformer，因此对Transformer和运动想象分类方向的直接证据不足。跨被试迁移仅有跨数据集评估的间接支持，不确定性较高。",
+        "summary": "论文提出CHORD，一种基于状态空间模型的EEG基础模型，通过跨通道低秩耦合联合建模通道特定时间动态与跨通道交互。该方法在大规模异构EEG语料上自监督预训练，并在17个公开数据集的13个下游任务上评估，报告了多数数据集上的最优性能，展示了临床与BCI场景下的迁移能力。",
+        "recommended": true
+      }
+    },
+    "d9d58ae56a9e387a3834e15f43d2d7494ef26eedc9e412fba88036d49b621f5e": {
+      "scored_at": "2026-12-17T17:25:43.430173+00:00",
+      "paper": {
+        "paper_title": "ForceMixer: Interaction-Regulated Token Mixing for Redundant Multi-Channel Time Series",
+        "paper_abstract": "Multi-channel time series such as EEG, ECG, and EMG are commonly modeled by attention-based architectures that tokenize signal segments. Adjacent channels record similar waveforms, and even distant ones capture the same underlying sources, yielding many near-duplicate tokens. As attention averages each token over the others, this redundant majority dominates the mixing and dilutes the discriminative evidence carried by a few channels or brief intervals. To bridge this gap, we propose ForceMixer, an interaction-regulated token mixer inspired by the social force model. It recasts token updating as a particle system under three forces. A drive binds each token to its own evidence, an attraction gathers related tokens, and a repulsion separates near-duplicates, preserving global context without homogenizing local evidence. We further derive a closed-form relaxation that evaluates the interaction field at the initial token state, avoiding an explicit iterative rollout while retaining the $O(N^2)$ asymptotic scaling of attention. Across six multi-channel benchmarks, ForceMixer surpasses convolutional and attention-based models and remains competitive with recent state-of-the-art methods. Representation-level analysis shows that it aggregates related tokens selectively while maintaining higher representational diversity than standard mixing. By regulating token interaction intrinsically, ForceMixer provides an effective and interpretable inductive bias for redundant multi-channel time series.",
+        "paper_url": "http://arxiv.org/abs/2612.25973v1",
+        "published": "2026-12-16T06:18:54Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 74,
+        "reason": "论文面向多通道时间序列（含EEG）提出基于Token混合的注意力类架构，与用户的EEG信号建模、深度学习和Transformer方法兴趣直接相关，具有方法参考价值。但摘要未涉及脑机接口、运动想象分类或跨被试迁移学习，因此这些核心方向缺乏证据支持。",
+        "summary": "论文指出多通道时间序列中相邻或远距离通道常产生近似重复的Token，导致注意力混合被冗余信息主导。作者提出ForceMixer，将Token更新建模为受驱动力、吸引力和排斥力作用的粒子系统，并给出一种闭式松弛以保持与注意力相同的O(N^2)渐近复杂度。在六个多通道基准上，ForceMixer优于卷积和注意力模型，并与近期先进方法具有竞争力；表示分析显示其能选择性聚合相关Token并保持更高表示多样性。",
+        "recommended": true
+      }
+    },
+    "bf891fe51c668eb05aa4da451b2618fe254a7c0c845a64302aca6fa9e3ae2721": {
+      "scored_at": "2026-12-17T17:25:47.191492+00:00",
+      "paper": {
+        "paper_title": "Few-Shot Cross-Day Neural Decoding of Attempted Handwriting",
+        "paper_abstract": "Intracortical brain-computer interfaces (iBCIs) can restore movement and communication, but neural drift can degrade performance across recording sessions and make frequent recalibration burdensome. Conventional approaches jointly train a shared decoder with session-specific input layers, but their effectiveness when only limited calibration data are available for a new session remains unclear. Here, we compare conventional joint training using session-specific input-layer parameters against a two-stage alternative. We evaluate their performance on FALCON H2, a few-shot neural decoding benchmark for attempted handwriting, with data from a single participant and three calibration sentences per held-out session. First, we train a gated recurrent unit (GRU) decoder directly on pooled sessions without session-specific layers. This substantially improves generalization to new sessions, reducing word error rate (WER) after language-model decoding from 26.99\\% to 12.10\\% without using calibration labels. We then freeze the backbone and use a variant of Model-Agnostic Meta-Learning (MAML) to optimize the initialization of a compact input aligner for rapid session adaptation. With three calibration sentences, this approach achieves 7.41\\% WER. Although generalization to other participants and tasks remains to be evaluated in future work, these FALCON H2 findings show that separating backbone training from meta-learned adaptation can improve few-shot neural decoding. Code and model checkpoints are available at https://github.com/CIBR-Okubo-Lab/FALCON_H2.",
+        "paper_url": "http://arxiv.org/abs/2612.25948v1",
+        "published": "2026-12-16T05:51:43Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 52,
+        "reason": "论文属于脑机接口与深度学习领域，涉及跨会话（跨天）少样本适应，与用户兴趣中的脑机接口和迁移学习有间接关联。但论文使用颅内脑电（iBCI）而非EEG，任务为尝试手写解码而非运动想象分类，方法为GRU与MAML而非Transformer，且实验仅限单被试，未涉及跨被试迁移学习。",
+        "summary": "论文比较了两种跨会话神经解码策略在FALCON H2少样本尝试手写基准上的表现。直接池化会话训练GRU解码器可将语言模型解码后的词错误率从26.99%降至12.10%，无需校准标签。随后冻结主干并用MAML变体优化输入对齐器初始化，在三条校准句下达到7.41%词错误率。作者指出跨被试与跨任务泛化仍需未来评估。",
+        "recommended": false
+      }
+    },
+    "fcde8805b4cbfc1dc3bd54505c32c5b9d94c8c1c500dbadc3f5e77ffe24e11f2": {
+      "scored_at": "2026-12-17T17:25:49.682592+00:00",
+      "paper": {
+        "paper_title": "Motor Imagery EEG Signal Classification Using Machine Learning for Brain-Computer Interfaces: A Comparative Analysis",
+        "paper_abstract": "This paper focuses on the classification of motor imagery for EEG-based brain-computer interface (BCI) applications using machine learning. This technology will assist patients with motor disabilities, support rehabilitation and diagnosis, and open the path to future human-computer interactions. This paper presents a comprehensive comparative analysis of six different models with the combination of deep learning and traditional machine learning models within a unified processing framework, covering CNN, LSTM, EEGNet, hybrid CNN-LSTM, Random Forest, and SVM models. Extensive experiments on motor-imagery EEG data demonstrate that the hybrid CNN-LSTM achieves superior performance, outperforming all other models in terms of all evaluation metrics. A detailed quantitative and qualitative analysis is performed based on confusion matrices, class-wise error rates, misclassification trends, calibration curves, feature-importance analysis, and model interpretability, providing a robust understanding of model behavior and reliability. This paper also demonstrates a rigorous evaluation pipeline and interpretability-driven insights. Finally, we deploy a FastAPI pipeline to observe reproducibility and compare the testing results of the API with those obtained without the API for all six models used.",
+        "paper_url": "http://arxiv.org/abs/2612.25547v1",
+        "published": "2026-12-15T22:00:47Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 86,
+        "reason": "论文直接匹配用户的核心方向：EEG、脑机接口和运动想象分类，并比较了CNN、LSTM、EEGNet、CNN-LSTM等深度学习模型与传统机器学习模型，具有明确参考价值。摘要未提及Transformer，也未涉及跨被试迁移学习，因此这两个研究兴趣没有证据支持。",
+        "summary": "该论文面向基于EEG的脑机接口运动想象分类，在统一处理框架下比较了CNN、LSTM、EEGNet、CNN-LSTM、随机森林和SVM六种模型。实验表明混合CNN-LSTM在所有评估指标上表现最优，并通过混淆矩阵、类别错误率、校准曲线、特征重要性和可解释性分析评估模型行为。论文还部署了FastAPI流程，用于观察可复现性并比较有无API时的测试结果。",
+        "recommended": true
+      }
+    },
+    "5e8bb9c6e470aaac0b2a5b9845f75b2c93b694d8ecc4b99c5567375ccc421776": {
+      "scored_at": "2026-12-17T17:25:53.459445+00:00",
+      "paper": {
+        "paper_title": "An information budget for neural decoding",
+        "paper_abstract": "Decoding accuracy is used as evidence for neural representations, as the objective of brain-computer interfaces, and as the premise of neural-data regulation, yet it confounds how much information a recording contains with how well a decoder extracts it. We present a decoding information budget that follows an explicit neural code from spikes to electrodes, and computes the information available to an ideal observer at each stage. The budget separates the losses due to the physics of the measurement, instrument noise, code-unrelated brain and body activity, decoders and training data, and differences between people, and converts information into the recording time needed for a given accuracy. Simulations combine biophysical transfer kernels with a realistic head model for EEG and near-field models for ECoG and intracortical recordings. The framework provides a ceiling against which empirical decoding results can be interpreted, and it is implemented as a Python package in which every assumption is an explicit parameter.",
+        "paper_url": "http://arxiv.org/abs/2612.25541v1",
+        "published": "2026-12-15T21:58:41Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 52,
+        "reason": "论文涉及EEG神经解码的信息预算，并区分测量噪声、解码器与个体差异造成的损失，因此与EEG及跨被试差异有间接关联。但摘要未涉及运动想象分类、深度学习、Transformer或跨被试迁移学习方法，主要贡献是信息论上限框架而非具体分类模型。",
+        "summary": "论文提出“解码信息预算”框架，沿神经编码从脉冲到电极的过程计算理想观察者各阶段可获得的信息。该框架分离测量物理、仪器噪声、与编码无关的脑体活动、解码器与训练数据以及个体差异导致的损失，并将信息转换为达到给定精度所需的记录时长。模拟结合EEG的生物物理传递核与真实头模型，以及ECoG和皮层内记录的近场模型；框架以Python包实现，所有假设均为显式参数。",
+        "recommended": false
+      }
+    },
+    "d056e241511527f6940cdcae68f23f8ce731dc931d6e23ea6ca0892bfc8b9e01": {
+      "scored_at": "2026-12-17T17:25:56.895009+00:00",
+      "paper": {
+        "paper_title": "A foundation model of visual brain activity across modalities and species",
+        "paper_abstract": "Most brain foundation models are specific to a single recording modality or species. Here we introduce NeuroPlato, a model that maps between visual stimuli and neural recordings by aligning them in a shared representation space. Our training and evaluation corpus comprises 4.4 million human and macaque trials. We jointly pretrain the neural backbone from scratch on electroencephalography, magnetoencephalography, functional magnetic resonance imaging, multi-unit activity and local field potentials. With repetition-averaged embeddings, top-1 image retrieval accuracy among 200 candidates reaches 96.3% on THINGS-EEG2 and 81.2% on THINGS-MEG. Under a common linear read-out protocol, NeuroPlato achieves the highest encoding scores among the models tested on six benchmarks. Both decoding and encoding improve as the training corpus grows. NeuroPlato also predicts neuronal responses in each of two held-out macaques from human recordings, electrode descriptors and unlabelled target responses without fitting a read-out to the target animal. An earlier version adapted to mice improves image and video decoding across five datasets, including our chronic Neuropixels recordings. Object representations align across humans and macaques. Dimensions preferentially represented in higher macaque visual areas tend to peak later in human electroencephalography and magnetoencephalography.",
+        "paper_url": "http://arxiv.org/abs/2612.24909v1",
+        "published": "2026-12-15T17:16:45Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG神经解码和跨被试/跨物种迁移，与用户对EEG和跨被试迁移学习的兴趣有部分重叠；但核心任务是视觉刺激的图像解码与编码，并非运动想象分类，摘要也未明确使用Transformer。因此属于邻近领域的间接关联，直接参考价值有限。",
+        "summary": "NeuroPlato是一个将视觉刺激与神经记录对齐到共享表示空间的模型，训练语料包含440万人类和猕猴试次，联合预训练EEG、MEG、fMRI、多单位活动和局部场电位。在THINGS-EEG2和THINGS-MEG上，重复平均嵌入的200类图像top-1检索准确率分别达到96.3%和81.2%，并在六个基准上取得最高编码分数。该模型还能从人类记录、电极描述符和无标签目标响应预测两只留出猕猴的神经元响应，并显示物体表征在人类与猕猴间对齐。",
+        "recommended": false
+      }
+    },
+    "1dd4c8c65d5240df213de47d456b5e9b57646e12513c5362e19e86caf4fb3caf": {
+      "scored_at": "2026-12-17T17:25:59.798672+00:00",
+      "paper": {
+        "paper_title": "TNT: A Channel-Agnostic Transformer for Joint Sleep Staging and Arousal Detection from Any PSG Montage",
+        "paper_abstract": "Sleep disruption is an early marker of neurological disease. Automated polysomnography scoring could make sleep assessment scalable, but most existing models have three limitations: they need a fixed sensor montage, score sleep stages and events in separate or sequential pipelines, and stage sleep only in coarse 30-second epochs. We present the Tri-level Neural Transformer (TNT), a channel-agnostic, multimodal, multitask model that scores sleep at high temporal resolution. From raw EEG, EOG, and chin EMG, TNT outputs a sleep stage and arousal probability every second, 30 times finer than standard epoch-based scoring. TNT combines a learnable Gabor filterbank tokenizer, a sequence-level transformer modeling four minutes of context within each channel, and a mask-aware channel-level transformer fusing whichever channels are present. Each channel is identified by its electrode positions and modality rather than an input slot, and random channel dropping during training keeps one model competitive with single-EEG inputs. Trained on 43,440 nights and tested on 14,544 held-out nights across five Human Sleep Project cohorts, TNT reached a sleep-staging macro-F1 of 0.790 and an arousal event F1 of 0.431 with all channels, and retained a macro-F1 of 0.757 and event F1 of 0.365 with a single central EEG derivation. Across every evaluated channel configuration, TNT achieved the highest sleep-staging macro-F1 and arousal event F1 against five sleep-staging models and three fine-tuned EEG foundation models, whose performance dropped sharply when channels were removed. TNT provides one model for sleep staging and arousal detection across full and reduced montages without retraining.",
+        "paper_url": "http://arxiv.org/abs/2612.24876v1",
+        "published": "2026-12-15T16:55:21Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG、深度学习和Transformer架构，与用户兴趣中的EEG信号建模和Transformer方法有间接关联；但核心任务是睡眠分期与唤醒检测，并非运动想象分类或脑机接口任务，也未明确涉及跨被试迁移学习（仅体现跨队列泛化测试）。",
+        "summary": "论文提出通道无关的多模态多任务Tri-level Neural Transformer（TNT），从原始EEG、EOG和下颌EMG中以每秒分辨率联合输出睡眠分期和唤醒概率。模型结合可学习Gabor滤波器组分词器、通道内序列Transformer和掩码感知的通道级Transformer，并通过训练时随机丢弃通道适应不同导联配置。在五个Human Sleep Project队列上训练和测试，全通道及单中心EEG配置下均报告了睡眠分期和唤醒检测性能。",
+        "recommended": false
+      }
+    },
+    "10551fed5a8700921d7e4a7b3e55f88a09addc5af2cc08b3ba8961d1b76b4b02": {
+      "scored_at": "2026-12-17T17:26:05.296838+00:00",
+      "paper": {
+        "paper_title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+        "paper_abstract": "Whether electroencephalography (EEG) foundation models (FMs) improve consistently with increasing pretraining data and model capacity remains an open question. Recent benchmarks support the benefits of data scaling but reveal no consistent relationship between parameter count and downstream performance across existing models. Here, we introduce MIND-EEG, a topography-aware EEG FM, and demonstrate favorable scaling along both dimensions. We pretrain MIND-EEG on approximately 800,000 hours of heterogeneous EEG data from 353 datasets, constituting, to our knowledge, the largest reported multi-domain pretraining corpus for a general-purpose EEG FM. Across 20 downstream datasets and 20 comparison models, MIND-EEG achieves the highest performance of both cross-subject and within-subject evaluations. Scaling experiments reveal that increasing pretraining data from 56k to 800k hours improves cross-subject balanced accuracy by 3.5\\%, while increasing model capacity from 18M to 108M parameters improves balanced accuracy by 5.1\\%. These gains demonstrate that both larger pretraining datasets and greater model capacity can strengthen downstream generalization. Together, our findings establish large-scale heterogeneous pretraining as an effective approach to EEG representation learning and provide empirical support for further scaling EEG FMs. We will release the code and pretrained checkpoints to support reproducible evaluation and further investigation of EEG scaling at https://mind.eeg.fm.",
+        "paper_url": "http://arxiv.org/abs/2612.24072v1",
+        "published": "2026-12-15T09:19:42Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "该论文与用户兴趣中的EEG、深度学习以及跨被试评估/泛化高度相关，且提供了大规模EEG基础模型与跨被试性能证据。摘要未明确涉及脑机接口中的运动想象分类，也未说明采用Transformer架构，因此这些方向的匹配证据不足。",
+        "summary": "论文提出MIND-EEG，一个地形感知的EEG基础模型，在约80万小时、353个数据集的异构EEG数据上预训练。它在20个下游数据集和20个对比模型上取得跨被试与被试内评估的最高性能。缩放实验显示，预训练数据从5.6万增至80万小时使跨被试平衡准确率提升3.5%，模型参数从1800万增至1.08亿使平衡准确率提升5.1%。作者认为大规模异构预训练有助于EEG表示学习，并将发布代码和预训练检查点。",
+        "recommended": true
+      }
+    },
+    "4dd9374d248e41706ffadaea24c09cbba29a5bf75dfd0bc4e6b35e3c470a0663": {
+      "scored_at": "2026-12-17T17:26:08.272797+00:00",
+      "paper": {
+        "paper_title": "NERVE: Noise-Variability-Robust EEG Foundation Model with Soft Electrode-Cortical Interactions",
+        "paper_abstract": "Electroencephalography (EEG) is central to brain-computer interfaces (BCIs) and many clinical applications, measuring electrical brain activity. Recently, EEG foundation models have gained attention as task-agnostic, universal representation learners, addressing heterogeneity across tasks and datasets. However, prior work largely focuses on handling signals with diverse formats and often overlooks signal acquisition challenges, including low signal-to-noise ratios (SNR), high variability across samples, and spatial dependencies arising from electrode placement and latent cortical interactions, which can degrade generalization in real-world setting. To address these challenges, we propose NERVE, a novel noise-variability-robust EEG foundation model with soft electrode-cortical interactions. Specifically, a noise-robust neural tokenizer is trained through temporal-spectral reconstruction from noise-augmented inputs, learning discrete EEG tokens that are resilient to noise with high-level semantic information. Then, NERVE is pre-trained to predict the neural codes of masked EEG patches, integrated with a variability-robust objective that promotes uniform EEG representations. To capture acquisition-induced electrode-cortical spatial dependencies, we introduce an electrode-cortical-routing transformer that models electrode interactions through latent cortical groups. NERVE achieves competitive performance across diverse BCI tasks, improves robustness to noise and variability, and shows measurable gains on a real-world consumer-grade EEG benchmark compared with existing EEG foundation models.",
+        "paper_url": "http://arxiv.org/abs/2612.23873v1",
+        "published": "2026-12-15T06:56:54Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 82,
+        "reason": "论文聚焦EEG基础模型，使用Transformer架构并面向BCI任务，与用户对EEG、脑机接口、深度学习和Transformer的兴趣高度匹配；但摘要未明确涉及运动想象分类或跨被试迁移学习，这两项兴趣缺乏直接证据。整体属于密切相关，有明确参考价值。",
+        "summary": "论文提出NERVE，一种噪声与变异性鲁棒的EEG基础模型，通过噪声增强的时序-频谱重建训练离散EEG token，并预训练掩码EEG patch的神经码预测，结合促进表示均匀化的变异性鲁棒目标。模型引入电极-皮层路由Transformer，通过潜在皮层分组建模电极间空间依赖。在多种BCI任务上取得有竞争力的性能，并提升对噪声和变异性的鲁棒性，在真实消费级EEG基准上相比现有EEG基础模型有可测量的增益。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -2186,7 +2346,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:cd7a8f3911ee715f69ebec8b2ce12ea46ecce039dc1a8bcd9ad59d6495ecedaa": "2026-12-13T18:37:51.548285+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:babf88f6e70cb17a1a758eb89f672460cf3f2458efd5a3c00ef023572dada96b": "2026-12-13T18:37:51.548285+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:969fa81de75cf7f4acff15db46281741ea747b028803b0f77a6a4f3b3e7f6240": "2026-12-13T18:37:51.548285+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8a6887bcc29c1f0f9483f72a8c8fec33123f6705476721d0deac90588dba14b1": "2026-12-14T20:11:41.759481+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8a6887bcc29c1f0f9483f72a8c8fec33123f6705476721d0deac90588dba14b1": "2026-12-14T20:11:41.759481+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:fcde8805b4cbfc1dc3bd54505c32c5b9d94c8c1c500dbadc3f5e77ffe24e11f2": "2026-12-17T17:26:11.774326+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c76fed7aee47837e3fb2799ae61d0fb7b0f4154eb2d4ac0d3eca0ebe8527f97f": "2026-12-17T17:26:11.774326+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4dd9374d248e41706ffadaea24c09cbba29a5bf75dfd0bc4e6b35e3c470a0663": "2026-12-17T17:26:11.774326+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:10551fed5a8700921d7e4a7b3e55f88a09addc5af2cc08b3ba8961d1b76b4b02": "2026-12-17T17:26:11.774326+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d9d58ae56a9e387a3834e15f43d2d7494ef26eedc9e412fba88036d49b621f5e": "2026-12-17T17:26:11.774326+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2211,6 +2376,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-14": "2026-12-13T18:37:51.548285+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-15": "2026-12-14T20:11:41.759481+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-16": "2026-12-15T18:42:39.784254+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-17": "2026-12-17T04:56:36.681938+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-17": "2026-12-17T04:56:36.681938+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-18": "2026-12-17T17:26:11.774326+00:00"
   }
 }
