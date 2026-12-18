@@ -2250,6 +2250,166 @@
         "summary": "论文提出NERVE，一种噪声与变异性鲁棒的EEG基础模型，通过噪声增强的时序-频谱重建训练离散EEG token，并预训练掩码EEG patch的神经码预测，结合促进表示均匀化的变异性鲁棒目标。模型引入电极-皮层路由Transformer，通过潜在皮层分组建模电极间空间依赖。在多种BCI任务上取得有竞争力的性能，并提升对噪声和变异性的鲁棒性，在真实消费级EEG基准上相比现有EEG基础模型有可测量的增益。",
         "recommended": true
       }
+    },
+    "afc78e971311b1286de12293b3f279ff23f8ec13639b23e347647ecaef6c7098": {
+      "scored_at": "2026-12-18T17:03:27.883863+00:00",
+      "paper": {
+        "paper_title": "AdaRelate: Learning to Acquire Multiscale Evidence for EEG Emotion Recognition",
+        "paper_abstract": "Emotion-related EEG structure spans individual channels, geometry-defined regions, and relations between regions, yet the useful scale and target change with each recording. Existing static and sample-adaptive graphs generally instantiate a broad relational representation in one pass, before the value of its constituent computations is known. AdaRelate instead formulates recognition as reliability-anchored sequential hierarchical evidence acquisition. A training-fitted low-order anchor supplies initial class logits. A graph-constrained actor-critic then selects a REGION, CHANNEL, RELATION, or STOP action; only the selected shared expert is evaluated, and its evidence conditions the next decision. A strictly forward accumulator incorporates preceding windows within each trial. Matched single-window comparisons favour AdaRelate over instance-adaptive graphs on four datasets. At six expert calls, three-seed comparisons give gains of 0.54-0.71 percentage points over the strongest alternative router without history. On MPED, a matched three-seed evaluation yields 66.81% Accuracy, against 65.87% for one-shot top-$k$, 65.64% for no-RL routing, and 65.42% for legal random. The original MPED component analysis attributes 7.42 points to the anchor and 6.06 points to forward history. Evidence-nulling diagnostics show that acquired evidence changes subsequent actions and stopping decisions, and four-dataset maps reveal distinct channel, region, and relation allocations. Call-matched stopping controls and held-out-session evaluation further support adaptive evidence acquisition. The results support a hierarchical EEG interface that combines a reliable prediction base with sample-conditioned computation.",
+        "paper_url": "http://arxiv.org/abs/2612.28615v1",
+        "published": "2026-12-17T13:11:07Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG情绪识别与深度学习/图路由方法，与用户的EEG信号分析和深度学习方法兴趣有间接关联；但核心任务是情绪识别而非运动想象分类，且摘要未体现Transformer或跨被试迁移学习，因此与核心研究兴趣的匹配有限。",
+        "summary": "论文提出AdaRelate，将EEG情绪识别建模为可靠性锚定的序贯层次证据获取：先用低阶锚点产生初始类别logits，再由图约束的actor-critic选择区域、通道、关系或停止动作，并仅评估所选共享专家。方法还通过严格前向累积器纳入试次内先前窗口，并在四个数据集上与实例自适应图等方法比较。MPED上报告66.81%准确率，消融与诊断显示锚点、前向历史和证据选择对后续动作与停止决策有作用。",
+        "recommended": false
+      }
+    },
+    "dd4c6a8c620a80c2dffa5244bb070d1f0b8cd3852ad08ba739e9f5c6248e8448": {
+      "scored_at": "2026-12-18T17:03:35.210188+00:00",
+      "paper": {
+        "paper_title": "Where Does the Alignment Lie? What Language Models and Reading Brains Actually Share",
+        "paper_abstract": "Language models can predict neural activity recorded during reading, and this is frequently interpreted as evidence that models and human brains process language in similar ways. However, prediction alone does not explain what is being shared. We therefore ask which model features are responsible for this predictive alignment, testing the question at the word level where semantic effects can be distinguished from sentence-level topic. We evaluate Pythia and Gemma-3 against word-level EEG recorded during natural reading (ZuCo 2.0), and use sparse autoencoders (SAEs) to decompose the observed alignment while applying confound controls, permutation tests, held-out validation, and a language-free baseline. Three main findings emerge. First, a position-and-word-rate baseline (PWR), containing no linguistic information, predicts EEG at least as well as every model we evaluate. Second, the band with the strongest raw score, beta2 (r = 0.19), loses 76% of its score after confound control, indicating that the apparent effect primarily reflects word position rather than linguistic processing. Third, the features that remain after all controls are structural: they correspond to sentence boundaries and grammatical function words, which are not explained by tokenization, and carry part of the score, since ablating them lowers it while ablating random features does not. Within Gemma-3, this structural component increases with model scale before reaching a plateau, but it never becomes semantic and never outperforms PWR. Thus, word-level EEG-LLM alignment is genuine and interpretable, but its content is structural rather than semantic, and it does not surpass a language-free baseline even for modern models.",
+        "paper_url": "http://arxiv.org/abs/2612.28320v1",
+        "published": "2026-12-17T10:11:32Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文使用EEG（ZuCo 2.0）和Transformer语言模型（Pythia、Gemma-3），与用户对EEG和深度学习的兴趣有间接关联；但研究目标是语言模型与阅读脑电对齐的机制解释，未涉及运动想象分类或跨被试迁移学习，且不属于脑机接口分类任务。因此仅在通用方法层面有参考价值。",
+        "summary": "论文评估Pythia和Gemma-3对自然阅读时单词级EEG的预测能力，并用稀疏自编码器分解对齐特征。发现无语言信息的位置-词率基线（PWR）预测效果不差于所有模型；最强原始分数频段beta2经混淆控制后损失76%，表明效应主要反映词位置而非语言加工；保留的结构特征对应句子边界和语法功能词，且模型规模增大后结构成分增加但未变为语义，也未超越PWR。",
+        "recommended": false
+      }
+    },
+    "75df77785e7b3acb6b7dbff01ecc5ca81418d406dd7427bd82a6355894c5435c": {
+      "scored_at": "2026-12-18T17:03:41.034201+00:00",
+      "paper": {
+        "paper_title": "NeuroEdge SoC: Characterizing Latency--Resource Trade-offs of HW/SW Partitioning in a CNN-Based EEG Seizure Detector",
+        "paper_abstract": "Continuous seizure detection needs one decision per second from multichannel EEG, so data movement and duty cycle matter as much as arithmetic throughput. We present NeuroEdge SoC, a MicroBlaze-based system on a Spartan-7 XC7S50 (Real Digital Urbana board) that runs a 17,814-parameter squeeze-and-excitation CNN on 18-channel EEG, and use it to characterize how the hardware/software (HW/SW) boundary trades latency against resources. Because the short-time Fourier transform is a strided convolution, one 16-lane shared convolution engine (SCE) in SystemVerilog serves both the spectral front end and the CNN. Four partitions (C0-C3) run on one bitstream at 100 MHz. On the board, the median decision latency falls from 1,218.0 ms (all software) to 540.8 ms (2.25x), with alarms identical to the software reference on all 448 decisions over four CHB-MIT recordings. Cycle-level attribution shows the SCE busy for only 2.97 ms per decision: AXI4-Lite programmed I/O (~57 CPU cycles per word) and the remaining software set the latency and bound this partition at 3.2x.",
+        "paper_url": "http://arxiv.org/abs/2612.27976v1",
+        "published": "2026-12-17T05:56:29Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "该论文涉及EEG信号处理和基于CNN的深度学习模型，与用户的EEG和深度学习兴趣直接相关；但未涉及运动想象分类、Transformer架构或跨被试迁移学习，因此与这些核心方向关联不足。",
+        "summary": "论文提出NeuroEdge SoC，在Spartan-7 FPGA上运行一个17,814参数的挤压激励CNN，对18通道EEG进行癫痫检测。通过共享卷积引擎同时服务STFT前端和CNN，并评估四种软硬件划分方案的延迟-资源权衡。在四段CHB-MIT记录上，中位决策延迟从全软件1,218.0 ms降至540.8 ms（2.25倍），报警与软件参考一致；瓶颈在于AXI4-Lite编程I/O和软件部分。",
+        "recommended": true
+      }
+    },
+    "1c2088b390ca195afd8ff739bd8f0b8a6cd23d94ee9cb893582d75adde9397e8": {
+      "scored_at": "2026-12-18T17:03:44.426724+00:00",
+      "paper": {
+        "paper_title": "Gated multi-view prototype learning with an implicit graph representation for seizure onset zone localization",
+        "paper_abstract": "Intracranial EEG recordings vary across patients and recording sites, making it difficult to identify which signal patterns support seizure onset zone localization. We present SMANet, a model that combines raw waveforms and Morlet time-frequency features to assign each recording window to four banks of eight learned prototypes. A signal-dependent gate weights the contribution of each bank. We show that these weighted affinities define a bipartite graph between windows and prototypes. The overlap between the gate weights bounds the similarity of two windows. The resulting window and channel kernels are positive semidefinite with rank at most 32, so channel similarities can be computed without constructing a full window similarity matrix. On an internal patient-disjoint split of Omni-iEEG, channel localization yielded an area under the receiver operating characteristic curve (AUROC) of 0.855 for SMANet and 0.740 for a raw waveform baseline. The corresponding areas under the precision-recall curve were 0.460 and 0.300. Across the three sources with channel labels, the AUROC differences ranged from 0.115 to 0.120. A separate outcome head conditioned on the recorded resection yielded an AUROC of 0.775 for Engel class I. These single-run results describe discrimination within the study cohort. The graph formulation identifies how prototype selection constrains similarity across recordings.",
+        "paper_url": "http://arxiv.org/abs/2612.27307v1",
+        "published": "2026-12-16T15:01:10Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文与EEG信号分析和深度学习相关，并采用患者不重叠划分，可能对跨被试泛化有间接参考价值；但核心任务是癫痫发作区定位，未涉及运动想象分类、BCI、Transformer或明确的跨被试迁移学习，因此仅属邻近领域关联。",
+        "summary": "论文提出SMANet，将原始波形与Morlet时频特征结合，通过门控多视图原型学习为每个记录窗口分配原型并定义窗口-原型二部图。该方法利用门控权重构造窗口核与通道核，用于通道级癫痫发作区定位。在Omni-iEEG的患者不重叠划分上，SMANet的通道定位AUROC为0.855，原始波形基线为0.740；另以记录切除范围条件化的结果头预测Engel I类别的AUROC为0.775。",
+        "recommended": false
+      }
+    },
+    "80f827daf46d909aacfaaa637d57a66e7f51a31668fb8773b25314026a0da3a6": {
+      "scored_at": "2026-12-18T17:03:47.738426+00:00",
+      "paper": {
+        "paper_title": "DeCaF: Decoder-Calibrated Flow Matching Preserves Stimulus Information in Synthetic Visual EEG",
+        "paper_abstract": "Generative models of neural activity can now synthesize EEG responses to natural images that closely match recorded trials in their waveforms and spectra. Whether these synthetic responses also carry the information about the image that evoked them, however, has not been tested directly. We address this question with EEG-to-image decoding, measuring how well images are retrieved from synthetic EEG and how well decoders trained on synthetic EEG transfer to real recordings. Under this evaluation, several existing generators lose most of the image-specific information despite matching the signal statistics of real EEG. We introduce Decoder-Calibrated Flow (DeCaF), an image-conditioned flow-matching model that is calibrated during training by a frozen EEG decoder that rewards recoverable stimulus information. On THINGS-EEG2, DeCaF achieves the highest retrieval among the tested generators, its synthetic trials train the decoders that transfer best to real EEG, and it has the lowest spectral distance to recorded single trials. Adding DeCaF trials to the recordings raises top-5 retrieval on averaged real EEG from 71.8% to 82.6%, almost three times the gain of the strongest baseline, and gives the largest gain for single trials as well. These results show that synthetic EEG can complement recorded data, letting neuroscience experiments and visual brain-computer interfaces learn from image collections beyond the recordings that can be collected. Our code is open source and available on https://github.com/moritzandres/decaf.",
+        "paper_url": "http://arxiv.org/abs/2612.23737v1",
+        "published": "2026-12-15T05:00:36Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG、深度学习以及合成EEG到真实记录的迁移/数据增强，与用户对EEG和迁移学习的兴趣有间接关联；但任务核心是视觉EEG生成与EEG-to-image解码，未涉及运动想象分类，也未明确使用Transformer或跨被试迁移学习。相关证据主要集中在EEG生成和合成数据辅助解码，不能直接支持核心研究问题。",
+        "summary": "论文评估合成视觉EEG是否保留刺激图像信息，并通过EEG-to-image检索及合成到真实记录的迁移来检验现有生成器。作者提出Decoder-Calibrated Flow（DeCaF），用冻结的EEG解码器在训练中校准图像条件流匹配模型，以奖励可恢复的刺激信息。在THINGS-EEG2上，DeCaF在测试生成器中取得最高检索表现，合成数据训练的解码器对真实EEG迁移最好，且频谱距离最低；将合成试次加入真实记录后，平均真实EEG的top-5检索从71.8%提升到82.6%。",
+        "recommended": false
+      }
+    },
+    "7a4c24338babac3b05cf4fceddd52e6632333dd681c63927c2b4ce3fa959bb5d": {
+      "scored_at": "2026-12-18T17:03:51.534062+00:00",
+      "paper": {
+        "paper_title": "SECI: Benchmarking Social Event Fidelity in Brain-Conditioned Video Understanding and Reconstruction",
+        "paper_abstract": "Visual similarity alone cannot establish whether brain-conditioned video reconstruction preserves who attends to, communicates with, or interacts with whom. We introduce \\seciEmph{Social, Emotional, and Cognitive Interactions (SECI)}, a benchmark linking machine-generated event graphs for 8,100 CineBrain clips to 32,400 participant--clip observations. The graphs encode speech, affect, and directed interactions across five temporal bins. Independent annotations of 156 representative clips yielded attention F1 scores of 0.322 for same-bin agreement and 0.179 when actor identity and direction also had to match. A blinded audit of 202 jointly annotated clips confirmed gaze in 13 of 14 jointly marked cases and shared direction in three of six. We develop NeuroSECI and benchmark five decoders using electroencephalography (EEG), functional magnetic resonance imaging (fMRI), or both. All five joint decoders surpassed the training prior in actor-presence timing, but none in directed-relation macro F1. Recording exchanges changed 0.1\\% to 13.8\\% of direction decisions without a clear accuracy advantage for matched recordings. Human review of 200 held-out clips raised the original NeuroSECI's matched F1 from \\seciEmph{0.1724~to~0.5235} on 37 attention queries, whereas recording exchange changed human-scored F1 by only \\seciEmph{0.0011}. Further review of 99 clips found agreement with human direction on 16 of 27 eligible queries under either recording assignment. Two blinded readers confirmed original actors and gaze direction in \\seciResult{9~of~21} reconstructions using visually selected inputs, but \\seciResult{none} using brain-selected inputs. SECI establishes a framework for evaluating stimulus-specific social event fidelity beyond visual similarity. We release the \\mbox{\\href{\\DataURL}{\\seciHFmark SECI annotations}} and \\mbox{\\href{\\CodeURL}{\\seciGHmark SECI benchmark code}}.",
+        "paper_url": "http://arxiv.org/abs/2612.23690v1",
+        "published": "2026-12-15T04:07:59Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG/fMRI解码与脑条件视频理解，与用户的EEG和脑机接口兴趣有间接关联；但未涉及运动想象分类、Transformer或跨被试迁移学习，核心任务是社交事件保真度评估而非运动想象解码，因此关联有限。",
+        "summary": "论文提出SECI基准，将8120个CineBrain视频片段的事件图与32400条参与者-片段观察关联，编码语音、情感和定向互动。作者开发NeuroSECI并评测五个基于EEG、fMRI或两者联合的解码器，发现联合解码器在演员出现时序上超过训练先验，但在定向关系宏观F1上未超过；记录交换对方向决策影响有限。人工审核显示原始NeuroSECI在37个注意力查询上的匹配F1从0.1724提升到0.5235，但脑选择输入的重建在盲审中未确认原始演员和注视方向。",
+        "recommended": false
+      }
+    },
+    "65f212d9bc84576898fa1516a7fdd782fe16404e404f6794291c7edb8112712a": {
+      "scored_at": "2026-12-18T17:03:57.227771+00:00",
+      "paper": {
+        "paper_title": "STAR-EEG: Sparse-to-Dense Topology-Aware Residual Learning for EEG Reconstruction",
+        "paper_abstract": "Sparse electroencephalography (EEG) montages reduce acquisition burden in affective analysis of responses to multimedia content, but make dense scalp-signal reconstruction underdetermined. We present Sparse-to-Dense Topology-Aware Residual Learning for EEG (STAR-EEG), a topology-guided prior-residual framework that combines an explicit coarse estimate with graph-temporal residual refinement while preserving observed channels exactly. The coarse estimate exploits electrode geometry at moderate sparsity and training-derived channel statistics at higher missing rates, allowing the nonlinear network to focus on residual structure across multiple spatial ranges and temporal scales. Evaluation on SEED-IV includes a five-seed fixed-partition benchmark and five subject-disjoint folds covering 15 participants. When reconstructing 62 channels from eight observed electrodes, STAR-EEG achieves a mean full-montage normalized mean-square error of 0.2542, compared with 0.4461 for graph-Laplacian interpolation. Under subject-disjoint evaluation, residual refinement reduces missing-channel error relative to the matched ridge prior for all 15 subjects at fourfold upsampling and 14 of 15 at eightfold upsampling. Spectral, scalp-topographic, and frozen-decoder analyses further assess information retention, while batch-one inference requires 4.91-7.81 ms on an RTX 4090. Together, these results support explicit coarse priors with topology-aware residual refinement as an effective and computationally efficient framework for fixed-montage EEG reconstruction with evaluation of emotion-information retention.",
+        "paper_url": "http://arxiv.org/abs/2612.23663v1",
+        "published": "2026-12-15T03:38:38Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG信号重建与深度学习，与用户兴趣中的EEG和深度学习方法有间接关联；但未涉及运动想象分类、Transformer或跨被试迁移学习，跨被试仅体现为受试者不重叠的评估划分，而非迁移学习任务。",
+        "summary": "论文提出STAR-EEG，一种拓扑引导的稀疏到稠密EEG重建框架，结合粗估计与图-时序残差细化，并保持观测通道不变。在SEED-IV上评估，从8个电极重建62通道时，全蒙太奇归一化均方误差为0.2542，优于图拉普拉斯插值的0.4461。受试者不重叠评估显示，残差细化在四倍上采样下对所有15名受试者降低缺失通道误差，在八倍上采样下对14/15名受试者有效。",
+        "recommended": false
+      }
+    },
+    "d8832b36710a97884bc375557a402e74c132fbe459d507ddc582c177b2a3eb54": {
+      "scored_at": "2026-12-18T17:04:00.576886+00:00",
+      "paper": {
+        "paper_title": "Beyond Subject Independence: Counterbalanced Evaluation Reveals Stimulus Dependence in EEG Emotion Recognition",
+        "paper_abstract": "Cross-subject electroencephalography (EEG) emotion recognition evaluates transfer to new subjects but often reuses the training stimuli, leaving stimulus dependence unexamined. Direct seen-unseen comparisons conflate training exposure with stimulus difficulty. We introduce counterbalanced stimulus exposure evaluation (CSEE), in which two matched models train on stimulus sets differing by a within-class swap and score identical held-out EEG trials, isolating the exposure advantage (exposed minus unexposed accuracy). On FACED, this advantage persists across diverse supervised encoders spanning spectral differential entropy (DE) features and raw waveforms (+10.45 to +14.64 percentage points, pp) and more than doubles under inter-subject contrastive alignment (+26.62 pp, with unexposed accuracy near chance), illustrating that aligning subjects over shared stimuli can amplify stimulus dependence. Cross-dataset evaluations on SEED-VII and SEED-IV, together with controlled label diagnostics, further show that exposure dependence varies with stimulus structure and inductive bias and is not confined to self-report concordant trials. Generalization to new subjects and new stimuli should therefore be evaluated separately.",
+        "paper_url": "http://arxiv.org/abs/2612.22562v1",
+        "published": "2026-12-14T15:55:09Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文聚焦跨被试EEG情感识别的泛化评估，揭示刺激暴露依赖，与用户的EEG和跨被试迁移学习兴趣直接相关；但未涉及运动想象分类，摘要中也未出现Transformer或脑机接口具体任务，因此不能视为完全匹配核心任务。",
+        "summary": "论文指出跨被试EEG情感识别常复用训练刺激，导致刺激依赖未被检验。作者提出反平衡刺激暴露评估（CSEE），用仅差一个类内交换的刺激集训练两个匹配模型，并在相同留出EEG试次上比较暴露优势。在FACED上该优势跨多种监督编码器存在，且跨被试对比对齐下更大；SEED-VII和SEED-IV等跨数据集实验显示暴露依赖随刺激结构与归纳偏置变化。",
+        "recommended": true
+      }
+    },
+    "9fea8456f9bf43c9621e5dece72d767ceb4012ee3ad396472c807eb6195d6b44": {
+      "scored_at": "2026-12-18T17:04:07.593605+00:00",
+      "paper": {
+        "paper_title": "Resting-State NMF Suppression for Unsupervised Eigenvector-based MI Onset Detection in EEG",
+        "paper_abstract": "Asynchronous brain-controlled prostheses require continuous detection of motor-intention onset rather than retrospective trial-wise classification. Invariant-subspace principal angle (PA) tracking detects such EEG transitions but is masked by persistent resting-state activity. A subject-specific Non-Negative Matrix Factorization (NMF) basis learned from resting EEG estimates this background. Subtracting it from event-related epochs before PA analysis highlights subtle task-relevant patterns. Across nine subjects and 144 trials per subject, NMF rank produced a non-monotonic response, with K = 2 giving the strongest enhancement in both mu and beta bands. Mu-band PA signal-to-noise ratio (PA-SNR) reached 9.23 times baseline (19.3 dB), a 49% gain; beta-band PA-SNR increased by 63%. Temporal alignment between PA peaks and mu-band ERD improved from 53.0% to 64.9%. Mu-band local prominence and Hoyer sparsity increased by 151% and 39%, respectively, indicating sharper peak isolation and reduced background clutter. Gains held across all nine subjects (Wilcoxon p = 0.002), suggesting that background suppression improves transition saliency while retaining physiological grounding. The enhancement-optimal rank agreed with resting-state spectral dimensionality in 7 of 9 subjects (effective rank in mu; variance rule in beta), suggesting that rank may be estimated from resting data when labelled calibration is impractical. The label-free, lightweight and interpretable framework is a promising candidate for BCI and prosthetic onset detection, pending online validation. This NMF principle may also benefit other EEG applications where background suppression can accentuate task-relevant neural dynamics.",
+        "paper_url": "http://arxiv.org/abs/2612.22359v1",
+        "published": "2026-12-14T14:36:35Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 76,
+        "reason": "论文匹配EEG、脑机接口和运动想象相关任务，聚焦运动想象起始检测与背景抑制，具有参考价值。但摘要未涉及深度学习、Transformer或跨被试迁移学习，且任务是无监督起始检测而非运动想象分类，因此不能直接匹配全部核心兴趣。",
+        "summary": "论文针对异步脑控假肢中的运动意图起始连续检测，提出从静息EEG学习被试特异性NMF基，并在PA分析前减去背景以突出任务相关模式。在9名被试、每人144试次上，K=2时mu和beta频段增强最强，mu频段PA-SNR达到基线9.23倍，beta频段提高63%，PA峰与mu频段ERD的时间对齐从53.0%提升至64.9%。结果在9名被试中均保持，且最优秩在7/9被试中与静息态频谱维度一致，作者认为该无标签、轻量且可解释框架有望用于BCI和假肢起始检测，但仍需在线验证。",
+        "recommended": true
+      }
+    },
+    "46b037a71522ef80ec8943bcc1fa9a035c50b704fe817a3e4332b4db00c55fdc": {
+      "scored_at": "2026-12-18T17:04:11.562680+00:00",
+      "paper": {
+        "paper_title": "Causal Prediction of Time to Sleep Onset from a Four-Channel Consumer EEG Headband",
+        "paper_abstract": "Track 3 of the EEG/EMG Foundation Challenge 2026 is about predicting when a person falls asleep. A four-channel consumer EEG headband streams the recording in 5-s windows; after each one, using only the past, a prediction is due of the time left until the first N2 epoch. The score, a binned, weighted mean absolute error (W-bMAE), puts 53% of its weight on the last 40 s before onset. This entry pools 24 small causal networks (GRUs and causal transformers over hand-crafted features and learned window encoders) and reports the time that minimises the expected metric under the pooled posterior. It placed second on the sealed test set with 31.59 s, level with the winner; the organisers' audit confirmed both. Midway through the challenge the sealed recordings lost their opening minutes, so a seeded ablation runs on cross-validation streams cut the same way. Training on streams that start at random points is worth 13.9 s to one network, more than any architecture change; models trained on uncut streams fell to the score of a constant on cut ones. The decision rule is worth 20 s over the posterior median, and plain MAE regression scores worse than a constant. Several training changes that improved every network made the pool worse by making the networks alike. Perturbation tests show that the networks rely on the ear electrodes and read the balance between frequency bands.",
+        "paper_url": "http://arxiv.org/abs/2612.22246v1",
+        "published": "2026-12-14T13:30:12Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "论文使用四通道EEG头带进行入睡时间预测，涉及EEG信号处理、深度学习和Transformer架构，与用户对EEG和深度学习/Transformer的兴趣直接匹配。但核心任务不是运动想象分类，摘要也未明确涉及跨被试迁移学习，因此与这两个方向的关联证据不足。",
+        "summary": "该论文针对EEG/EMG Foundation Challenge 2026 Track 3，利用四通道消费级EEG头带预测入睡时间。方法上集成24个小型因果网络（GRU和因果Transformer），并采用最小化预期指标的决策规则。作者报告在封闭测试集上以31.59秒获得第二名，并分析了训练流起始点随机化、决策规则等消融影响。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -2351,7 +2511,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c76fed7aee47837e3fb2799ae61d0fb7b0f4154eb2d4ac0d3eca0ebe8527f97f": "2026-12-17T17:26:11.774326+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4dd9374d248e41706ffadaea24c09cbba29a5bf75dfd0bc4e6b35e3c470a0663": "2026-12-17T17:26:11.774326+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:10551fed5a8700921d7e4a7b3e55f88a09addc5af2cc08b3ba8961d1b76b4b02": "2026-12-17T17:26:11.774326+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d9d58ae56a9e387a3834e15f43d2d7494ef26eedc9e412fba88036d49b621f5e": "2026-12-17T17:26:11.774326+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d9d58ae56a9e387a3834e15f43d2d7494ef26eedc9e412fba88036d49b621f5e": "2026-12-17T17:26:11.774326+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:d8832b36710a97884bc375557a402e74c132fbe459d507ddc582c177b2a3eb54": "2026-12-18T17:04:14.894971+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:9fea8456f9bf43c9621e5dece72d767ceb4012ee3ad396472c807eb6195d6b44": "2026-12-18T17:04:14.894971+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:75df77785e7b3acb6b7dbff01ecc5ca81418d406dd7427bd82a6355894c5435c": "2026-12-18T17:04:14.894971+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:46b037a71522ef80ec8943bcc1fa9a035c50b704fe817a3e4332b4db00c55fdc": "2026-12-18T17:04:14.894971+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:afc78e971311b1286de12293b3f279ff23f8ec13639b23e347647ecaef6c7098": "2026-12-18T17:04:14.894971+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2377,6 +2542,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-15": "2026-12-14T20:11:41.759481+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-16": "2026-12-15T18:42:39.784254+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-17": "2026-12-17T04:56:36.681938+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-18": "2026-12-17T17:26:11.774326+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-18": "2026-12-17T17:26:11.774326+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-19": "2026-12-18T17:04:14.894971+00:00"
   }
 }
