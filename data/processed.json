@@ -2410,6 +2410,166 @@
         "summary": "该论文针对EEG/EMG Foundation Challenge 2026 Track 3，利用四通道消费级EEG头带预测入睡时间。方法上集成24个小型因果网络（GRU和因果Transformer），并采用最小化预期指标的决策规则。作者报告在封闭测试集上以31.59秒获得第二名，并分析了训练流起始点随机化、决策规则等消融影响。",
         "recommended": true
       }
+    },
+    "ea0126ac332819d773aca680236d12b375d306ba868bc63bf941f96b65e16c72": {
+      "scored_at": "2026-12-19T16:13:25.353782+00:00",
+      "paper": {
+        "paper_title": "Self-Supervised Hierarchical Representation Learning for Neurological Outcome Prediction from Single-Timepoint EEG After Cardiac Arrest",
+        "paper_abstract": "Electroencephalography (EEG) is central to multimodal neuroprognostication after cardiac arrest, yet clinical deep learning deployment is constrained by heterogeneous montages, variable recording durations, missing clinical metadata, and the absence of continuous multi-day recordings. We present a three-level hierarchical self-supervised framework to predict poor neurological outcome from single-timepoint post-ROSC EEG recordings combined with routine clinical variables. At Level 1, a ConvNeXt-1D and Transformer window encoder is pretrained without outcome labels on 8 s EEG windows via dual masked patch reconstruction and patient-level supervised contrastive learning. At Level 2, a sequence Transformer with learnable attention pooling aggregates up to $N \\le 64$ chronological windows into a patient-level EEG embedding. At Level 3, bidirectional cross-attention fuses the EEG embedding with five clinical variables and explicit missingness indicators. In patient-stratified 5-fold cross-validation across $n=518$ quality-controlled patients from five hospitals in the I-CARE v2.1 cohort, the full multimodal model achieves a pooled out-of-fold ROC AUC of 0.7569 (95% CI [0.7132, 0.7995]), PR AUC of 0.8202, and Brier score of 0.1997. Paired patient-level bootstrap comparisons show that clinical-only logistic regression achieves a ROC AUC of 0.7419 ([0.6988, 0.7841]) and EEG-only modeling achieves 0.7402 ([0.6961, 0.7829]), with paired differences ($Δ\\text{AUC}=+0.0149$, $p=0.58$ vs. clinical-only; $Δ\\text{AUC}=+0.0166$, $p=0.36$ vs. EEG-only) spanning zero. Cross-fold analysis reveals substantial inter-fold variance (AUC 0.6629--0.8180) weakly correlated with site outcome mix ($r=0.110$). We highlight key methodological considerations for single-timepoint EEG prognostication, including leakage control, missingness-aware fusion, and paired statistical benchmarking.",
+        "paper_url": "http://arxiv.org/abs/2612.22095v1",
+        "published": "2026-12-14T12:11:55Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文使用EEG数据并采用Transformer和自监督深度学习，在EEG信号建模和深度学习方法上与用户兴趣有间接关联；但核心任务是心脏骤停后的神经预后预测，并非运动想象分类或脑机接口范式，也没有跨被试迁移学习的证据。因此仅属于邻近领域的间接相关。",
+        "summary": "论文提出一种三级分层自监督框架，从心脏骤停后单时间点EEG和常规临床变量预测不良神经预后。第一级用ConvNeXt-1D和Transformer窗口编码器在8秒EEG窗口上预训练，第二级用序列Transformer聚合多个时间窗为患者级EEG嵌入，第三级用双向交叉注意力融合EEG嵌入与五个临床变量及缺失指示。在518名患者五折交叉验证中，多模态模型ROC AUC为0.7569，但配对比较显示与仅临床或仅EEG模型的差异不显著，且存在较大折间方差。",
+        "recommended": false
+      }
+    },
+    "a2958abfa64c3b6e5801f87183b2e5c8563f90ebf939dce108e7b5534a01503d": {
+      "scored_at": "2026-12-19T16:13:28.806534+00:00",
+      "paper": {
+        "paper_title": "Making Sense of Sleep at Home: Staging Sleep on Consumer-Grade Wearables from Physiological Foundation Models",
+        "paper_abstract": "Wearable sleep staging offers a practical alternative to polysomnography (PSG), yet reliable sleep assessment remains challenging. Physiological foundation models (FMs) offer a promising solution, but their diverse pretraining objectives and signal modalities leave their transferability to wearable sleep staging unclear. In this study, we systematically evaluated FMs across four taxonomies (PSG, EEG, PPG, and time-series) to assess their ability to decode clinically defined sleep stages from wearable signals. Our results showed that PSG and time-series FMs consistently achieved macro-F1 scores exceeding 45\\%. Notably, PSG FMs demonstrated benefits beyond training from scratch, suggesting that large-scale pretraining captures sleep-relevant representations that are difficult to learn from limited wearable data alone, even without exact modality alignment. These findings highlight the potential of physiological FMs for advancing reliable and accessible wearable sleep assessment.",
+        "paper_url": "http://arxiv.org/abs/2612.21455v1",
+        "published": "2026-12-14T04:14:40Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG基础模型与跨模态迁移评估，与用户的EEG、深度学习和迁移学习兴趣有间接关联；但核心任务是可穿戴睡眠分期，未涉及运动想象分类、脑机接口或明确的跨被试迁移学习，因此匹配度有限。",
+        "summary": "该研究系统评估四类生理基础模型（PSG、EEG、PPG和时间序列）从可穿戴信号解码临床睡眠分期的能力。结果显示PSG和时间序列基础模型的宏F1超过45%，且PSG基础模型优于从头训练，表明大规模预训练可捕捉睡眠相关表征，即使模态不完全对齐也有迁移益处。",
+        "recommended": false
+      }
+    },
+    "637e7152440a03221d5ed4b47a98f591dcd9517dfa8eea4222c18a2a4d00813d": {
+      "scored_at": "2026-12-19T16:13:32.682575+00:00",
+      "paper": {
+        "paper_title": "The power of simplicity: band power outperforms frozen EEG embeddings in a controlled temporal test",
+        "paper_abstract": "EEG foundation models often encode short windows independently. Can a readout use the resulting sequence of vectors to detect how periods of strong and weak alpha activity cluster over time? Each of 96 synthetic families contained 60 four-second EEG-like windows. We arranged the same windows in five orders using a Hurst parameter $H$ to control alpha-amplitude persistence. REVE, LaBraM and CBraMod encoded each window independently. An external regression predicted $H$ from lag statistics of the vector sequences or of measured alpha and broadband power. In exploratory analyses of ds004504 (45 participants) and CAUEEG (11 evaluation recordings), we predicted the detrended fluctuation analysis (DFA) exponent of the alpha envelope. The readout predicted $H$ from the embeddings of all three models. Shuffling the windows removed that accuracy. Held-out $R^2$ was 0.561 for REVE, 0.514 for CBraMod and 0.391 for LaBraM, compared with 0.650 for measured power. All three paired 95% intervals favored power. When we pooled windows across families, REVE and LaBraM recovered window alpha power poorly ($R^2$ of 0.396 and 0.404, against 0.953 for CBraMod), yet REVE ranked first within families (0.935). Across five random initializations, untrained REVE and CBraMod averaged 0.011 and 0.123 on the $H$ task. Untrained LaBraM ranged from 0.11 to 0.54, leaving the contribution of pretraining unclear. In real EEG, order-free summaries often predicted the DFA exponent. Adding lag features improved none of the six encoder and readout combinations in either full sample. In this controlled test, sequences of frozen vectors retained information about alpha-amplitude persistence. With this readout, held-out $R^2$ was 14% to 40% lower than for measured power. We recommend reporting paired differences from direct measurements, feature recovery within recordings and scores for untrained encoders.",
+        "paper_url": "http://arxiv.org/abs/2612.25770v1",
+        "published": "2026-12-14T01:46:29Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG基础模型与冻结嵌入的评估，和用户的EEG、深度学习方向有间接关联；但未涉及脑机接口、运动想象分类或跨被试迁移学习，核心任务是alpha幅度持续性的时序预测，因此只属于邻近领域参考。",
+        "summary": "论文在可控时序测试中比较EEG基础模型（REVE、LaBraM、CBraMod）的冻结嵌入与直接测量的功率，用于预测合成EEG的Hurst参数和真实EEG的DFA指数。结果显示三种模型的读出均能保留alpha幅度持续性信息，但预测精度低于直接功率测量，且未训练编码器的表现使预训练贡献不明确。",
+        "recommended": false
+      }
+    },
+    "c0a5a305542aae12277052cf6392b6d31fea42ed407f0252a6f0fdf9e509caf4": {
+      "scored_at": "2026-12-19T16:13:36.175236+00:00",
+      "paper": {
+        "paper_title": "Decoding of visual image categories with time-domain fNIRS",
+        "paper_abstract": "Decoding what a person sees from their brain activity is well established with functional magnetic resonance imaging, but is confined to dedicated imaging facilities. Practical brain-computer interfaces need the same brain-reading capability from sensors that can be worn in everyday settings, where decoding visual content remains largely unexplored. Here we show that a wearable, high-density time-domain functional near-infrared spectroscopy headset records brain responses that distinguish which category of image a person is viewing. In sixteen participants viewing photographs from five categories, category-specific response patterns recurred across repeated measurements. A simple linear decoder identified the viewed category above chance both in individuals it had been calibrated on (up to 34%, against 20% chance) and, more weakly, in people it had never seen (up to 30%) and with some specific classes achieving accuracies of ~42%. Overall, accuracy also rose log-linearly with the amount of calibration data and with the number of people used for training. These results establish wearable optical neuroimaging as a route to decoding visual content outside fMRI, paving the way towards the reliability required for practical interfaces. They also indicate that progress will come from more calibration data, alignment between individuals and richer depth-resolved optical measurements.",
+        "paper_url": "http://arxiv.org/abs/2612.20661v1",
+        "published": "2026-12-13T11:15:10Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 52,
+        "reason": "论文属于脑机接口与神经解码范畴，并涉及跨被试泛化与个体对齐，与用户兴趣中的脑机接口、跨被试迁移学习有间接关联；但使用的是时间域fNIRS而非EEG，任务为视觉图像类别解码而非运动想象分类，摘要也未涉及深度学习或Transformer。整体为邻近领域的参考价值，不直接匹配核心研究问题。",
+        "summary": "该研究使用可穿戴高密度时间域fNIRS头戴设备记录16名参与者观看五类图像时的脑响应，发现类别特异性响应模式在重复测量中可复现。简单线性解码器在已校准个体中最高约34%、在未见过的人中最高约30%，部分类别约42%，均高于20%随机水平。准确率随校准数据量和训练人数对数线性提升；作者认为进展将来自更多校准数据、个体间对齐和更丰富的深度分辨光学测量。",
+        "recommended": false
+      }
+    },
+    "1bebfb01041ae1ee28e4578fc8ea2be866bd130d02653cd5308e7858b5d466af": {
+      "scored_at": "2026-12-19T16:13:39.594676+00:00",
+      "paper": {
+        "paper_title": "An Evaluation of the Universal Brain Model on the EEG-FM-Compass Benchmark",
+        "paper_abstract": "The Universal Brain Model (UBM) was pretrained on brain recordings from five modalities. Its utility for electroencephalography (EEG) decoding depends on how well its representations transfer across acquisition systems, task paradigms, and calibration protocols. To our knowledge, this is the first independent systematic evaluation of UBM-Base for EEG decoding. Using EEG-FM-Compass, we evaluated the publicly released checkpoint on 13 datasets spanning nine paradigms. We compared full fine-tuning and linear probing for UBM-Base and REVE-Base on identical partitions and retained the published scores for 20 other methods. We ranked models by their better score in each setting when both strategies were available. Among 14 EEG foundation models, UBM-Base achieved the best mean rank in both cross-subject (2.92) and within-subject few-shot evaluation (3.00). Among all 22 methods, UBM-Base ranked first overall (mean rank 5.88), first in cross-subject evaluation, and third in few-shot evaluation. For UBM-Base, full fine-tuning outperformed linear probing in 19 of 25 settings. On six classification datasets, we compared the frozen pretrained UBM-Base encoder with a frozen, randomly initialized encoder of the same architecture. Pretraining improved linear probing in all 12 comparisons, with a median gain of 10.36 percentage points in balanced accuracy. The advantage of UBM-Base over specialist decoders depended on the calibration protocol.",
+        "paper_url": "http://arxiv.org/abs/2612.20103v1",
+        "published": "2026-12-12T16:36:47Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 85,
+        "reason": "论文评估通用脑模型在EEG解码上的跨被试和少样本表现，直接匹配EEG、深度学习基础模型及跨被试迁移学习兴趣；摘要未明确涉及运动想象分类或脑机接口具体应用，Transformer架构也未在摘要中说明，因此这些方面证据不足。",
+        "summary": "该论文首次独立系统评估Universal Brain Model（UBM-Base）在EEG-FM-Compass基准上的EEG解码能力，覆盖13个数据集、9种范式。比较了全微调与线性探测，并与REVE-Base及其他20种方法排名；UBM-Base在14个EEG基础模型中跨被试和少样本评估均获最佳平均排名，冻结预训练编码器相比随机初始化编码器在线性探测中均有提升，且其相对专家解码器的优势取决于校准协议。",
+        "recommended": true
+      }
+    },
+    "7d0bb0fdfdcbbff3cb9e9cf7c010f83c4bd5ade3b1c275bd562e6d18ea3f722c": {
+      "scored_at": "2026-12-19T16:13:42.330889+00:00",
+      "paper": {
+        "paper_title": "Eye-Tracking Quality in Retail Marketing Reports: Product Rankings and EEG Evidence",
+        "paper_abstract": "Eye tracking and electroencephalography (EEG) link consumer attention and brain activity to retail products. Gaze drives rankings and EEG assignment, yet their joint sensitivity to gaze quality remains unclear. Here we show that controlled gaze changes alter rankings and reduce reportable EEG evidence. Using NeuMa recordings from 42 participants across six brochure pages, we evaluate 73 conditions with fixed EEG features. At 20% gaze loss, 36.67% of evaluated top-three lists change, mean EEG support retention falls to 67.87%, and absolute relative-alpha drift averages 0.39 percentage points on shared support. These findings motivate joint reporting of ranking uncertainty and EEG support.",
+        "paper_url": "http://arxiv.org/abs/2612.19643v1",
+        "published": "2026-12-12T04:48:44Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 32,
+        "reason": "论文涉及EEG数据质量与报告稳定性，与用户对EEG的兴趣有间接关联；但未涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习等核心方向，因此匹配度较低。",
+        "summary": "该研究评估眼动质量对零售营销报告中产品排名和EEG证据的影响。使用42名参与者的NeuMa记录，在六页宣传册上评估73种条件，发现20%眼动丢失会改变36.67%的前三名列表，EEG支持保留率降至67.87%，并建议联合报告排名不确定性与EEG支持。",
+        "recommended": false
+      }
+    },
+    "4c9b84359045d2ad6b91b1e75b72e40a94083403b603fe01eb03ee99f9ea4de6": {
+      "scored_at": "2026-12-19T16:13:46.269271+00:00",
+      "paper": {
+        "paper_title": "jamica: A JAX-Based Implementation of Adaptive Mixture ICA with an MNE-Python Interface",
+        "paper_abstract": "Independent component analysis (ICA) is widely used in electroencephalography (EEG). Adaptive Mixture ICA (AMICA) learns the probability distribution of each source and can fit multiple ICA models, but is computationally demanding. We introduce jamica, an open-source Python implementation of AMICA for CPUs and GPUs that integrates with MNE-Python. Single-model fits closely matched reference Fortran AMICA. In simulated EEG without noise, jamica, Picard, extended Infomax, and FastICA all recovered the known scalp maps accurately; with added noise and artifacts, FastICA recovered them most accurately. Across three public EEG datasets (96 participants), jamica achieved higher mean in-sample mutual information reduction than the other three methods in all nine comparisons (six significant after correction). The other separation measures did not consistently favor it. Processing the data in blocks instead of all at once reduced the peak memory of jamica's CPU fits by approximately 90% in our benchmark. On five mobile EEG recordings, double-precision GPU fits of jamica were faster than Picard, extended Infomax, and FastICA on four CPU cores, by a median factor of 1.5-4.9 depending on the method. On CPU, jamica was slower than all three. Mixed precision, which runs the most costly computations in single precision, shortened GPU fits further, partly through earlier stopping. However, it changed at least one component substantially in 17 of 96 recordings. Multi-model fits recovered distinct mixing regimes in simulations. jamica makes AMICA more accessible for EEG research, particularly when a GPU is available.",
+        "paper_url": "http://arxiv.org/abs/2612.19610v1",
+        "published": "2026-12-12T03:46:31Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文属于EEG信号处理工具，与用户兴趣中的EEG和脑机接口预处理有间接关联；ICA常用于EEG去伪迹，但未涉及运动想象分类、深度学习、Transformer或跨被试迁移学习。因此仅在EEG预处理方法层面有参考价值，缺乏对核心任务和模型方法的直接证据。",
+        "summary": "论文提出jamica，一个基于JAX、支持CPU和GPU并与MNE-Python集成的AMICA开源Python实现。单模型拟合结果接近参考Fortran AMICA；在无噪声模拟EEG中多种方法均能较准确恢复头皮图，加入噪声和伪迹后FastICA更准确。在三个公开EEG数据集（96名参与者）上，jamica在所有九项比较中取得更高的平均样本内互信息降低，但其他分离指标并未一致占优。分块处理将CPU拟合峰值内存降低约90%，GPU双精度拟合在五个移动EEG记录中的四个快于三种对比方法；混合精度可进一步加速，但在17/96个记录中至少一个成分发生明显变化。",
+        "recommended": false
+      }
+    },
+    "de4f15bed04b32afcb083e3e64ab29c171b3d6ef730e48f8bf6c3b6e666960be": {
+      "scored_at": "2026-12-19T16:13:50.500816+00:00",
+      "paper": {
+        "paper_title": "NeuroWave: A Hybrid Foundation Model and Wavelet Framework for EEG-Based Parkinson's Disease Detection",
+        "paper_abstract": "Electroencephalography (EEG) offers a non-invasive, low-cost approach to investigating neurophysiological changes associated with Parkinson's disease (PD). We propose NeuroWave, a hybrid framework that combines frozen EEG foundation-model representations with wavelet-based time-frequency features to distinguish diagnosed PD patients from healthy controls (HC) using resting-state EEG. NeuroGPT, CBraMod, and LEAD are evaluated independently as feature extractors without task-specific fine-tuning. In parallel, a four-level discrete wavelet transform using Symlet-4 extracts per-channel energy features. Each feature stream is transformed before fusion and binary classification. We evaluate wavelet-only, foundation-model-only, and hybrid representations on two datasets using both random chunk-based and subject-independent splits. Hybrid LEAD achieves the highest mean subject-disjoint accuracy on the University of New Mexico dataset (80.96%), while hybrid NeuroGPT achieves the highest on OpenNeuro ds004584 (68.82%). Chunk-based accuracy is substantially higher, but subject overlap can yield optimistic estimates of performance on unseen individuals. These results suggest that wavelet features can complement pretrained EEG representations, although the benefit varies across models and datasets. Small test cohorts limit conclusions about clinical utility, and the study does not establish early or prodromal PD detection.",
+        "paper_url": "http://arxiv.org/abs/2612.19523v1",
+        "published": "2026-12-12T00:54:24Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文涉及EEG信号分析、深度学习基础模型（可能包含Transformer架构）以及跨被试评估（subject-independent splits），与用户对EEG、深度学习和跨被试迁移学习的兴趣直接相关。但论文任务是帕金森病检测，并非运动想象分类或脑机接口应用，且未明确提及Transformer细节或迁移学习机制，因此匹配程度中等偏高。",
+        "summary": "该研究提出NeuroWave框架，结合冻结的EEG基础模型表征（NeuroGPT、CBraMod、LEAD）与小波时频特征，用于基于静息态EEG区分帕金森病患者与健康对照。评估包括小波单独、基础模型单独及混合特征，并在两个数据集上采用随机分块和跨被试划分。混合LEAD在UNM数据集上取得最高跨被试准确率80.96%，混合NeuroGPT在OpenNeuro ds004584上取得68.82%；分块准确率更高但可能因被试重叠而乐观。作者指出小波特征可补充预训练EEG表征，但收益因模型和数据集而异，且小样本限制临床效用结论，未建立早期或前驱期检测。",
+        "recommended": true
+      }
+    },
+    "09d2f7dc265c96b9b376a12e6aa6ce0b3ea1427b05b414e1dd0a70b672003621": {
+      "scored_at": "2026-12-19T16:13:53.757759+00:00",
+      "paper": {
+        "paper_title": "Quantifying Identity Leakage in Repeated-Measurement Machine Learning",
+        "paper_abstract": "In repeated-measurement data, each subject contributes many trials or windows, so a model evaluated with a record-wise split can score well by recognizing the subject instead of solving the task. Subject-disjoint evaluation avoids this, but it cannot say whether an existing record-wise result is evidence. We show that a record-wise protocol admits a classifier of accuracy at least $\\tildeρκ$, where $\\tildeρ$ is subject re-identifiability and $κ$ is the share of records whose label equals their subject's modal training label. Both factors are estimated from the data before the target model is trained, and the classifier that attains the bound is identity prediction followed by a training-label lookup. On two gait datasets, this identity-only classifier reaches 99.3% and 96.1% window-level accuracy, matching or exceeding every model trained on the diagnosis, while the best window-level subject-disjoint accuracies are 75.7% and 63.7%. When we vary $κ$ by relabeling gaitndd, a random forest's leakage gap tracks it ($r=0.98$), and on EEG, the audit predicted a large effect before any task model was trained (identity-only accuracy 94.6%). On EEG, the restricted permutation test passes a random forest whose record-wise score the audit flags, because the two answer different questions. We also measure a model-selection channel that subject-disjoint splitting does not close, and show that folds formed over walk files rather than subjects account for part of a published gaitpdb result.",
+        "paper_url": "http://arxiv.org/abs/2612.19212v1",
+        "published": "2026-12-11T06:54:01Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "该论文直接讨论重复测量数据中的身份泄漏问题，并明确以EEG数据为例，这与用户关注的EEG评估方法及跨被试迁移学习中的被试分离评估高度相关。但论文未涉及运动想象分类、Transformer架构或深度学习模型本身，因此匹配集中在评估方法学层面，而非核心任务模型。",
+        "summary": "论文指出在重复测量数据中，按记录划分（record-wise split）的评估会让分类器通过识别被试而非完成任务来获得高准确率。作者给出一个理论下界，并用身份预测加训练标签查找的分类器验证，在两个步态数据集上达到99.3%和96.1%的窗口级准确率，而最佳被试分离准确率仅为75.7%和63.7%。在EEG数据上，该审计在训练任务模型前预测出较大效应，身份分类器准确率达94.6%，并讨论了被试分离划分未能关闭的模型选择通道。",
+        "recommended": true
+      }
+    },
+    "31556ca15f089b52ea3cd4117b328595bafce6a16529604de60dfcd9f5e961b9": {
+      "scored_at": "2026-12-19T16:13:57.674109+00:00",
+      "paper": {
+        "paper_title": "Evaluation of Classifier Performance and Reduced-Electrode Montages for a Pediatric Pictorial P300 BCI",
+        "paper_abstract": "Objective. P300-based brain-computer interfaces (BCIs) may provide access to augmentative and alternative communication (AAC), but classification methods have been evaluated primarily in adults. Pediatric use may be affected by differences in P300 responses, attention, and engagement. This study evaluated classifiers for a pictorial P300 BCI in children. Approach. Offline electroencephalography data were collected from 24 typically developing children and three children with motor disabilities while they attended to one of eight pictorial symbols in a 2 x 4 grid. Five classifiers spanning linear, Riemannian geometry-based, and deep-learning approaches were compared. Analyses assessed within-participant performance, cross-participant generalization, training-data requirements, computational cost, and reduced-electrode montages. Main results. In typically developing children, Bayesian linear discriminant analysis (BLDA) and logistic regression in Riemannian tangent space (RieTan) achieved the highest mean within-participant symbol-selection accuracy, reaching 99.5% after 15 stimulus repetitions. BLDA provided the strongest balance of decoding performance and computational efficiency, whereas the Riemannian methods performed well with limited participant-specific training data. An eight-electrode montage maintained performance broadly comparable to the full montage. In the three children with motor disabilities, BLDA and RieTan generally produced stronger and more consistent symbol-selection performance than the other classifiers, particularly with fewer repetitions. However, heterogeneous electrode rankings precluded identification of a common reduced montage for this group. Significance. These early-stage offline findings identify practical classifier and montage options for pediatric pictorial P300 BCIs and support future real-time evaluation in children who use AAC.",
+        "paper_url": "http://arxiv.org/abs/2612.19118v1",
+        "published": "2026-12-03T06:23:52Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "该论文与EEG、脑机接口及分类器性能评估直接相关，并涉及跨被试泛化、训练数据需求和减少电极蒙太奇，对EEG-BCI方法学有参考价值。但研究对象是儿童P300 BCI而非运动想象分类，摘要也未提供Transformer或明确跨被试迁移学习方法的证据，因此与用户核心兴趣仅部分匹配。",
+        "summary": "研究评估了儿童图像P300脑机接口中五类分类器（线性、黎曼几何和深度学习方法）的表现，并使用24名典型发育儿童和3名运动障碍儿童的离线EEG数据。结果显示BLDA和RieTan在典型发育儿童中平均符号选择准确率最高，BLDA在解码性能与计算效率之间平衡较好；黎曼方法在参与者特定训练数据有限时表现良好。八电极蒙太奇大体保持与全蒙太奇相当的性能，但运动障碍儿童组电极排序异质，未能确定共同减少蒙太奇。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -2516,7 +2676,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:9fea8456f9bf43c9621e5dece72d767ceb4012ee3ad396472c807eb6195d6b44": "2026-12-18T17:04:14.894971+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:75df77785e7b3acb6b7dbff01ecc5ca81418d406dd7427bd82a6355894c5435c": "2026-12-18T17:04:14.894971+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:46b037a71522ef80ec8943bcc1fa9a035c50b704fe817a3e4332b4db00c55fdc": "2026-12-18T17:04:14.894971+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:afc78e971311b1286de12293b3f279ff23f8ec13639b23e347647ecaef6c7098": "2026-12-18T17:04:14.894971+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:afc78e971311b1286de12293b3f279ff23f8ec13639b23e347647ecaef6c7098": "2026-12-18T17:04:14.894971+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1bebfb01041ae1ee28e4578fc8ea2be866bd130d02653cd5308e7858b5d466af": "2026-12-19T16:14:00.229206+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:de4f15bed04b32afcb083e3e64ab29c171b3d6ef730e48f8bf6c3b6e666960be": "2026-12-19T16:14:00.229206+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:09d2f7dc265c96b9b376a12e6aa6ce0b3ea1427b05b414e1dd0a70b672003621": "2026-12-19T16:14:00.229206+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:31556ca15f089b52ea3cd4117b328595bafce6a16529604de60dfcd9f5e961b9": "2026-12-19T16:14:00.229206+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:ea0126ac332819d773aca680236d12b375d306ba868bc63bf941f96b65e16c72": "2026-12-19T16:14:00.229206+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2543,6 +2708,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-16": "2026-12-15T18:42:39.784254+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-17": "2026-12-17T04:56:36.681938+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-18": "2026-12-17T17:26:11.774326+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-19": "2026-12-18T17:04:14.894971+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-19": "2026-12-18T17:04:14.894971+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-20": "2026-12-19T16:14:00.229206+00:00"
   }
 }
