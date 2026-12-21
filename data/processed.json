@@ -2570,6 +2570,38 @@
         "summary": "研究评估了儿童图像P300脑机接口中五类分类器（线性、黎曼几何和深度学习方法）的表现，并使用24名典型发育儿童和3名运动障碍儿童的离线EEG数据。结果显示BLDA和RieTan在典型发育儿童中平均符号选择准确率最高，BLDA在解码性能与计算效率之间平衡较好；黎曼方法在参与者特定训练数据有限时表现良好。八电极蒙太奇大体保持与全蒙太奇相当的性能，但运动障碍儿童组电极排序异质，未能确定共同减少蒙太奇。",
         "recommended": true
       }
+    },
+    "c80d86cf7c2722a526f080148df35e55761d640f605b1e92c257c388d7fede1d": {
+      "scored_at": "2026-12-21T20:33:13.135788+00:00",
+      "paper": {
+        "paper_title": "Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining",
+        "paper_abstract": "EEG foundation models aim to learn general-purpose latent representations from raw recordings, yet different physiological structures are not equally easy to discover in a single signal space. We study feature-space mismatch: under finite data, model capacity, optimization, and readout budgets, a task-relevant structure may be present in the EEG signal, yet pretraining struggles to learn latent features in a mismatched feature space. Although a deterministic change of feature space adds no information, it can make target structures more accessible to a finite learner. Motivated by this principle, we propose operator preconditioning: a fixed operator first maps raw EEG into an observation space guided by prior knowledge, and self-supervised pretraining then learns latent features in that space. Without any learning, our parameter-free operators already perform better than most released pretrained models, underscoring the role of the feature space prior to representation learning. We instantiate this principle as OpView, a modular multi-view EEG foundation model comprising independently pretrained waveform, spectral, cross-spectral, spatial-topographic, and dynamical views whose operators can be extended or replaced to match the invariances of different task families. By separating the contributions of the operator, the architecture, and learning for every view, we show that most of the performance comes from the operator-defined feature spaces, and OpView achieves strong results across multiple EEG paradigms. For EEG foundation models, the feature space is a design choice in its own right, and new operators can direct pretraining toward further structures that decoders use.",
+        "paper_url": "http://arxiv.org/abs/2612.31108v1",
+        "published": "2026-12-18T16:32:33Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "该论文直接研究EEG基础模型与自监督表征学习，与用户兴趣中的EEG和深度学习高度相关，并涉及多视图预训练架构。但摘要未明确涉及运动想象分类、Transformer或跨被试迁移学习，这些方向缺乏证据支持，因此评分略低于完全匹配。",
+        "summary": "论文研究EEG基础模型在有限数据下面临的特征空间不匹配问题，提出用固定算子将原始EEG映射到由先验引导的观察空间，再进行自监督预训练。作者实现多视图模型OpView，包含波形、频谱、交叉谱、空间拓扑和动态视图，并分析算子、架构与学习各自的贡献，显示性能主要来自算子定义的特征空间。摘要称无参数算子已优于多数已发布预训练模型，OpView在多个EEG范式上取得强结果。",
+        "recommended": true
+      }
+    },
+    "c3611e1b14d09342217f52982b72d7667a7a51e09587aa945b3538a5656574ac": {
+      "scored_at": "2026-12-21T20:33:16.677904+00:00",
+      "paper": {
+        "paper_title": "CorticAll: A Universal Intracortical Decoder For Communication BCIs",
+        "paper_abstract": "Intracortical brain-computer interfaces (BCIs) for communication remain difficult to scale across participants because their input is heterogeneous: individuals differ in the number and placement of implanted arrays, and each channel samples a distinct neural population. Decoders are therefore typically trained one participant at a time, forgoing the benefits of pooled data. We introduce CorticAll, a multimodal intracortical decoder that accepts heterogeneous channel sets and supports speech, handwriting, and typing decoding alongside cursor control. A shared Channel Tokeniser processes each channel, Channel Identity embeddings preserve its identity, and a cross-attention Channel Mixer maps any number of channels to a fixed-size representation, enabling end-to-end training across datasets. Using supervised training on 11 datasets from 7 participants, spanning 4 cortical regions and 4 modalities (173 h), a regime we term supervised-on-scale, we study when additional data helps. Pooling datasets within a modality improves decoding, pooling across modalities yields one model for all four at a modest, modality-dependent cost, and adapting to an unseen participant requires calibration, with a participant-dependent benefit of pretraining. Fine-tuning the pooled model gives lower error than published results on 7 of 8 datasets with a comparator. Latent-space analyses reveal substantial shared structure across modalities and participants.",
+        "paper_url": "http://arxiv.org/abs/2612.30820v1",
+        "published": "2026-12-18T14:08:18Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 76,
+        "reason": "论文与脑机接口、深度学习、Transformer 架构及跨被试/跨数据集迁移学习密切相关，尤其是异构通道统一解码和池化预训练后微调。未涉及 EEG，也未涉及运动想象分类，主要面向皮层内记录和通信相关任务，因此不是核心任务的直接匹配。",
+        "summary": "论文提出 CorticAll，一种面向通信脑机接口的通用皮层内解码器，可接受异构通道集合并支持语音、手写、打字和光标控制解码。模型通过共享 Channel Tokeniser、Channel Identity 嵌入和交叉注意力 Channel Mixer 将任意数量通道映射为固定表示，从而支持跨数据集端到端训练。基于 7 名参与者、11 个数据集、4 个皮层区域和 4 种模态的监督训练，研究额外数据何时有益；结果显示模态内池化提升解码，跨模态池化以一定代价实现统一模型，适应新参与者需要校准且预训练收益因人而异。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -2686,7 +2718,9 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1dd4c8c65d5240df213de47d456b5e9b57646e12513c5362e19e86caf4fb3caf": "2026-12-20T16:29:49.870617+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:dd4c6a8c620a80c2dffa5244bb070d1f0b8cd3852ad08ba739e9f5c6248e8448": "2026-12-20T16:29:49.870617+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1c2088b390ca195afd8ff739bd8f0b8a6cd23d94ee9cb893582d75adde9397e8": "2026-12-20T16:29:49.870617+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:80f827daf46d909aacfaaa637d57a66e7f51a31668fb8773b25314026a0da3a6": "2026-12-20T16:29:49.870617+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:80f827daf46d909aacfaaa637d57a66e7f51a31668fb8773b25314026a0da3a6": "2026-12-20T16:29:49.870617+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c3611e1b14d09342217f52982b72d7667a7a51e09587aa945b3538a5656574ac": "2026-12-21T20:33:19.975489+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c80d86cf7c2722a526f080148df35e55761d640f605b1e92c257c388d7fede1d": "2026-12-21T20:33:19.975489+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2715,6 +2749,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-18": "2026-12-17T17:26:11.774326+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-19": "2026-12-18T17:04:14.894971+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-20": "2026-12-19T16:14:00.229206+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-21": "2026-12-20T16:29:49.870617+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-21": "2026-12-20T16:29:49.870617+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-22": "2026-12-21T20:33:19.975489+00:00"
   }
 }
