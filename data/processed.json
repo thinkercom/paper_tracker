@@ -2602,6 +2602,134 @@
         "summary": "论文提出 CorticAll，一种面向通信脑机接口的通用皮层内解码器，可接受异构通道集合并支持语音、手写、打字和光标控制解码。模型通过共享 Channel Tokeniser、Channel Identity 嵌入和交叉注意力 Channel Mixer 将任意数量通道映射为固定表示，从而支持跨数据集端到端训练。基于 7 名参与者、11 个数据集、4 个皮层区域和 4 种模态的监督训练，研究额外数据何时有益；结果显示模态内池化提升解码，跨模态池化以一定代价实现统一模型，适应新参与者需要校准且预训练收益因人而异。",
         "recommended": true
       }
+    },
+    "c1aa665546074e37da8c2a9e1533acfd9967cd4663a648d0811d0b9006a67816": {
+      "scored_at": "2026-12-22T18:28:36.123136+00:00",
+      "paper": {
+        "paper_title": "When the Population Prior Is the Ceiling: On the Recoverability of Individual Affective Differences in EEG-fNIRS Continuous Emotion Regression under Small-Cohort Data",
+        "paper_abstract": "We study continuous valence-arousal regression from synchronized EEG and fNIRS, under an evaluation protocol that pairs a fixed set of stimulus videos with new subjects. This shared-stimulus setting makes a population stimulus prior - the per-video, per-second average reaction of the training cohort - an admissible and, we find, near-optimal predictor. We adopt a simple decomposition of the per-second label into a stimulus-shared component, a subject-specific component, and within-subject noise, and validate it empirically: a variance decomposition attributes 71%/46% of valence/arousal label variance to the shared stimulus (inter-subject correlation 0.84/0.67), while the systematic individual part is only 7-9%. We then ask whether the neural signal can recover that individual part. Framed as a ladder of increasingly expressive hypotheses - per-second residual, per-subject offset, per-subject affine calibration, and a deep multimodal graph-temporal model - none recovers it under leave-one-subject-out (LOSO) evaluation, and for arousal neural prediction is anti-predictive; against an oracle upper bound the recovered fraction is essentially zero. A learning curve over cohort size (N = 8 to 23) shows the failure does not diminish as subjects are added. Under this protocol and cohort size we observe evidence consistent with an apparent information limit - the calibration does not appear in the cross-subject-generalizable features we extract - rather than a mere shortage of data or model capacity, and we discuss the implications for evaluation and model design.",
+        "paper_url": "http://arxiv.org/abs/2612.35404v1",
+        "published": "2026-12-21T18:20:15Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 65,
+        "reason": "论文涉及EEG-fNIRS连续情绪回归、跨被试（LOSO）评估和深度多模态模型，与用户兴趣中的EEG、跨被试迁移学习和深度学习有间接关联。但论文核心任务是情绪回归而非运动想象分类，且摘要未提及Transformer，因此与核心研究问题匹配不充分。",
+        "summary": "该论文研究同步EEG和fNIRS的连续效价-唤醒度回归，采用固定刺激视频配新被试的评估协议。方差分解显示标签方差大部分归因于共享刺激（效价71%、唤醒度46%），而系统性个体差异仅占7-9%。作者尝试从神经信号中恢复个体部分，使用从逐秒残差到深度多模态图时序模型的递增假设，但在留一被试评估下均无法恢复，唤醒度预测甚至呈反预测，且学习曲线显示增加被试数未改善。",
+        "recommended": false
+      }
+    },
+    "ab603a815526d1883cad645d6e7bc1d85dfd2f9fe56eaf27bec1807fa55c99f6": {
+      "scored_at": "2026-12-22T18:28:39.453570+00:00",
+      "paper": {
+        "paper_title": "Robust Cross Subject EEG Decoding via Distributional Variance Modeling",
+        "paper_abstract": "Latest progresses in brain computer interfaces (BCI) highlights the potential of deep learning for accurate interpretation of brain signals. The current challenges for further improvement of decoding performance involve: 1) substantial variability in signal patterns across different subjects which significantly impacts the model's performance on signals from unseen subjects; 2) unidentified sources of noise and corruptions pose challenge towards the robustness and generalization ability of the model; 3) the scale of brain signal datasets is usually limited owing to data gathering and labeling expenses, making it necessary to mitigate overfitting during the training process. Earlier studies employed data augmentation methods to address these challenges, which involves hand-crafted design of the augmentation operations based on human expertise, yielding sub-optimal performance. In this work, we perform parametric modeling of the variance lying in data distributions, and propose to lessen the sensitivity of the decoding model towards such data variance. To this end, we perform parametric modeling of the distributional neighborhood for the training data, and utilize the natural-gradient descent (NGD) for effective parametric estimation of the worst-case data distribution lying in the neighborhood of training data, given the advantages of NGD in tackling high-dimensional optimization problems. The EEG decoding model optimized with this parametrically evolved data distribution improves its robustness and generalization towards unseen noise and data corruptions under real world decoding scenarios. We performed extensive evaluation of the proposed approach on datasets covering both motor imagery and emotion recognition tasks, with different types of robustness settings. The model significantly outperforms competitive state-of-the-art comparison methods on these challenging decoding benchmarks.",
+        "paper_url": "http://arxiv.org/abs/2612.35103v1",
+        "published": "2026-12-21T16:08:23Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 88,
+        "reason": "该论文直接针对跨被试EEG解码中的信号变异性和鲁棒性问题，与用户核心兴趣中的EEG、脑机接口、跨被试迁移学习和运动想象分类高度匹配；摘要明确提到在运动想象任务上评估，但未涉及Transformer相关方法，因此该兴趣点无证据支持。",
+        "summary": "论文关注跨被试EEG解码中信号模式差异大、噪声未知和数据集规模有限等挑战，提出对数据分布中的方差进行参数化建模，并利用自然梯度下降估计训练数据邻域内的最坏情况分布，以降低解码模型对数据方差的敏感性。在运动想象和情感识别任务的多类鲁棒性设置下，该方法优于现有对比方法。",
+        "recommended": true
+      }
+    },
+    "0cd2c7540fdc03f16c720b83df394fab426b21d0af68269c15e4a7c820610ef1": {
+      "scored_at": "2026-12-22T18:28:44.905681+00:00",
+      "paper": {
+        "paper_title": "Universal Brain Model: scaling a single architecture across recording devices",
+        "paper_abstract": "Human brain activity can be recorded with a variety of devices to resolve, down to the millisecond and the sub-millimeter scales, the unfolding of neural processes. This technical diversity has led clinical and cognitive neuroscience to a scattered set of practices, datasets and models. Here, we introduce Universal Brain Model, the first foundation model to unify five major modalities of human brain recording: electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS). We trained a single architecture on more than 100,000 hours of recordings from over 35,000 individuals, using both self-supervised and supervised learning. We compare it with 60 foundation and task-specific models on NeuralBench, a benchmark we here extend to all five devices with 74 cognitive, physiological and clinical tasks. Universal Brain Model obtains the highest overall score on every device and is in the top-3 on 73% of task-device pairs. It outperforms highly specialized architectures on competitive tasks such as epileptic seizure detection or text decoding. Performance improves steadily with model size and pretraining compute on all five devices, demonstrating the scalability of this approach. We release the training code, the weights of Universal Brain Model and NeuralBench publicly to accelerate progress in cognitive and clinical neuroscience.",
+        "paper_url": "http://arxiv.org/abs/2612.34411v1",
+        "published": "2026-12-21T09:48:46Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文直接涉及EEG及深度学习基础模型，并强调单一架构跨多种记录设备和多被试大规模预训练，对EEG通用建模与跨设备/跨被试迁移具有参考价值；但摘要未明确涉及运动想象分类、Transformer架构或专门的跨被试迁移学习实验，因此这些兴趣仅有间接或不足证据。",
+        "summary": "论文提出Universal Brain Model，声称是首个统一EEG、MEG、iEEG、fMRI和fNIRS五种脑记录模态的基础模型。该模型在超过100,000小时、35,000多名个体的数据上以自监督和监督学习训练，并在扩展至五种设备的NeuralBench基准上比较60个基础模型和任务专用模型。摘要称其在每个设备上总体得分最高，73%的任务-设备组合进入前三，并显示性能随模型规模和预训练计算量提升。",
+        "recommended": true
+      }
+    },
+    "8b3cce9cee9e6b75a5af013f97cdaf46590892dd025e82f47076cd4d87626a9f": {
+      "scored_at": "2026-12-22T18:28:48.653362+00:00",
+      "paper": {
+        "paper_title": "A generalisable foundation model of human electrophysiology with a shared cortical representation",
+        "paper_abstract": "Electroencephalography (EEG), magnetoencephalography (MEG) and intracranial electroencephalography (iEEG) provide different projections of the same underlying cortical activity. Limited data and scarce annotations constrain modelling within any single recording system, while aligning recordings across systems traditionally requires biophysical source models built from costly individual anatomy. These obstacles hinder generalisable representation learning across diverse subjects, devices and modalities. Here we introduce BrainOmni2, a self-supervised foundation model pretrained on over 35,000 hours of EEG, MEG and iEEG recordings from 33,611 participants. Without anatomy or forward models, BrainOmni2 learns a shared latent representation consistent with known cortical organisation, supporting generalisation and task knowledge transfer across subjects, devices and modalities. Across diverse decoding tasks, BrainOmni2 matches or outperforms existing specialist and foundation models, retaining its advantage with limited training data or sensor channels. BrainOmni2 could be integrated into existing electrophysiology workflows as a general-purpose foundation for neuroscientific, clinical and brain-computer interface applications.",
+        "paper_url": "http://arxiv.org/abs/2612.34320v1",
+        "published": "2026-12-21T08:49:46Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 85,
+        "reason": "该论文与用户的核心兴趣高度相关：直接涉及EEG数据建模、深度学习基础模型（自监督预训练）以及跨被试/跨设备/跨模态的迁移泛化，这些与“EEG”“跨被试迁移学习”“深度学习”紧密匹配。摘要未明确提及Transformer架构，也未提供运动想象分类任务的直接证据，仅泛称“解码任务”和脑机接口应用，因此这两项兴趣的支持较弱。",
+        "summary": "论文提出BrainOmni2，一个在超过35000小时EEG、MEG和iEEG记录（来自33611名参与者）上自监督预训练的基础模型。模型无需解剖结构或前向模型即可学习与已知皮层组织一致的共享潜在表征，支持跨被试、设备和模态的泛化与任务知识迁移。在多种解码任务中，BrainOmni2匹配或超越现有专用模型和基础模型，并在训练数据或传感器通道有限时保持优势，可集成到神经科学、临床和脑机接口工作流中。",
+        "recommended": true
+      }
+    },
+    "b282110e2cb45326dd5b2594bac5a82e3af648e2ed295d65004cbc16b64e29d6": {
+      "scored_at": "2026-12-22T18:28:52.820465+00:00",
+      "paper": {
+        "paper_title": "Session Identity Dominates Retrieval Neighbourhoods in Retrieval-Augmented Personalisation for Cross-Session EEG Workload Detection",
+        "paper_abstract": "Passive brain-computer interfaces that monitor mental workload often lose accuracy when a classifier calibrated in one session is reused days later. Retrieval-augmented personalisation keeps the model frozen and uses labels from a user's most similar past electroencephalographic epochs to adjust each prediction. This requires retrieved neighbours to share the query's workload level and stored labels to be reliable. We evaluated this approach on the single-session STEW dataset (47 participants) and the three-session COG-BCI dataset (27 unique participants, each recorded in three sessions one week apart), using three representations, namely frozen LaBraM and REVE foundation-model embeddings and log band power. Within a session, stores with true labels improved accuracy by 7-22 percentage points, whereas self-labelled stores gained at most about two points. Across sessions, a registered test on seven previously unseen participants was inconclusive. In the full sample of 27 participants, 20 of whom informed development, a true-labelled store from earlier sessions changed three-level N-back task-demand classification accuracy by -0.4 to +2.4 percentage points. In this partly confirmatory sample, the one-sided upper bounds were below the post hoc five-point margin, narrowly for band power. Earlier-session neighbours matched the query's task-demand level only slightly above chance (0.35-0.39 versus 0.33). When the query's own session was also in the store, it supplied 19% of entries but 33-84% of retrieved neighbours. Session alignment reduced this bias, but positive oracle-retrieval gains after alignment appeared only for spectral and covariance features. For the representations examined, cross-session retrieval requires a similarity space in which workload, rather than recording session, determines neighbourhood structure.",
+        "paper_url": "http://arxiv.org/abs/2612.33768v1",
+        "published": "2026-12-21T00:16:39Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 74,
+        "reason": "论文直接涉及EEG被动脑机接口和跨会话泛化，并使用冻结基础模型嵌入进行表征，与EEG、脑机接口和迁移学习兴趣有明确关联；但任务为心理负荷检测而非运动想象分类，且研究重点是跨会话而非跨被试，摘要也未明确说明Transformer结构。",
+        "summary": "论文研究检索增强个性化在跨会话EEG心理负荷检测中的表现：模型保持冻结，用用户过去相似EEG片段的标签调整预测。实验使用单会话STEW数据集和三会话COG-BCI数据集，比较LaBraM、REVE基础模型嵌入与对数频带功率三种表征。结果显示会话内真实标签存储可提升准确率，但跨会话时先前会话存储带来的准确率变化有限且部分验证不确定；检索邻居受记录会话身份主导，会话对齐可减轻偏差但收益仅见于部分特征。",
+        "recommended": true
+      }
+    },
+    "09a2fcc0e63f5b807ef318eae2314c5192c33b8ad7bb2952ab0afb00d334caf5": {
+      "scored_at": "2026-12-22T18:28:56.021049+00:00",
+      "paper": {
+        "paper_title": "EEG Front-End With Active Shielding for Dry-Contact Electrode Recordings",
+        "paper_abstract": "Dry-contact EEG electrodes facilitate long-term wearable recordings with improved usability, but their high and variable electrode-skin impedance places high demands on the electrical performance of the recording instrumentation. This work presents and characterizes an EEG front-end designed for passive dry-contact electrodes. The 8-channel front-end integrates individual active shielding for each channel, configurable referencing and common-mode feedback, and 24-bit analog-to-digital conversion on a compact printed circuit board using commercially available components. Active shielding reduced capacitive interference coupling to the electrode leads by 64 dB to 67 dB. With common-mode feedback enabled, the common-mode rejection ratio at 10 Hz was 104 dB without electrode impedance mismatch and 97.3 dB with a 1 M$Ω$ mismatch. The input impedance was 3.19 G$Ω$ at 10 Hz, corresponding to an effective input capacitance of 5.1 pF. The input-referred noise was 0.70 $μ$V$_\\mathrm{rms}$ over 0.1 Hz to 70 Hz. The input current noise did not limit performance, as thermal noise dominated even for a 1 G$Ω$ source resistance. Physiological validation demonstrated statistically significant 40-Hz auditory steady-state responses in 50 participants. The proposed front-end balances key electrical performance parameters to enable high-quality recordings with passive dry-contact electrodes, providing a research platform for advancing wearable EEG technology towards more user-friendly systems for long-term use.",
+        "paper_url": "http://arxiv.org/abs/2612.33650v1",
+        "published": "2026-12-20T20:53:54Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG信号采集硬件前端设计，与用户兴趣中的EEG领域有间接关联，但未涉及运动想象分类、深度学习、Transformer或跨被试迁移学习等核心任务，缺乏直接方法学参考价值。",
+        "summary": "本文设计并表征了一种用于被动干接触电极的8通道EEG前端，集成每通道主动屏蔽、可配置参考与共模反馈以及24位模数转换。主动屏蔽将电容干扰耦合降低64至67 dB，10 Hz下共模抑制比为104 dB（无阻抗失配）和97.3 dB（1 MΩ失配），输入阻抗3.19 GΩ，输入参考噪声0.70 μVrms（0.1–70 Hz）。在50名参与者中验证了40 Hz听觉稳态响应。",
+        "recommended": false
+      }
+    },
+    "ce653defb6d7a4b5b2e9d67b786a797dc88051f30cb67edc52dcaf5ffea58269": {
+      "scored_at": "2026-12-22T18:28:59.947163+00:00",
+      "paper": {
+        "paper_title": "Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models",
+        "paper_abstract": "Electroencephalography foundation models (EEG-FMs) promise to learn transferable neural representations from unlabeled corpora, yet whether self-supervised pretraining achieves this remains unclear. We audit frozen representations of five released EEG-FMs across five canonical brain--computer interface (BCI) benchmarks using linear probing, variance decomposition, $\\textit{t}$-SNE, and representational similarity analysis. A consistent pattern emerges: pretraining strengthens subject identity information without comparable gains in task-related information, revealing $\\textit{subject identity shortcuts}$ as a shared failure mode of prevailing EEG self-supervised paradigms. To identify the underlying mechanisms, we pretrain MAE-style and MoCo-style EEG-FMs on a multi-source corpus. Masked reconstruction preferentially exploits subject-related spatial structure over temporal context, whereas contrastive learning leverages subject differences for positive-pair consistency and separation from predominantly cross-subject negatives. Consistent with strong identity encoding, linear probes on frozen EEG-FMs match or outperform fully trained EEG baselines on cross-session biometric identification. Euclidean-aligned targets fail to suppress this shortcut in MAE, whereas same-subject negatives reduce it in MoCo without reliable task gains. These results motivate EEG-specific objectives that explicitly learn transferable task-related representations.",
+        "paper_url": "http://arxiv.org/abs/2612.32939v1",
+        "published": "2026-12-20T06:41:00Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 85,
+        "reason": "该论文直接研究EEG基础模型的自监督预训练，涉及EEG、脑机接口（BCI）和跨被试迁移学习（被试身份捷径阻碍任务泛化），与核心兴趣高度匹配。摘要未明确提及运动想象分类或Transformer架构，因此这两项兴趣缺乏直接证据支持。",
+        "summary": "论文审计了五个已发布EEG基础模型的冻结表征，在五个BCI基准上发现自监督预训练强化了被试身份信息而未带来任务相关信息的相应增益，揭示被试身份捷径是当前EEG自监督范式的共同失败模式。通过预训练MAE和MoCo风格模型，作者分析出掩码重建偏好利用被试相关空间结构，对比学习利用被试差异构造正负样本；欧氏对齐目标无法抑制MAE中的捷径，同被试负样本可减少MoCo中的捷径但无可靠任务增益。结果呼吁设计EEG特异性目标以学习可迁移的任务相关表征。",
+        "recommended": true
+      }
+    },
+    "e62d07c94e0b307761d068828f16855494a920d067422a9dcd515ba18e74f828": {
+      "scored_at": "2026-12-22T18:29:03.403118+00:00",
+      "paper": {
+        "paper_title": "edgeofpy: a Python toolbox for measuring the distance to criticality in brain dynamics",
+        "paper_abstract": "The hypothesis that the brain operates near a critical point, poised between order and disorder, has motivated many ways of measuring how close neural activity lies to such a transition. These measures come from separate traditions (neuronal avalanches, the edge of chaos, the edge of synchrony, covariance-based stability and maximum-entropy models), and each has its own software, conventions and pitfalls, which makes results hard to compare and easy to misread. Here we present edgeofpy, an open-source Python package that implements these measures with a common interface. We validate each family on models with known transitions and show where the measures locate them. We then examine the reliability of a widely used avalanche measure, the deviation from criticality coefficient (DCC), and show that it is biased upward when few avalanches are available and depends on the range over which exponents are fitted. In Neuropixels recordings of spontaneous activity in mouse cortex, population avalanches defined by a threshold on the population spike count followed power laws over two to four decades, with exponents close to the scaling relation (DCC 0.11-0.18). The conventional definition, based on the mean inter-spike interval, gave distributions consistent with independent spiking. In EEG recorded during propofol sedation, measures from different families changed in different directions. On sensor data, avalanche sizes were limited by the number of channels and durations were not scale-free. These results illustrate both what the measures can show and the checks needed to interpret them. edgeofpy is available on PyPI under the Apache-2.0 license, with documentation and examples that reproduce the validation figures.",
+        "paper_url": "http://arxiv.org/abs/2612.31634v1",
+        "published": "2026-12-18T20:45:19Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 28,
+        "reason": "论文涉及脑动力学临界性测量，并在丙泊酚镇静的 EEG 数据上分析不同度量，因此与“EEG”这一宽泛方向有间接关联。但未涉及脑机接口、运动想象分类、深度学习、Transformer 或跨被试迁移学习，缺乏对这些核心研究兴趣的直接证据。",
+        "summary": "作者提出开源 Python 工具箱 edgeofpy，用统一接口实现多种脑动力学临界性度量，并在已知相变的模型上验证这些度量。研究还检查了偏离临界性系数（DCC）的可靠性，指出其在雪崩样本较少时偏高且依赖幂律拟合范围。小鼠皮层 Neuropixels 自发活动中的群体雪崩呈幂律分布；丙泊酚镇静 EEG 中不同度量族变化方向不同，传感器数据的雪崩受通道数限制且持续时间不具尺度不变性。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -2720,7 +2848,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1c2088b390ca195afd8ff739bd8f0b8a6cd23d94ee9cb893582d75adde9397e8": "2026-12-20T16:29:49.870617+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:80f827daf46d909aacfaaa637d57a66e7f51a31668fb8773b25314026a0da3a6": "2026-12-20T16:29:49.870617+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c3611e1b14d09342217f52982b72d7667a7a51e09587aa945b3538a5656574ac": "2026-12-21T20:33:19.975489+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c80d86cf7c2722a526f080148df35e55761d640f605b1e92c257c388d7fede1d": "2026-12-21T20:33:19.975489+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c80d86cf7c2722a526f080148df35e55761d640f605b1e92c257c388d7fede1d": "2026-12-21T20:33:19.975489+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:ab603a815526d1883cad645d6e7bc1d85dfd2f9fe56eaf27bec1807fa55c99f6": "2026-12-22T18:29:06.057500+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8b3cce9cee9e6b75a5af013f97cdaf46590892dd025e82f47076cd4d87626a9f": "2026-12-22T18:29:06.057500+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:ce653defb6d7a4b5b2e9d67b786a797dc88051f30cb67edc52dcaf5ffea58269": "2026-12-22T18:29:06.057500+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:0cd2c7540fdc03f16c720b83df394fab426b21d0af68269c15e4a7c820610ef1": "2026-12-22T18:29:06.057500+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:b282110e2cb45326dd5b2594bac5a82e3af648e2ed295d65004cbc16b64e29d6": "2026-12-22T18:29:06.057500+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2750,6 +2883,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-19": "2026-12-18T17:04:14.894971+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-20": "2026-12-19T16:14:00.229206+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-21": "2026-12-20T16:29:49.870617+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-22": "2026-12-21T20:33:19.975489+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-22": "2026-12-21T20:33:19.975489+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-23": "2026-12-22T18:29:06.057500+00:00"
   }
 }
