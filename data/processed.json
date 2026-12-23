@@ -2730,6 +2730,86 @@
         "summary": "作者提出开源 Python 工具箱 edgeofpy，用统一接口实现多种脑动力学临界性度量，并在已知相变的模型上验证这些度量。研究还检查了偏离临界性系数（DCC）的可靠性，指出其在雪崩样本较少时偏高且依赖幂律拟合范围。小鼠皮层 Neuropixels 自发活动中的群体雪崩呈幂律分布；丙泊酚镇静 EEG 中不同度量族变化方向不同，传感器数据的雪崩受通道数限制且持续时间不具尺度不变性。",
         "recommended": false
       }
+    },
+    "e3cc37a0eaa36babe44f9fd1f5b46e2ee07c4d5f96644a574dd034bcd82b6bf8": {
+      "scored_at": "2026-12-23T18:23:10.071386+00:00",
+      "paper": {
+        "paper_title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
+        "paper_abstract": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction. The clustering loss treats each embedding as cluster assignment logits. It lowers the entropy of each assignment and raises the entropy of their batch mean. We pretrain four model sizes, from 7.1M to 109.2M parameters, on up to 36k hours of clinical and sleep EEG. The clustering loss is compared with an effective-rank regularizer and with reconstruction alone. Both regularizers raise the effective rank for a few percent of the compute cost. The clustering loss reorganizes the embedding space into many small, tight groups. It keeps more of the spectral content of the patches than the effective-rank regularizer. Probing on 13 downstream tasks shows that a regularized backbone is the best at every size. The gain of the clustering loss over reconstruction alone grows with model size, up to +0.024 AUPRC for our largest model. On 20 tasks of the NeuralBench benchmark, with its leaderboard protocol, our largest model has the best average rank of 19 models (4.8, against 5.5 for LaBraM). On the 7 clinical tasks, it is second to BioSerenity-E1. It ranks first on sleep staging.",
+        "paper_url": "http://arxiv.org/abs/2612.37439v1",
+        "published": "2026-12-22T16:39:09Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 65,
+        "reason": "论文涉及EEG基础模型、深度学习与无标签预训练表征，对EEG深度学习和下游任务迁移有间接参考价值；但摘要未提及运动想象分类、脑机接口或跨被试迁移学习，也未明确模型为Transformer，因此与用户核心任务仅部分关联。",
+        "summary": "该论文提出BioSerenity-H1系列EEG基础模型，在掩码重建预训练中加入基于熵的嵌入聚类正则项。模型规模从7.1M到109.2M参数，在最多36k小时临床和睡眠EEG上预训练，并与有效秩正则化及仅重建进行比较。13个下游任务探测显示正则化骨干在各规模上最优，最大模型在NeuralBench的20个任务上平均排名最佳，并在睡眠分期任务排名第一。",
+        "recommended": false
+      }
+    },
+    "3fc9e4b28e7fbc312453f98372a1442d2aaab64207f3af988056415861643154": {
+      "scored_at": "2026-12-23T18:23:15.114843+00:00",
+      "paper": {
+        "paper_title": "Efficient Adaptation of EEG Foundation Models: Exact Subspace Bayes and Calibrated Fusion",
+        "paper_abstract": "Pretrained EEG foundation models (FMs) emit high-dimensional, multi-token features (d in [192, 107,008]), yet cross-session few-shot adaptation exposes three failures: unfloored covariance priors collapse on ill-conditioned spectra, global token averaging erases electrode topography, and fixed-penalty linear probes miscalibrate under session shift while dense covariance heads need 1-87 GB RAM. We resolve these for frozen embeddings and small budgets without backpropagation. First, under isotropic zero-mean NIW priors, full d-dim Bayesian LDA (kappa_0 tuning, Student-t scoring, incremental updates, Bartlett sampling) reduces losslessly via reduced QR to O(rd) memory (r<=n). Parity holds to <=1.08e-12 up to d=2,048; d=107,008 fits in 181.6 ms and 49.04 MB vs 87.36 GB dense. Capped-rank streaming (r_max=64) approximates this, cutting basis memory 6.7x (37.12->5.50 MB) while lowering ECE. Second, temporal averaging (patch_mean) lifts 40-shot MI on 34/34 subjects (+6.90-7.49 pp), beats flattened QR-LDA_cv and PCA, and outperforms untuned 10-epoch BaLoRA plus tuned LoRA/full fine-tuning with linear heads on BNCI2014-001 (n=9); a QR-LDA_cv head recovers +7.6-9.8 pp. Across 34 MI subjects, NimbusLDA beats CV+temp-scaled LogReg on NeuroRVQ (+1.90 pp, p=0.00030, 8.8x faster) and matches its calibration on CBraMod. Third, across 53 subjects and 6 FM backbones (UBM, REVE, BIOT, LaBraM, NeuroRVQ, CBraMod; 8 checkpoints), 8-30 Hz TS/CSP still lead narrowband MI while FMs win Sleep-EDF. Posterior-level fusion beats both: triple scaled PoE (TS+NeuroRVQ+CBraMod) improves over TS on 4/4 corpora (0.7462->0.7727, +2.65 pp, p=0.00095). We add risk-controlled abstention (RCPS-UCB, not safety certification), OODGuard perturbation detection, and physical bad-channel removal (+4.71-6.25 pp).",
+        "paper_url": "http://arxiv.org/abs/2612.37154v1",
+        "published": "2026-12-22T14:23:53Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 85,
+        "reason": "论文直接涉及EEG基础模型在运动想象分类中的跨会话/跨被试少样本适应，与用户兴趣中的EEG、运动想象分类、跨被试迁移学习高度相关；方法包含LoRA等深度学习微调，但核心是贝叶斯线性判别与校准融合，未明确以Transformer架构创新为重点，因此不完全匹配深度学习/Transformer方向。",
+        "summary": "论文针对EEG基础模型高维特征在跨会话少样本适应中的三个问题，提出基于QR分解的精确子空间贝叶斯LDA以降低内存，并发现时间平均（patch_mean）可提升运动想象分类性能；在多个基础模型和数据集上验证，并引入风险控制弃权与OOD检测等。",
+        "recommended": true
+      }
+    },
+    "360e11c32e80338e347898019f52ca7da9d4bdf175d593a1a84246d6993a8691": {
+      "scored_at": "2026-12-23T18:23:19.271382+00:00",
+      "paper": {
+        "paper_title": "Simulating Ultrasound Brain Sensing Through the Human Skull: An Open-Source Framework for Wearable BCI Design",
+        "paper_abstract": "Functional ultrasound uses changes in cerebral blood flow as an indirect measure of brain activity. Which of these changes could a wearable brain-computer interface detect through the human skull? We present twsim, a simulation framework for comparing headset designs before building a prototype. It combines three-dimensional acoustic simulations in CT-derived anatomy with models of moving blood, tissue motion, receiver electronics and signal processing. Researchers can introduce a known change in local blood echo power and compare receivers on the same signals without repeating the acoustic simulation. We simulated a temple-mounted array in 20 head models using a fluid approximation for bone. In 15 of the 20 models, the filter with the larger standardized response at low motion performed worse at higher motion. When motion rose from 0.30 to 0.45 mm/s with blood scattering unchanged, the baseline receiver produced 38% false alarms. Spatial filtering improved target isolation but raised this rate to 48%. One second of echo calibration reduced false alarms to 5.6% with spatial filtering and 5.3% without it. When motion fell from 0.45 to 0.30 mm/s, the mean false-alarm rate stayed below 1% for all four receivers. A larger rise from 0.30 to 1.00 mm/s produced over 99% false alarms even after calibration. No complete receiver met the 80% mean detection target in five seconds under steady motion. These findings support testing both directions of motion change alongside target sensitivity. Absolute sensitivity in people remains unvalidated.",
+        "paper_url": "http://arxiv.org/abs/2612.37103v1",
+        "published": "2026-12-22T14:00:01Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及脑机接口与可穿戴 BCI 设计，因而与用户兴趣中的 BCI 有间接关联；但未涉及 EEG、运动想象分类、深度学习、Transformer 或跨被试迁移学习。其核心是超声经颅传感的仿真框架和接收器评估，属于邻近模态与硬件设计层面，参考价值有限。",
+        "summary": "论文提出开源仿真框架 twsim，用于在制造原型前比较可穿戴超声脑传感头戴设备设计，结合 CT 解剖的三维声学仿真、血流与组织运动模型、接收电子学和信号处理。作者在 20 个头模型中仿真颞部安装阵列，比较不同接收器在运动变化下的虚警表现。结果显示，一秒回波校准可显著降低部分条件下的虚警率，但在 0.30 到 1.00 mm/s 的较大运动上升下虚警率仍超过 99%，且稳态运动下没有完整接收器达到五秒内 80% 平均检测目标。作者指出人体的绝对灵敏度仍未验证。",
+        "recommended": false
+      }
+    },
+    "9cd7171bac6615e7a240edc3da59d19b82dd1dec1941f249b984cae924e49713": {
+      "scored_at": "2026-12-23T18:23:23.335141+00:00",
+      "paper": {
+        "paper_title": "Information-Condensed EEG Representations for Open-World Auditory Attention Decoding",
+        "paper_abstract": "Auditory attention decoding (AAD) from electroencephalography (EEG) remains challenging in open-world scenarios. The inherently low signal-to-noise ratio (SNR) of EEG signals, together with unpredictable distribution shifts induced by variations in acoustic conditions and subjects, severely degrades decoding performance in cross-trial and cross-subject settings. To address this challenge, we propose BottleFlow, a robust AAD framework built upon information condensation, designed to learn generalizable EEG representations by refining representation and enabling distribution-adaptive transformations. First, BottleFlow introduces a spatiotemporal bottleneck to suppress noise and obtain compact task-relevant representations. Second, BottleFlow further incorporates a feature-driven dynamic routing mechanism, which adaptively selects transformation paths according to the latent distributional characteristics of the input features, thereby improving the model's robustness to unknown distribution shifts. Experiments on a self-collected dataset (N = 31) and the public KUL dataset (N = 16) showed that BottleFlow achieved the highest accuracy across both datasets and evaluation settings, with particularly notable gains in the more challenging cross-subject setting, outperforming the previous state-of-the-art method by up to 5.69%. It also maintained superior performance on higher-noise EEG, demonstrating robustness to signal noise and non-stationary distribution shifts. These results highlight the robustness and generalizability of BottleFlow for EEG-based AAD under non-stationary signal variability, benefiting the development of practical neuro-steered hearing systems.",
+        "paper_url": "http://arxiv.org/abs/2612.36856v1",
+        "published": "2026-12-22T11:47:31Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 65,
+        "reason": "论文聚焦EEG听觉注意解码（AAD），与用户核心的“运动想象分类”任务不同，且未涉及Transformer；但论文明确处理跨被试分布偏移与泛化，并采用深度学习框架，与“EEG”“跨被试迁移学习”兴趣有间接关联，方法可借鉴但任务不直接匹配。",
+        "summary": "论文提出BottleFlow框架用于开放世界EEG听觉注意解码，通过时空瓶颈压缩任务相关表征、抑制噪声，并用特征驱动的动态路由自适应选择变换路径以应对分布偏移。在自采数据集（N=31）和公开KUL数据集（N=16）上，该方法在跨试次和跨被试设置下均取得最高准确率，跨被试设置下比先前最优方法最高提升5.69%，并在高噪声EEG上保持较好性能。",
+        "recommended": false
+      }
+    },
+    "8a11ef354229a9b72fc459f14d5687daad2487bf2b9316691c33128cd0cdd9e2": {
+      "scored_at": "2026-12-23T18:23:27.924193+00:00",
+      "paper": {
+        "paper_title": "Behavior-Aligned Causal Transformer for Real-Time Neural Population Decoding",
+        "paper_abstract": "Behavior-aligned latent dynamical models have demonstrated promising performance and interpretability in neural population decoding. However, their commonly used recurrent architectures may limit the modeling of long-range temporal dependencies. Although recent Transformer-based models facilitate temporal modeling through self-attention, they generally lack explicit preparatory initial-state encoding. In this paper, we introduce the Behavior-Aligned Causal Transformer (BACT), which integrates a causal Transformer with explicit preparatory initial-state encoding. This design facilitates long-range temporal modeling while retaining the benefits of preparatory modeling. To improve hand velocity decoding, we further incorporate a causal first-order velocity difference penalty into the joint training objective to align predicted and ground-truth velocity changes. Experimental results demonstrate that BACT outperforms representative neural population decoding models in most settings across three Neural Latents Benchmark datasets (i.e., MC_Maze, MC_RTT, and Area2_Bump). Notably, on MC_Maze, which includes an explicit preparatory phase, BACT achieves the best decoding performance, with velocity $R^2$ values of 91.06% and 92.11% and root mean square errors (RMSEs) of 101.95 and 94.70 at 5-ms and 20-ms temporal resolutions, respectively. Beyond decoding performance, causal attention, preparation-only decoding, and latent manifold analyses provide insights into the temporal modeling mechanisms and learned representations of BACT. Complementary ablation studies demonstrate the effectiveness of its key components. Finally, inference latency measurements support the computational feasibility of BACT for real-time brain-computer interface applications.",
+        "paper_url": "http://arxiv.org/abs/2612.36515v1",
+        "published": "2026-12-22T08:11:18Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 60,
+        "reason": "论文涉及Transformer、神经群体解码和实时脑机接口，与用户的深度学习、Transformer及脑机接口兴趣有间接关联；但未涉及EEG、运动想象分类或跨被试迁移学习，且任务为手部速度解码而非运动想象分类。摘要仅说明在神经潜伏基准上评估，不能据此推断与EEG或跨被试场景相关。",
+        "summary": "论文提出行为对齐因果Transformer（BACT），将因果Transformer与显式预备初始状态编码结合，以改善神经群体解码中的长程时间建模。方法还引入因果一阶速度差分惩罚以对齐预测与真实速度变化。实验在三个Neural Latents Benchmark数据集上显示BACT在多数设置下优于代表性模型，并在MC_Maze上取得最佳解码性能。因果注意力、仅预备阶段解码、潜在流形分析和消融实验用于分析其时间建模机制与关键组件，推理延迟测量支持其用于实时脑机接口的可行性。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -2853,7 +2933,11 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8b3cce9cee9e6b75a5af013f97cdaf46590892dd025e82f47076cd4d87626a9f": "2026-12-22T18:29:06.057500+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:ce653defb6d7a4b5b2e9d67b786a797dc88051f30cb67edc52dcaf5ffea58269": "2026-12-22T18:29:06.057500+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:0cd2c7540fdc03f16c720b83df394fab426b21d0af68269c15e4a7c820610ef1": "2026-12-22T18:29:06.057500+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:b282110e2cb45326dd5b2594bac5a82e3af648e2ed295d65004cbc16b64e29d6": "2026-12-22T18:29:06.057500+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:b282110e2cb45326dd5b2594bac5a82e3af648e2ed295d65004cbc16b64e29d6": "2026-12-22T18:29:06.057500+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:3fc9e4b28e7fbc312453f98372a1442d2aaab64207f3af988056415861643154": "2026-12-23T18:23:30.610400+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e3cc37a0eaa36babe44f9fd1f5b46e2ee07c4d5f96644a574dd034bcd82b6bf8": "2026-12-23T18:23:30.610400+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:9cd7171bac6615e7a240edc3da59d19b82dd1dec1941f249b984cae924e49713": "2026-12-23T18:23:30.610400+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8a11ef354229a9b72fc459f14d5687daad2487bf2b9316691c33128cd0cdd9e2": "2026-12-23T18:23:30.610400+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2884,6 +2968,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-20": "2026-12-19T16:14:00.229206+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-21": "2026-12-20T16:29:49.870617+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-22": "2026-12-21T20:33:19.975489+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-23": "2026-12-22T18:29:06.057500+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-23": "2026-12-22T18:29:06.057500+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-24": "2026-12-23T18:23:30.610400+00:00"
   }
 }
