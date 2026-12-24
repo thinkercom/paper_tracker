@@ -2810,6 +2810,150 @@
         "summary": "论文提出行为对齐因果Transformer（BACT），将因果Transformer与显式预备初始状态编码结合，以改善神经群体解码中的长程时间建模。方法还引入因果一阶速度差分惩罚以对齐预测与真实速度变化。实验在三个Neural Latents Benchmark数据集上显示BACT在多数设置下优于代表性模型，并在MC_Maze上取得最佳解码性能。因果注意力、仅预备阶段解码、潜在流形分析和消融实验用于分析其时间建模机制与关键组件，推理延迟测量支持其用于实时脑机接口的可行性。",
         "recommended": false
       }
+    },
+    "18924a3962dc606dcb8235ccb727bc5ba4601618aa534b3a78ffe6bc32814f7c": {
+      "scored_at": "2026-12-24T18:02:39.829242+00:00",
+      "paper": {
+        "paper_title": "Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings",
+        "paper_abstract": "Intracranial EEG (iEEG) provides high-resolution measurements of human brain activity, but building models that transfer across subjects and tasks is complicated by irregular electrode placement and by downstream tasks that rely on within-channel temporal dynamics and cross-channel population activity to different degrees. Existing iEEG foundation models typically preserve channel-level structure during pretraining while leaving cross-channel aggregation to downstream adaptation, where labeled data are limited. We introduce a factorized spatiotemporal masked autoencoder for iEEG foundation modeling that preserves channel-level tokens while learning two complementary summary representations: temporal summary tokens that aggregate information within each channel and spatial summary tokens that aggregate information across channels. During pretraining, an information bottleneck enforces reconstruction through these summary tokens, explicitly encouraging them to capture temporal and population-level structure. For downstream decoding, we use the learned summary representations across a range of iEEG tasks. Our results show that explicitly training the summary representations during pretraining improves downstream transfer across tasks with different spatial requirements. Also, we show that these representations capture task-relevant information and selectively aggregate signals from channels and time patches that contribute to downstream decoding. Finally, across diverse iEEG datasets spanning a wide range of decoding tasks, our model outperforms prior iEEG foundation models.",
+        "paper_url": "http://arxiv.org/abs/2612.39699v1",
+        "published": "2026-12-23T18:34:36Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "该论文研究颅内EEG（iEEG）基础模型，明确涉及跨被试/跨任务迁移与深度学习表征学习，与用户的EEG和跨被试迁移学习兴趣高度匹配；但摘要未提及运动想象分类，也未明确说明使用Transformer架构（仅描述为因子化时空掩码自编码器），因此这两项兴趣缺乏直接证据。",
+        "summary": "论文针对颅内EEG跨被试和跨任务迁移困难，提出因子化时空掩码自编码器基础模型，在保留通道级token的同时学习通道内时间摘要token和跨通道空间摘要token，并通过信息瓶颈强制重建经过摘要表示。下游解码使用这些摘要表示，结果显示预训练中显式训练摘要表示能提升跨任务迁移，并能选择性聚合对解码有贡献的通道与时间块，在多种iEEG数据集上优于先前iEEG基础模型。",
+        "recommended": true
+      }
+    },
+    "e614a76655abbffec87efb4cee9e0779c3b8e161be0aade0f4feb1c901eaf399": {
+      "scored_at": "2026-12-24T18:02:44.570569+00:00",
+      "paper": {
+        "paper_title": "Predicting Chess Puzzle Outcomes from Pre-Move EEG: Towards a Human Model of Multi-Step Problem Solving",
+        "paper_abstract": "Understanding and predicting human performance during complex multi-step tasks remains a challenge for human-computer interaction. Chess provides a contained environment for investigating multi-step cognition, supported by prior theories of expertise and pattern recognition. Using pre-move EEG data from 21 participants completing 23 chess puzzles, our research extends previous chess expertise classification by developing an EEG-based model predicting individual puzzle outcomes, whilst incorporating intermediate-level players who blur separation boundaries, providing a more realistic analytical challenge. Two prediction models were developed: a Puzzle-agnostic model, achieving 70.7% accuracy, and a Puzzle-informed model incorporating encoded puzzle features, achieving 73.5%. The importance of specific EEG patterns was defined by the novel combination of minimum redundancy maximum relevance, generalized linear mixed models (GLMM), and SHAP contribution analysis. While GLMM identified F3 and F4 as individually significant, contribution-based analyses revealed a broader distribution of important features, with a strong preference for T7-alpha activity. Furthermore, our proposed Difference features, representing changes between resting and task states, consistently outperformed Task-only features. The identified EEG patterns were interpreted alongside established chess theories to create a two-stage human model of puzzle-solving success, providing the foundation for a generalisable human model of multi-step cognition. Thereby, supporting future adaptive human-computer interaction systems capable of anticipating errors, automatic skill assessment and neurofeedback-enhanced performance. Data and code are available at https://github.com/Vlversus/Predicting-Chess-Puzzle-Outcomes-from-Pre-Move-EEG",
+        "paper_url": "http://arxiv.org/abs/2612.39227v1",
+        "published": "2026-12-23T14:43:25Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文使用EEG数据预测国际象棋谜题结果，与用户兴趣中的EEG分析有间接关联，但未涉及运动想象分类、深度学习、Transformer或跨被试迁移学习等核心方向。摘要中未明确使用深度学习或Transformer，也未涉及跨被试迁移学习框架，因此仅在EEG应用层面存在弱关联。",
+        "summary": "该研究采集21名被试完成23个国际象棋谜题前的EEG数据，构建模型预测个体解题结果。两个模型分别达到70.7%（谜题无关）和73.5%（融入谜题特征）的准确率。研究结合mRMR、GLMM和SHAP分析EEG模式重要性，发现T7-alpha活动贡献突出，且静息-任务差异特征优于仅任务特征。",
+        "recommended": false
+      }
+    },
+    "d88b345719369d3c5235d415bc195c82fbbd42284e44d11b10627aab87cc88b7": {
+      "scored_at": "2026-12-24T18:02:47.609512+00:00",
+      "paper": {
+        "paper_title": "When Combining Sources Improves Estimation but Hurts Retrieval",
+        "paper_abstract": "Combining a few relevant examples with an independent source can improve our estimate of what to look for yet leave us with fewer relevant results. We study few-shot retrieval in a high-dimensional Gaussian model. In the large-pool limit, we show when competition from irrelevant records creates two thresholds in the fraction returned. Below the first, the examples alone maximize precision, while the weight best for estimation helps only above the second. In between, that weight hurts retrieval, yet a smaller one beats both inputs. The precision-optimal source weight never decreases as the list grows. We observe estimation gains carrying over to image retrieval and trace precision losses to competition in text and EEG retrieval. In EEG-based image retrieval, adding a detector trained on two categories to 16 examples from one improves estimation. All 28 held-out participants show the predicted reversal relative to the examples alone. Mean precision falls 6.8 percentage points in the top five and rises 5.0 in the top fifty. Removing the competing category turns the loss into a gain. Removing as many background images does not.",
+        "paper_url": "http://arxiv.org/abs/2612.39071v1",
+        "published": "2026-12-23T13:17:30Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG-based图像检索，与用户兴趣中的EEG有间接关联，但核心是少样本检索中的估计与检索权衡理论，并非运动想象分类、脑机接口或跨被试迁移学习；也未涉及深度学习或Transformer方法。因此仅在通用EEG应用场景上有弱关联，缺乏对核心研究任务的直接证据。",
+        "summary": "论文研究高维高斯模型下的少样本检索，分析引入独立来源样本时估计精度与检索精度的权衡，指出存在两个阈值区间：低于第一阈值时仅用示例最优，高于第二阈值时估计最优权重才有效，中间区间则需更小权重。作者在图像检索和EEG检索中观察到估计收益与检索精度损失的分离，并在EEG图像检索中报告了28名被试的精度反转现象。",
+        "recommended": false
+      }
+    },
+    "5a0cd2596c3f5acf58c7ab9c6aa61779f5e579af4ade26bb6d31ab3338db85ab": {
+      "scored_at": "2026-12-24T18:02:51.932416+00:00",
+      "paper": {
+        "paper_title": "What Does Comparing Supervision Targets Identify? Separating Supervised Vectors from Candidate Weighting",
+        "paper_abstract": "In symmetric contrastive training, target vectors specify what to match and influence the weight of each candidate in the update. Can a target that performs poorly under ordinary training still help if we change only how those weights are computed? We trained separate electroencephalography (EEG) models for 20 participants. For each participant, we combined scores across three seeds and ranked 166 concepts using model-specific neural templates. These concepts had been used in model development. Rescaling the coordinates of a reference target worsened the mean rank of the correct concept by 1.09 positions. Keeping the rescaled vectors but computing the weights from the reference instead improved mean rank by 0.40 positions relative to the same baseline. Matching the lengths of the AdamW updates alone did not recover this gain. The reversal occurred for a constructed target. For two targets derived from unblurred or cropped images, the evidence did not establish a loss under ordinary training. This counterexample shows why attributing a target's disadvantage to its vectors requires testing the weighting rule as well.",
+        "paper_url": "http://arxiv.org/abs/2612.38601v1",
+        "published": "2026-12-23T08:48:11Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文使用EEG模型研究对比训练中监督目标向量与候选权重的作用，与用户兴趣中的EEG和深度学习训练方法有间接关联；但未涉及脑机接口任务、运动想象分类、Transformer或跨被试迁移学习，因此仅属于邻近方法层面的弱相关。",
+        "summary": "论文考察对称对比训练中目标向量既指定匹配对象又影响候选权重的问题，并在20名参与者的EEG模型上比较不同目标与权重计算方式。实验显示，仅重新缩放参考目标坐标会使正确概念平均排名变差，而保留缩放向量、改用参考计算权重可相对基线改善排名；仅匹配AdamW更新长度不能恢复该增益。作者据此指出，判断目标表现劣势是否源于其向量时，还需检验权重规则。",
+        "recommended": false
+      }
+    },
+    "776357eb8ee77eda98fad153601d46ffd913dc7be2b4eea0db1b616c3df688e2": {
+      "scored_at": "2026-12-24T18:02:56.423890+00:00",
+      "paper": {
+        "paper_title": "Repair Inference after Representation-Alignment Failure",
+        "paper_abstract": "When an alignment map reduces retrieval accuracy, which component should we replace, and can rescaling its output restore the original accuracy? We compare radius and direction swaps between ridge and Procrustes maps for electroencephalography (EEG) to image retrieval. On THINGS-EEG2, direction explains more of the change in the accuracy gap between maps across participants included in versus excluded from encoder training. Replacing the radius helps both groups, so its gains largely cancel in this contrast. For excluded participants, radius replacement recovers 3.46 percentage points more than direction replacement in the initial TSconv experiment and 3.04 points on average across three additional training seeds. The ordering does not recur in a second cohort. We then compute exact accuracy bounds using evaluation labels to choose positive scales for fixed, centered outputs before restoring the mean. For a second EEG encoder, a shared scale per map and panel falls 0.76 points short of the centered reference, even at its optimum. A separate scale for each query can exceed the reference by 7.96 points. On OfficeHome, even this querywise optimum remains 9.43 points below the unmodified image-text reference. The bounds distinguish cases where scale selection alone cannot suffice from those where a label-free selection rule remains an open question.",
+        "paper_url": "http://arxiv.org/abs/2612.38591v1",
+        "published": "2026-12-23T08:42:05Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 76,
+        "reason": "论文使用EEG数据并涉及跨被试迁移学习（比较包含与排除于编码器训练的参与者），与用户对EEG和跨被试迁移学习的兴趣直接相关；但任务为EEG到图像检索而非运动想象分类，且摘要未明确涉及Transformer或运动想象分类。",
+        "summary": "论文研究EEG到图像检索中表示对齐失败后的修复推理，比较ridge与Procrustes映射的半径和方向替换对检索准确率的影响。在THINGS-EEG2上，方向更能解释不同映射间的准确率差距，半径替换对包含与排除于训练的参与者均有益且增益在对比中抵消。对于排除参与者，半径替换在初始TSconv实验中比方向替换多恢复3.46个百分点，在三个额外训练种子平均多3.04个百分点，但该顺序在第二个队列中未重现。论文还利用评估标签计算精确准确率边界来选择正尺度，发现共享尺度最优仍低于中心化参考，而逐查询尺度可超过参考，但在OfficeHome上逐查询最优仍低于未修改的图像-文本参考。",
+        "recommended": true
+      }
+    },
+    "ab5b2ad0f672527e4da1fed2e9eadf342d868c23d2685bb0fb9f4a2d55a2f027": {
+      "scored_at": "2026-12-24T18:02:59.903648+00:00",
+      "paper": {
+        "paper_title": "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center",
+        "paper_abstract": "Electroencephalography (EEG) is central to diagnosing epilepsy and other neurological diseases, yet laborious to read and only moderately reproducible between experts. Foundation models could ease this burden by learning one representation reusable across many clinical tasks. Existing models, however, are limited in pretraining scale, rely on EEG-specific architectures and are often evaluated on data seen in pretraining. We pretrained a generic hierarchical vision transformer (EPI-250K), without EEG-specific tokenizers, by joint-embedding prediction on about 250,000 hours of clinical EEG from 8,352 patients at one epilepsy center, to our knowledge the largest single-site EEG pretraining corpus. Montages were reduced to six regional averages, each encoded separately and located by scalp coordinates. EPI-300K added 50,000 hours of generated paroxysmal EEG. Both models were evaluated frozen against five open foundation models on 21 public tasks unseen in pretraining. Both models exceeded the strongest comparator REVE in mean balanced accuracy (0.531 and 0.533 vs 0.528), and together had the highest AUROC on 5/9 clinical tasks, most clearly for Parkinson disease (0.802 vs 0.772). EPI-250K retained 93% of full-montage accuracy with one electrode (REVE 90%), and both models encoded less patient identity (0.59 and 0.62 vs 0.92). Generated data improved seizure discrimination (AUROC +0.053, P=0.001) as much as oversampling the real events from which they were generated. A generic transformer pretrained at single-site scale is competitive with specialized multi-site EEG models and generalizes across institutions. Raising the share of rare paroxysmal events in pretraining strengthens their encoding. The representation is a plausible basis for epilepsy diagnosis, seizure annotation and prognosis in neurodegenerative disease. We release the weights, evaluation framework and preprocessing tools.",
+        "paper_url": "http://arxiv.org/abs/2612.38557v1",
+        "published": "2026-12-23T08:22:58Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 82,
+        "reason": "论文直接涉及EEG、深度学习与Transformer，并构建大规模EEG基础模型，与用户对EEG和Transformer的研究兴趣高度相关；其跨机构泛化评估也间接涉及跨被试/跨中心迁移。未涉及脑机接口或运动想象分类，摘要也未提供跨被试迁移学习的直接实验证据。",
+        "summary": "论文提出在单个癫痫中心约25万小时临床EEG上预训练的通用分层视觉Transformer基础模型EPI-250K，不使用EEG专用tokenizer，并以六区域平均导联和头皮坐标编码。EPI-300K额外加入5万小时生成的阵发性EEG。两模型在21个预训练未见公开任务上冻结评估，平均平衡准确率略高于REVE，并在部分临床任务上AUROC领先；生成数据提升了癫痫发作判别。模型还显示单电极保留较高全导联准确率，且编码的患者身份信息较少。",
+        "recommended": true
+      }
+    },
+    "c1420c56ac1aec1e85b89529d71a11a6449a7f283ba2b53c2462d679cdc6bca3": {
+      "scored_at": "2026-12-24T18:03:03.269890+00:00",
+      "paper": {
+        "paper_title": "Analytical Spectral Mapping for the EEG Forward Problem in Geometrically Perturbed Multilayer Spherical Head Models",
+        "paper_abstract": "Understanding how neural electrical activity gives rise to scalp potentials in anatomically realistic head models is fundamental to the interpretation of electroencephalography (EEG). Although analytical studies of EEG forward propagation have provided valuable insights into this process, they often rely on idealized spherical head models that do not capture the geometric complexity of human head tissues. To investigate how deviations from spherical geometry affect EEG forward propagation, we develop an analytical framework for multilayer spherical head models with geometrically perturbed tissue interfaces. Each tissue layer is assumed to have a homogeneous and isotropic conductivity, while its interfaces are allowed to undergo independent geometric perturbations. By expanding the neural current distribution and scalp potential distribution in their respective basis functions, we represent the linear relationship between their spectral coefficients by a matrix, which we term the spectral mapping matrix. Using first-order perturbation theory, we derive explicit analytical expressions for the entries of this matrix in terms of the layer radii, tissue conductivities, and geometric perturbations of the interfaces. These expressions provide a direct means of analyzing how variations in tissue geometry and conductivity influence the spatial distribution of scalp potentials generated by neural current sources.",
+        "paper_url": "http://arxiv.org/abs/2612.38317v1",
+        "published": "2026-12-23T04:47:57Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文主题为EEG前向问题的解析建模，与用户兴趣中的EEG直接相关，但仅涉及头皮电位产生的物理建模，未涉及脑机接口、运动想象分类、深度学习、Transformer或跨被试迁移学习，因此只在EEG这一通用方向上有间接关联。",
+        "summary": "论文针对多层球形头模型中组织界面存在几何扰动的情况，提出一种解析谱映射框架。通过将神经电流分布和头皮电位分布展开到各自基函数，并用谱映射矩阵表示其线性关系；利用一阶扰动理论推导矩阵元素的解析表达式，分析层半径、组织电导率和界面几何扰动对头皮电位空间分布的影响。",
+        "recommended": false
+      }
+    },
+    "0fa620af883cd27ce8f3eeaf320756b64776042c13e52a35236b6657536a183c": {
+      "scored_at": "2026-12-24T18:03:06.485700+00:00",
+      "paper": {
+        "paper_title": "LCRNet: Localized Covariance Representation Learning for EEG Decoding",
+        "paper_abstract": "Electroencephalography (EEG) decoding remains challenging due to temporal variability and heterogeneous spatial dependencies. Covariance-based methods model EEG signals as symmetric positive definite(SPD) matrices, enabling the exploitation of second-order statistical information. However, existing SPD-based methods often fail to fully exploit localized covariance information, limiting the modeling of fine-grained temporal variations and complex intra-class distributions. To address this issue, we propose LCRNet, a localized covariance representation learning framework for EEG decoding. LCRNet partitions temporal features into overlapping segments and constructs localized SPD representations using trace-normalized learnable shrinkage covariance estimation. The local representations are then mapped into the Log-Euclidean space, where class-wise prototype learning and reliability-aware aggregation jointly perform geometry-aware classification. Experiments on two public motor imagery (MI) datasets show that LCRNet consistently outperforms representative state-of-the-art methods. The same framework also achieves competitive performance on a steady-state visual evoked potential (SSVEP) dataset, demonstrating its applicability across different EEG decoding paradigms.",
+        "paper_url": "http://arxiv.org/abs/2612.38277v1",
+        "published": "2026-12-23T04:05:07Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 84,
+        "reason": "论文直接面向EEG解码与运动想象分类，采用局部协方差表示学习进行几何感知分类，与用户的核心研究兴趣高度匹配；但摘要未明确涉及Transformer或跨被试迁移学习，深度学习属性也仅能从“可学习”组件间接推断，缺乏直接证据。",
+        "summary": "针对EEG解码中的时间变异性和空间依赖异质性，论文提出LCRNet局部协方差表示学习框架：将时间特征划分为重叠片段，用迹归一化可学习收缩协方差估计构建局部SPD表示，再映射到Log-Euclidean空间，通过类原型学习和可靠性感知聚合进行分类。在两个公开运动想象数据集上优于代表性SOTA方法，并在SSVEP数据集上取得有竞争力的表现。",
+        "recommended": true
+      }
+    },
+    "2b17cc43e1d2e35cff10a387953cc176f74cf494f45ea14a0d17e49897fef23e": {
+      "scored_at": "2026-12-24T18:03:10.860571+00:00",
+      "paper": {
+        "paper_title": "Adapting Pretrained ASR Models for Brain-to-Text Decoding",
+        "paper_abstract": "Intracortical brain-computer interfaces that transcribe text from neural activity were first introduced by cascading a phoneme decoder with a language model converting phonemes to words. However, in the field of automatic speech recognition (ASR), many decoders transcribe audio using an end-to-end encoder-decoder architecture, in which the encoder produces flexible latent representations that the decoder converts into words. We introduce Whisper-NEURAL, which adapts Whisper, an encoder-decoder ASR model pretrained on 680k hours of audio/text data, using domain adaptation and auxiliary objectives. On two public datasets (T15 and T12), Whisper-NEURAL performed comparably to previously introduced high-performing cascaded architectures. We also show that Whisper-NEURAL can be used as a language model to re-rank sentences to achieve a lower word-error rate (WER). These preliminary results, presented at Neuroscience 2026, support Whisper-NEURAL as a computationally efficient decoding pipeline that does not depend on an intermediate phoneme latent layer.",
+        "paper_url": "http://arxiv.org/abs/2612.37829v1",
+        "published": "2026-12-22T19:11:05Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "该论文属于脑机接口领域，采用Transformer架构的预训练ASR模型进行脑到文本解码，并涉及领域适应，与用户兴趣中的脑机接口、深度学习、Transformer有明确关联。但论文使用皮层内神经信号而非EEG，不涉及运动想象分类，且摘要未明确跨被试迁移学习，因此与核心兴趣的匹配度中等。",
+        "summary": "论文提出Whisper-NEURAL，将预训练于680k小时音频/文本数据的Whisper编码器-解码器ASR模型通过领域适应和辅助目标适配到皮层内脑机接口的文本解码任务。在T15和T12两个公开数据集上，其性能与先前的高性能级联架构相当，并可作为语言模型对句子重排序以降低词错误率。初步结果表明该流程计算高效，且不依赖中间音素潜在层。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -2937,7 +3081,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:3fc9e4b28e7fbc312453f98372a1442d2aaab64207f3af988056415861643154": "2026-12-23T18:23:30.610400+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e3cc37a0eaa36babe44f9fd1f5b46e2ee07c4d5f96644a574dd034bcd82b6bf8": "2026-12-23T18:23:30.610400+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:9cd7171bac6615e7a240edc3da59d19b82dd1dec1941f249b984cae924e49713": "2026-12-23T18:23:30.610400+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8a11ef354229a9b72fc459f14d5687daad2487bf2b9316691c33128cd0cdd9e2": "2026-12-23T18:23:30.610400+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:8a11ef354229a9b72fc459f14d5687daad2487bf2b9316691c33128cd0cdd9e2": "2026-12-23T18:23:30.610400+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:0fa620af883cd27ce8f3eeaf320756b64776042c13e52a35236b6657536a183c": "2026-12-24T18:03:13.482815+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:ab5b2ad0f672527e4da1fed2e9eadf342d868c23d2685bb0fb9f4a2d55a2f027": "2026-12-24T18:03:13.482815+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:776357eb8ee77eda98fad153601d46ffd913dc7be2b4eea0db1b616c3df688e2": "2026-12-24T18:03:13.482815+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:18924a3962dc606dcb8235ccb727bc5ba4601618aa534b3a78ffe6bc32814f7c": "2026-12-24T18:03:13.482815+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2b17cc43e1d2e35cff10a387953cc176f74cf494f45ea14a0d17e49897fef23e": "2026-12-24T18:03:13.482815+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -2969,6 +3118,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-21": "2026-12-20T16:29:49.870617+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-22": "2026-12-21T20:33:19.975489+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-23": "2026-12-22T18:29:06.057500+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-24": "2026-12-23T18:23:30.610400+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-24": "2026-12-23T18:23:30.610400+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-25": "2026-12-24T18:03:13.482815+00:00"
   }
 }
