@@ -2954,6 +2954,86 @@
         "summary": "论文提出Whisper-NEURAL，将预训练于680k小时音频/文本数据的Whisper编码器-解码器ASR模型通过领域适应和辅助目标适配到皮层内脑机接口的文本解码任务。在T15和T12两个公开数据集上，其性能与先前的高性能级联架构相当，并可作为语言模型对句子重排序以降低词错误率。初步结果表明该流程计算高效，且不依赖中间音素潜在层。",
         "recommended": true
       }
+    },
+    "a260e79c901d4ff733b27b586a4e80831bda5435ae40316e2d2d8440eca6c52c": {
+      "scored_at": "2026-12-25T18:02:21.540725+00:00",
+      "paper": {
+        "paper_title": "Rest, Identity, or Artefact? Auditing What EEG Workload Classifiers Learn on STEW",
+        "paper_abstract": "STEW is a popular dataset for EEG workload classification. Accuracy scores on STEW range from chance to over 0.99. We investigate what classifiers find in this dataset, using a pre-specified protocol. Shifting from random window splits to leave-one-subject-out decreases our rest vs. task accuracy by 6-17 points, to 0.75-0.78 (for shallow classifiers). A single 2-s window can identify its subject out of 48 with up to 0.96 accuracy. Our three-level classification of workload, which achieves 0.71-0.80 on random splits, under leave-one-subject-out performs worse than a baseline that only knows if a window corresponds to rest or to a task. Artefact-prone features (delta and gamma) from lateral frontal and temporal electrodes retain 79-94 percent of the remaining above-chance accuracy, vs. 64-65 percent for cortical theta/alpha. Nested selection picks the same two channels (F8 and O2) for all held-out subjects. Drift within recordings is barely classifiable (up to 0.53). Normalising per subject using statistics from the test data takes advantage of STEW being perfectly 50/50 balanced. If the test data is 10 or 90 percent task, balanced accuracy decreases by 5-6 points; a 30-s rest calibration is unaffected. We encourage subject-wise evaluation, comparing to condition-aware baselines, controlling for artefacts, and normalising with calibration data.",
+        "paper_url": "http://arxiv.org/abs/2612.40910v1",
+        "published": "2026-12-24T12:39:54Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文涉及EEG分类与跨被试评估（leave-one-subject-out），与用户的EEG和跨被试迁移学习兴趣有间接关联；但任务为工作负荷分类而非运动想象分类，且摘要未涉及深度学习或Transformer，核心方法为浅层分类器审计。",
+        "summary": "该论文审计STEW数据集上的EEG工作负荷分类器，发现从随机窗口划分改为留一被试交叉验证后，静息vs任务分类准确率下降6-17个百分点至0.75-0.78（浅层分类器）。单个2秒窗口可识别被试（最高0.96准确率）；三层工作负荷分类在留一被试下不如仅知静息/任务的基线。伪迹易感特征（delta和gamma）保留了大部分高于随机水平的准确率，而皮层theta/alpha保留较少；嵌套选择对所有留出被试均选F8和O2。测试数据使用被试统计量归一化会利用STEW的完美50/50平衡，若类别比例变为10%或90%任务，平衡准确率下降5-6个百分点，而30秒静息校准不受影响。作者建议采用被试级评估、与条件感知基线比较、控制伪迹并用校准数据归一化。",
+        "recommended": false
+      }
+    },
+    "1fc9a6b2f1bab431c1682c49875d6c83999fd1c67771101d12cd206593142bbf": {
+      "scored_at": "2026-12-25T18:02:25.856344+00:00",
+      "paper": {
+        "paper_title": "High-density EEG during imagined and executed vocalization and writing of Chinese strokes and English letters",
+        "paper_abstract": "Non-invasive communication brain-computer interfaces require EEG datasets that link internally generated communication with overt symbolic actions. We present a high-density EEG dataset from 30 healthy, right-handed, native Chinese-speaking adults who performed imagined and executed vocalization and writing tasks involving four Chinese strokes and four English letters. EEG was recorded using a 128-channel SynAmps 2 RT system at 1,000 Hz during eight runs per participant. The factorial design crossed task mode, action type, script system and token identity, yielding 32 event-coded conditions and 15,360 task events. The dataset includes original Neuroscan recordings, BIDS-compatible BrainVision data, three EEGLAB preprocessing derivatives and subject-level machine-learning exports with hierarchical trial labels. Technical validation assessed event-code integrity, derivative completeness, label consistency and held-out decoding across nine task definitions. These data support investigations of communication-related EEG, cross-script symbolic processing, hierarchical decoding, preprocessing effects and subject-independent generalization.",
+        "paper_url": "http://arxiv.org/abs/2612.40432v1",
+        "published": "2026-12-24T06:48:15Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 82,
+        "reason": "该论文提供面向非侵入式通信脑机接口的高密度EEG数据集，涉及想象/执行发声与书写任务，并包含分层解码和受试者独立泛化验证，与用户的EEG、脑机接口及跨被试迁移学习兴趣高度相关。其想象任务属于言语/书写想象，并非典型的运动想象分类；摘要也未明确涉及Transformer或深度学习模型，因此这些方向的直接证据不足。",
+        "summary": "论文发布了一个30名健康右利手中文母语成人的高密度EEG数据集，任务是想象和执行发声与书写四种中文笔画及四种英文字母。数据使用128通道SynAmps 2 RT系统以1000 Hz采集，每人8个run，包含32种事件编码条件和15360个任务事件。数据集提供原始Neuroscan记录、BIDS兼容BrainVision格式、EEGLAB预处理衍生物及受试者级机器学习导出，并进行了事件码、标签一致性和九种任务定义下的留出解码验证。作者认为该数据可支持通信相关EEG、跨文字符号处理、分层解码、预处理效应和受试者独立泛化研究。",
+        "recommended": true
+      }
+    },
+    "7de94c13246283274bdb0b7e85ecc0c5ad5ad98fa47a9a6edbc8e7ebc0662c17": {
+      "scored_at": "2026-12-25T18:02:28.757502+00:00",
+      "paper": {
+        "paper_title": "Cross-Dataset EEG Independent Component Classification Using Bag-of-Waves Features",
+        "paper_abstract": "Classifying independent components of electroencephalogram (EEG) enables artifact removal and denoised brain signal analysis. Trained on a diversity of datasets with expert and crowd-sourced labels, ICLabel is the default tool for labeling independent components (ICs); however, ICLabel relies on an IC's spatial features (scalp map), and its temporal features are limited to the spectrum and autocorrelation. Here we explore using only temporal features that capture waveform morphology with classifiers trained on one dataset and a covariate shift correction to generalize across different recording conditions and equipment. We propose an interpretable Bag-of-Waves (BoWav) feature representation for robust cross-dataset IC classification, which captures waveform morphology through shift-invariant clustering. To adapt the source-trained feature weighting to a new dataset, we introduce an unsupervised, per-subject feature reweighting that matches the target feature statistics to the source. Our method achieves competitive performance with ICLabel on cross-dataset evaluation, even though the BoWav classifier is trained on a single dataset of 27 subjects, with expert labels for only 16% of its ICs, and does not use the spatial topographic map features, demonstrating the potential of BoWav for EEG independent component labeling.",
+        "paper_url": "http://arxiv.org/abs/2612.40213v1",
+        "published": "2026-12-24T02:53:03Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文与用户的EEG研究兴趣以及跨被试/跨数据集迁移学习方向高度相关，提出了跨数据集EEG独立成分分类与逐被试特征重加权方法。但论文任务是独立成分/伪影分类，并非运动想象分类；摘要也未体现深度学习或Transformer方法，因此这些兴趣点缺乏证据支持。",
+        "summary": "论文研究EEG独立成分的跨数据集分类，用于伪影去除和去噪脑信号分析。作者提出可解释的Bag-of-Waves时序特征，通过移位不变聚类捕获波形形态，并引入无监督的逐被试特征重加权以适配新数据集。该方法在不使用空间拓扑图特征、且仅用单数据集27名受试者（其中16%独立成分有专家标签）训练的情况下，跨数据集评估达到与ICLabel竞争的性能。",
+        "recommended": true
+      }
+    },
+    "61cfbe9802fe3288068f3fe21a434eaf24f5b3a7a5750ad6e3ffbff08dd315bb": {
+      "scored_at": "2026-12-25T18:02:32.744378+00:00",
+      "paper": {
+        "paper_title": "Clinically Motivated Frequency Constraints Improve Transformer-Based EEG Classification of Dementia",
+        "paper_abstract": "Deep learning models for dementia detection using electroencephalography (EEG) typically rely on broadband signals, including frequency components that may be irrelevant to dementia detection. We hypothesized that restricting the input signal to certain frequency bands which have been established to link to dementia would improve the model's performance. We discovered that a simple preprocessing step, applying a 1--13 Hz bandpass filter covering the delta, theta, and alpha bands, substantially improved performance over raw input signals, yielding a 9.6\\% increase in subject-level macro F1.",
+        "paper_url": "http://arxiv.org/abs/2612.40004v1",
+        "published": "2026-12-23T21:33:31Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 75,
+        "reason": "论文涉及EEG信号分类和Transformer模型，与用户兴趣中的EEG、深度学习、Transformer方向直接相关，且有明确参考价值；但任务为痴呆检测而非运动想象分类，摘要也未涉及跨被试迁移学习，因此匹配度中等偏高。",
+        "summary": "该研究针对基于EEG的痴呆检测深度学习模型通常使用宽带信号的问题，假设限制在与痴呆相关的频段可提升性能。实验发现应用1–13 Hz带通滤波器（覆盖delta、theta和alpha频段）作为简单预处理步骤，相比原始输入信号显著提升了模型表现，受试者级宏F1提高9.6%。",
+        "recommended": true
+      }
+    },
+    "e434b9df87b3668bc5704da6a5ede3349f64b76f639cc0f20297e2ddabfe08c5": {
+      "scored_at": "2026-12-25T18:02:37.174235+00:00",
+      "paper": {
+        "paper_title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
+        "paper_abstract": "Brain activity can be measured with a range of recording devices, e.g.~electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS). Although these can provide complementary views of the same underlying neural processes, analysis methods have largely been developed for each device in isolation. Recent foundation models trained on recordings from several devices offer a unified alternative, yet it remains unclear whether they learn representations common to these devices or encode each one separately. Here, we examine this question in the Universal Brain Model (UBM), which was pretrained on all five devices, with each training example coming from a single device. We adapt the Jacobian lens, a method developed to interpret language models, so that each layer of the UBM can be read in terms of the recorded brain signal. The lens closely predicts the signal decoded from the model's output at every layer, with a correlation of 0.93--0.99, and identifies a small set of directions on which this signal depends. We find that these directions are partly shared between EEG and both MEG and iEEG, with no evidence of this for fNIRS, and that matched directions tend to represent activity in the same frequency band. This sharing largely disappears when the weights of the model are randomised, but extends to EEG from other datasets, indicating that it is learned during training and does not require the devices to be recorded together. These results show that a foundation model can learn structure common to different devices without being trained to match simultaneous recordings, and demonstrate how the Jacobian lens can be adapted to examine what such models learn.",
+        "paper_url": "http://arxiv.org/abs/2612.39959v1",
+        "published": "2026-12-23T20:49:31Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 72,
+        "reason": "论文直接涉及EEG与深度学习基础模型的可解释性，并发现EEG与MEG/iEEG的共享表征，这与用户的EEG和深度学习方法兴趣密切相关。但摘要未涉及运动想象分类、Transformer架构或跨被试迁移学习，脑机接口应用也未明确提及，因此只能作为EEG基础模型分析的相关参考。",
+        "summary": "论文研究多设备脑基础模型UBM，用适配的Jacobian lens逐层解读其表示，发现各层可较好预测解码脑信号（相关0.93–0.99），并识别少量关键方向。这些方向在EEG与MEG/iEEG之间部分共享，且匹配方向倾向对应相同频段，但在fNIRS中无此证据。随机化模型权重后共享基本消失，而共享可扩展到其他数据集EEG，表明该结构是在训练中习得且不依赖同步记录。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -3086,7 +3166,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:ab5b2ad0f672527e4da1fed2e9eadf342d868c23d2685bb0fb9f4a2d55a2f027": "2026-12-24T18:03:13.482815+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:776357eb8ee77eda98fad153601d46ffd913dc7be2b4eea0db1b616c3df688e2": "2026-12-24T18:03:13.482815+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:18924a3962dc606dcb8235ccb727bc5ba4601618aa534b3a78ffe6bc32814f7c": "2026-12-24T18:03:13.482815+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2b17cc43e1d2e35cff10a387953cc176f74cf494f45ea14a0d17e49897fef23e": "2026-12-24T18:03:13.482815+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2b17cc43e1d2e35cff10a387953cc176f74cf494f45ea14a0d17e49897fef23e": "2026-12-24T18:03:13.482815+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1fc9a6b2f1bab431c1682c49875d6c83999fd1c67771101d12cd206593142bbf": "2026-12-25T18:02:39.920797+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:7de94c13246283274bdb0b7e85ecc0c5ad5ad98fa47a9a6edbc8e7ebc0662c17": "2026-12-25T18:02:39.920797+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:61cfbe9802fe3288068f3fe21a434eaf24f5b3a7a5750ad6e3ffbff08dd315bb": "2026-12-25T18:02:39.920797+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e434b9df87b3668bc5704da6a5ede3349f64b76f639cc0f20297e2ddabfe08c5": "2026-12-25T18:02:39.920797+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:a260e79c901d4ff733b27b586a4e80831bda5435ae40316e2d2d8440eca6c52c": "2026-12-25T18:02:39.920797+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -3119,6 +3204,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-22": "2026-12-21T20:33:19.975489+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-23": "2026-12-22T18:29:06.057500+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-24": "2026-12-23T18:23:30.610400+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-25": "2026-12-24T18:03:13.482815+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-25": "2026-12-24T18:03:13.482815+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-26": "2026-12-25T18:02:39.920797+00:00"
   }
 }
