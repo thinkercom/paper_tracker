@@ -3130,6 +3130,22 @@
         "summary": "论文提出EMBER统一基准，覆盖图像、视频和文本上的六种EEG检索与重建任务，整合11个数据集和468小时EEG记录。该基准在标准化划分与共享评测协议下评估16种任务特定架构和3个EEG基础模型，并对重建任务使用统一线性适配器、冻结生成器及噪声/无关输入对照。其目标是刻画预训练和任务特定EEG表征在多模态解码任务中的表现。",
         "recommended": false
       }
+    },
+    "e890b6cd30f3af40c65f574388cdb29ebb42e7567e72eae3da2b834e0fd1c848": {
+      "scored_at": "2026-12-29T19:21:37.846749+00:00",
+      "paper": {
+        "paper_title": "Tailrace: Severity-Conditioned Heavy-Tailed Flow Matching for Probabilistic Forecasting of Extreme Troughs in Sleep EEG",
+        "paper_abstract": "Generative forecasters for rare events are often given extra structure, such as a topological description of the event, on the assumption that structure helps where data are scarce. We describe Tailrace, a probabilistic forecaster that omits this structure. It draws the severity of the coming extreme from a regression with a generalised Pareto tail, rescales the signal by that severity, and generates the path by conditional flow matching from Student-t noise. It is the topology-aware forecaster PHINN-2 with its persistent-homology skeleton removed, and it entered a pre-registered study of sleep electroencephalography (EEG) as an ablation. On 38,314 one-second forecasts from 131 participants in six datasets not used for tuning, the registered hypothesis that the skeleton lowers the tail score was not supported: the full model scored 1.4% worse than Tailrace (95% interval 1.0% to 1.8%), with the same sign in all six datasets. In exploratory comparisons, Tailrace had a lower-tail score 5.5% below that of zero-shot TimesFM 3.0 (interval 3.6% to 7.7%) and 4.0% below that of a per-context autoregressive model (3.0% to 5.2%). The gains are small, TimesFM 3.0 was not trained on our EEG, and Tailrace still gives too little probability to the tail. We explain why a latent skeleton cannot improve an ideal forecast and can harm an estimated one, and review evidence from four domains in which the value of the skeleton varies. We recommend the severity-only model as the default against which topological conditioning should have to prove itself.",
+        "paper_url": "http://arxiv.org/abs/2612.45194v1",
+        "published": "2026-12-28T17:26:46Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 40,
+        "reason": "论文使用睡眠EEG数据，与用户兴趣中的EEG信号分析有邻近关联，并涉及深度生成模型（条件流匹配）和时间序列预测基线（TimesFM）。但用户核心兴趣是运动想象分类、脑机接口和跨被试迁移学习，论文任务为极端低谷概率预测，未涉及运动想象范式、BCI系统或跨被试迁移方法；Transformer也仅作为对比基线出现。整体属于邻近领域间接关联。",
+        "summary": "论文提出Tailrace，一种用于睡眠EEG极端低谷概率预测的生成式预测器：先从带广义帕累托尾部的回归中抽取严重程度，再按该程度缩放信号，并用条件流匹配从Student-t噪声生成路径。它在六个未用于调参的数据集、131名参与者的38,314个一秒预测上进行评估，发现去除持久同调骨架的完整模型反而比Tailrace尾部得分差1.4%，且Tailrace在探索性比较中优于零样本TimesFM 3.0和逐上下文自回归模型，但增益较小且尾部概率仍偏低。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -3146,10 +3162,10 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:27cb244c755ef76077ac13b76a070b6acc1b942be17dbb9bf43a2fa42bc88820": "2026-12-17T04:56:36.681938+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1c53dd56b817d89cb59a37af23027d94cb44a2915992c628fde9c3396607a7c8": "2026-12-17T04:56:36.681938+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:762eb25877095f0d40c57bc76373f23de073e7dacae34aa2f412c263211a3d22": "2026-12-27T17:36:59.621734+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:954f3027880484db64fc7fbefd94fb8b0c28ac47a8cd5833832a098dc948a065": "2026-11-27T07:07:52.697038+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:86c7e38526e6e0299d31d13c5e09332f1c0b44b18b45d4df5836b728d63a8688": "2026-11-27T07:07:52.697038+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:b14a989f5831f9fdf5d16e081228e5b7411da18390f2da0e05eec9b5007b2459": "2026-11-28T06:40:02.266756+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:27ce67c3f3b6be90604a53dddc7b66403ab1af7265cf416a29d01b40ebf75b1e": "2026-11-28T06:40:02.266756+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:954f3027880484db64fc7fbefd94fb8b0c28ac47a8cd5833832a098dc948a065": "2026-12-29T19:21:40.620049+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:86c7e38526e6e0299d31d13c5e09332f1c0b44b18b45d4df5836b728d63a8688": "2026-12-29T19:21:40.620049+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:b14a989f5831f9fdf5d16e081228e5b7411da18390f2da0e05eec9b5007b2459": "2026-12-29T19:21:40.620049+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:27ce67c3f3b6be90604a53dddc7b66403ab1af7265cf416a29d01b40ebf75b1e": "2026-12-29T19:21:40.620049+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e49e7fad4b1183cc9508a726753dde412d11305914bb6ff611e5de37467aa799": "2026-11-28T06:40:02.266756+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:780c86416bdf2fbac12c74b197014b8989ae198d25c0fb01c9da78bffaf01691": "2026-11-28T06:40:02.266756+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:1e38249feef1ad063173115618948276b3a49a7c87311cb086e9fae87c862952": "2026-11-28T06:40:02.266756+00:00",
@@ -3281,7 +3297,8 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:12bbcc780e85ebb4ccef8338c900ff0e8915a89ed8b35619c8e1014cc83bf12f": "2026-12-29T06:15:20.568647+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:0c790c9879a0721062a6d331d25eeec054b55149fc419f9f470cc73f61d55d8c": "2026-12-29T06:15:20.568647+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:13cea59c2be83286a8d053bc5c50024f9d83c984736e52fb0aaa3d1209761180": "2026-12-29T06:15:20.568647+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:3a3ce61741c5a2fc83ccc65cd4675d109d28202f98fbba654ead27f0b4200ea5": "2026-12-29T06:15:20.568647+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:3a3ce61741c5a2fc83ccc65cd4675d109d28202f98fbba654ead27f0b4200ea5": "2026-12-29T06:15:20.568647+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:076f5f8c2810ecc64c67d6b5cacbe92e86cdc80f704abec519b5a1be77e66aea": "2026-12-29T19:21:40.620049+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -3318,6 +3335,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-26": "2026-12-25T18:02:39.920797+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-27": "2026-12-26T17:06:05.262610+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-28": "2026-12-27T17:36:59.621734+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-29": "2026-12-29T06:15:20.568647+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-29": "2026-12-29T06:15:20.568647+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-30": "2026-12-29T19:21:40.620049+00:00"
   }
 }
