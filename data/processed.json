@@ -3034,6 +3034,102 @@
         "summary": "论文研究多设备脑基础模型UBM，用适配的Jacobian lens逐层解读其表示，发现各层可较好预测解码脑信号（相关0.93–0.99），并识别少量关键方向。这些方向在EEG与MEG/iEEG之间部分共享，且匹配方向倾向对应相同频段，但在fNIRS中无此证据。随机化模型权重后共享基本消失，而共享可扩展到其他数据集EEG，表明该结构是在训练中习得且不依赖同步记录。",
         "recommended": true
       }
+    },
+    "9d88ae213afa5273cf5c19ae97f8e561124d53b830202ac70986fdda5c5d9e48": {
+      "scored_at": "2026-12-29T06:14:55.459732+00:00",
+      "paper": {
+        "paper_title": "FreqGen: Online Continual EEG Decoding with Frequency Guided Generative Replay",
+        "paper_abstract": "Brain computer interfaces based on motor-imagery EEG decoding require models to adapt continuously to new subjects without forgetting prior knowledge. Existing replay-based methods that store raw signal recordings raise data-retention concerns in clinical deployments and suffer from buffer dilution as the number of subjects grows. Generative-replay methods avoid storing raw samples but remain vulnerable to generator forgetting, i.e., the generative model itself forgets past subjects as new ones arrive. This paper introduces FreqGen, a framework for online continual EEG decoding that jointly addresses buffer dilution and generator forgetting. FreqGen encodes raw EEG trials into physiologically grounded band-covariance feature representations and synthesises replay data representative of past subjects using a class-conditional feature VAE, removing the need to store raw EEG recordings. A small buffer of real features complements the VAE. When no examples can be stored, self-replay limits the generator's forgetting of past subject distributions as the subject sequence grows. We evaluated FreqGen on the BCI-IV 2a and High-Gamma datasets under a subject-incremental Domain-IL scenario. With no examples stored, the generator alone reaches average accuracies of 50.82% and 59.26%, respectively, compared with at most 33.39% and 48.40% for EWC, LwF and ProNECL. When a buffer is allowed, at an equal number of stored feature vectors, FreqGen ranks first among the replay methods evaluated on both datasets.",
+        "paper_url": "http://arxiv.org/abs/2612.43729v1",
+        "published": "2026-12-27T16:03:02Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 88,
+        "reason": "论文直接涉及EEG、脑机接口和运动想象解码，并面向跨被试的在线持续学习场景，与跨被试迁移/适应高度相关；同时使用深度生成模型（VAE）进行重放，属于深度学习相关方法。摘要未体现Transformer架构，也未明确讨论传统迁移学习设置，因此不能支持这些细分兴趣。",
+        "summary": "论文提出FreqGen，用于在线持续EEG解码，旨在让运动想象EEG解码模型连续适应新被试且不遗忘旧知识。方法将原始EEG试次编码为基于频带的协方差特征表示，并用类别条件特征VAE合成过去被试的重放数据，避免存储原始EEG记录；在无法存储样本时用自重放缓解生成器遗忘。作者在BCI-IV 2a和High-Gamma数据集上以被试增量Domain-IL场景评估，报告无样本存储时生成器单独达到50.82%和59.26%的平均准确率，并称在允许缓冲区时在等量存储特征下于所评估重放方法中排名第一。",
+        "recommended": true
+      }
+    },
+    "12bbcc780e85ebb4ccef8338c900ff0e8915a89ed8b35619c8e1014cc83bf12f": {
+      "scored_at": "2026-12-29T06:14:59.632749+00:00",
+      "paper": {
+        "paper_title": "Decoding image categories with low-density EEG and fNIRS",
+        "paper_abstract": "Noninvasive brain decoding, such as classifying seen images from brain activity, is relatively well developed with functional magnetic resonance imaging (fMRI) and to some extent also with magnetoencephalography (MEG). However, both technologies come with limitations in their accessibility, operational complexity and suitability for wearable and portable devices. Here we compared electroencephalography (EEG) and functional near-infrared spectroscopy (fNIRS) on a ten-class image categorisation with the explicit constraint of keeping the recording devices as simple as possible, i.e. limiting the EEG to 8 electrodes and the fNIRS to an 8x8 optode arrangement. Each participant viewed the same 300 images from 10 different categories in a single session and repeated sessions 6-12 times. The EEG device with an improved \"multiscale\" EEGNet model averaged ~68% in six participants (chance 10%) and reached up to ~90% in one participant. fNIRS results interpreted with a support vector machine ranged from 18 to 41% in five of seven participants and stayed near chance in two. Combining ten trials of the same class increased accuracy to ~90% in one participant. We identified a correlation score of brain activity maps that allows us to identify participants with similar brain responses to the same stimuli. Classification accuracy from cross-participant transfer showed a linear increase with this correlation score. Fusing EEG and fNIRS, recorded in separate sessions, raised accuracy over EEG-alone by ~3 points on average over these five participants. Larger datasets hold the promise to significantly potentiate the cross-participant data-pooling, further increase accuracies and thus start to move towards fMRI-like applications in full decoding of imagery and semantics.",
+        "paper_url": "http://arxiv.org/abs/2612.43525v1",
+        "published": "2026-12-27T13:07:46Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文使用低密度EEG进行图像类别解码，涉及EEG、脑机接口和深度学习（改进的EEGNet），并明确研究了跨被试迁移学习，与用户多个核心兴趣直接相关。但任务不是运动想象分类，也未涉及Transformer，因此对这两个兴趣点没有证据支持。",
+        "summary": "该论文比较了低密度EEG（8电极）和fNIRS（8x8光极）在十类图像分类任务上的表现，EEG采用改进的“multiscale” EEGNet模型，六名参与者平均准确率约68%，最高约90%；fNIRS用SVM分类，五名参与者准确率18%–41%，两名接近随机水平。研究发现脑活动图的相关性得分可识别对相同刺激有相似脑反应的参与者，且跨被试迁移的分类准确率随该相关性得分线性增加。融合分次记录的EEG和fNIRS后，平均准确率比单独EEG提高约3个百分点。",
+        "recommended": true
+      }
+    },
+    "3a3ce61741c5a2fc83ccc65cd4675d109d28202f98fbba654ead27f0b4200ea5": {
+      "scored_at": "2026-12-29T06:15:03.435533+00:00",
+      "paper": {
+        "paper_title": "BOLDFlow: Network-Level Recovery of fMRI Connectivity from EEG via Conditional Flow Matching",
+        "paper_abstract": "Functional connectivity (FC) analyses operate on correlations between regional blood-oxygen-level-dependent (BOLD) signals, but estimating them requires functional magnetic resonance imaging (fMRI). Inferring fMRI-like connectivity from scalp electroencephalography (EEG) could broaden access, yet per-region regressors and joint mean-squared-error decoders collapse toward the conditional mean, discarding the residual cross-region covariance. We present BOLDFlow, which models the conditional distribution of parcellated BOLD activity using conditional flow matching with a learned EEG-conditioned source. Sampled trajectories retain the model's residual cross-region covariance, while repeated draws provide input-conditional ensemble spread without a separate uncertainty head. In subject-disjoint evaluations on two simultaneous in-scanner EEG-fMRI datasets spanning rest and sleep, BOLDFlow improves measured-FC recovery (NeuroBOLT: 0.428 to 0.584; OpenNeuroSleep: 0.340 to 0.528) and temporal correlation (0.272 to 0.326 and 0.151 to 0.212, respectively), and scales to output parcellations with 512 components. The recovered connectomes retain individual-specific and community structure, while ensemble spread attains nominal coverage after single-parameter recalibration.",
+        "paper_url": "http://arxiv.org/abs/2612.43488v1",
+        "published": "2026-12-27T12:11:58Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文涉及EEG信号处理、深度生成模型（条件流匹配）以及跨被试（subject-disjoint）评估，与用户的EEG和跨被试迁移学习兴趣有间接方法关联；但核心任务是从EEG恢复fMRI功能连接，不涉及脑机接口、运动想象分类或Transformer，与核心研究方向匹配有限。",
+        "summary": "论文提出BOLDFlow，利用条件流匹配从EEG推断分区BOLD活动的条件分布，以恢复fMRI功能连接。在两项同步EEG-fMRI数据集（静息和睡眠）的跨被试评估中，该方法提升了连接恢复和时间相关性，并可扩展到512个分区的输出。恢复的连接组保留个体特异性和社区结构，集成离散度经单参数校准后达到名义覆盖。",
+        "recommended": false
+      }
+    },
+    "076f5f8c2810ecc64c67d6b5cacbe92e86cdc80f704abec519b5a1be77e66aea": {
+      "scored_at": "2026-12-29T06:15:09.706338+00:00",
+      "paper": {
+        "paper_title": "Session Identity Is Not Longitudinal Identity: Auditing and Calibrating EEG Foundation Models Across Years",
+        "paper_abstract": "Frozen EEG foundation models can identify people almost perfectly when the gallery and probe come from the same recording, and this is often read as evidence of a stable personal signature. Windows from one recording, however, also share cap placement, electrode impedance, and session state. We test four foundation models (UBM, LaBraM, CBraMod, and REVE) on 307 adults from three public datasets who were recorded again one month to five years later. For UBM, the equal error rate rises from 0.3% within a recording to 12.2% after five years. Removing 20 directions of same-day variation, estimated from other people, lowers it to 5.8%, and averaging the scores with those of classical phase coherency lowers it to 3.7%. Six of eight hypotheses fixed in advance were confirmed on the third dataset. The models also share a before-versus-after direction: fitted in one laboratory, it orders the start and end of a session in 29 new people from another laboratory with 85.8% accuracy (chance 50%). Accuracy within a single recording should not be taken as evidence of lasting identity.",
+        "paper_url": "http://arxiv.org/abs/2612.43278v1",
+        "published": "2026-12-27T06:31:54Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 55,
+        "reason": "论文属于 EEG 基础模型与深度表征评估，直接覆盖用户对 EEG 和深度学习模型的兴趣；但其核心是跨时间/跨会话的身份识别审计与校准，不是运动想象分类或脑机接口任务。跨被试迁移学习仅能间接关联到会话/时间变化对模型泛化的影响，摘要未提供运动想象或跨被试迁移分类证据。",
+        "summary": "论文测试四种 EEG 基础模型（UBM、LaBraM、CBraMod、REVE）在 307 名成年人跨一个月至五年重测数据上的身份识别表现。结果显示同一记录内识别几乎完美，但五年后等错误率从 0.3% 升至 12.2%；去除同日变化方向并与经典相位一致性分数平均后，等错误率可降至 5.8% 和 3.7%。作者还发现模型共享前后会话方向，可在另一实验室的新受试者上以 85.8% 准确率区分会话开始与结束，因此认为单次记录内准确率不能作为持久身份证据。",
+        "recommended": false
+      }
+    },
+    "0c790c9879a0721062a6d331d25eeec054b55149fc419f9f470cc73f61d55d8c": {
+      "scored_at": "2026-12-29T06:15:14.011155+00:00",
+      "paper": {
+        "paper_title": "Beyond Scaling: How Architecture, Training Dynamics, and Readout Shape EEG Foundation Models",
+        "paper_abstract": "Foundation models for electroencephalography (EEG) are growing quickly, yet it is still unclear which parts of their design make them useful. One model is expected to recognize sleep, detect seizures and decode movement, and these tasks depend on different properties of the signal: the state of the brain, the timing of brief events and location on the scalp. We followed these three kinds of information from the recording to the final decision, changing one design choice at a time across prediction targets, architectures, scale, optimizers, training schedules and readouts. The choices proved to be closely linked. The target decides what an encoder learns, scale helps once training is long enough to use it, and the readout decides how much of what was learned reaches the classifier. These findings led to Chiku, a family of compact encoders. We compared Chiku with three frontier EEG foundation models, AXON, PRATIBHA-2 and the released version of Meta's Universal Brain Model. With about a quarter of their parameters, and with every encoder read out in the same way, Chiku scored higher than all three on abnormality, sleep staging and seizure detection in the larger of two cohorts. From the original recordings alone it led on all five clinical and sleep tasks, while the larger models kept an advantage for movement and evoked responses. Distilled versions preserved most of Chiku's overall performance, and one with about 120 thousand parameters encodes ten seconds of EEG in about 3 ms. The same principles also guided a new encoder with separate paths for state, event and location, which gave the best P300 detection in our comparison. A small model can thus achieve a great deal when every stage of its design protects the information it will need, and the resulting rules offer a practical path to the next generation of EEG foundation models.",
+        "paper_url": "http://arxiv.org/abs/2612.42653v1",
+        "published": "2026-12-26T08:48:57Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 76,
+        "reason": "论文聚焦EEG基础模型的架构、训练动态与读出设计，与用户兴趣中的EEG和深度学习高度相关，对理解EEG模型设计有参考价值；但摘要未明确涉及运动想象分类、Transformer结构或跨被试迁移学习，这些方向的匹配证据不足。",
+        "summary": "该论文系统考察了EEG基础模型中预测目标、架构、规模、优化器、训练计划和读出方式之间的联动关系，并提出紧凑编码器系列Chiku。在异常检测、睡眠分期和癫痫检测任务上，Chiku以约四分之一参数量并统一读出方式优于三个前沿EEG基础模型；在运动与诱发电位任务上大模型仍有优势。蒸馏版本保留大部分性能，约12万参数模型可在约3毫秒内编码10秒EEG，并据此提出状态、事件和位置分离路径的新编码器在P300检测中表现最佳。",
+        "recommended": true
+      }
+    },
+    "13cea59c2be83286a8d053bc5c50024f9d83c984736e52fb0aaa3d1209761180": {
+      "scored_at": "2026-12-29T06:15:17.831714+00:00",
+      "paper": {
+        "paper_title": "EMBER: Benchmarking EEG-to-Multimodal Retrieval and Reconstruction",
+        "paper_abstract": "EEG-to-multimodal decoding aims to retrieve or reconstruct images, videos, and text from electroencephalography (EEG) signals. However, the transferability of pretrained EEG representations to these tasks remains unclear, while inconsistent evaluation protocols and strong generative priors complicate comparisons. We introduce EMBER, a unified benchmark covering six retrieval and reconstruction tasks across image, video, and text over 11 datasets and 468 hours of EEG recordings. EMBER evaluates 16 task-specific architectures and three EEG foundation models under standardized task splits and shared evaluation protocols. Retrieval uses a common alignment and ranking framework. Reconstruction pairs original system evaluations with unified pipelines that compare EEG encoders using a shared linear adapter and frozen generators, complemented by Gaussian-noise and input-independent dummy controls. Together, EMBER provides a standardized framework for characterizing pretrained and task-specific EEG representations across multimodal decoding tasks. Code is available at https://github.com/nimingwu/EMBER.",
+        "paper_url": "http://arxiv.org/abs/2612.43585v1",
+        "published": "2026-12-18T17:05:58Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 62,
+        "reason": "论文聚焦EEG到多模态检索与重建的统一基准和评测协议，与EEG信号解码、深度学习及EEG基础模型表征评估相关；但摘要未涉及运动想象分类，也未明确讨论跨被试迁移学习，因此与用户核心任务只有间接关联。",
+        "summary": "论文提出EMBER统一基准，覆盖图像、视频和文本上的六种EEG检索与重建任务，整合11个数据集和468小时EEG记录。该基准在标准化划分与共享评测协议下评估16种任务特定架构和3个EEG基础模型，并对重建任务使用统一线性适配器、冻结生成器及噪声/无关输入对照。其目标是刻画预训练和任务特定EEG表征在多模态解码任务中的表现。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -3180,7 +3276,12 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c1420c56ac1aec1e85b89529d71a11a6449a7f283ba2b53c2462d679cdc6bca3": "2026-12-27T17:36:59.621734+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:bf891fe51c668eb05aa4da451b2618fe254a7c0c845a64302aca6fa9e3ae2721": "2026-12-27T17:36:59.621734+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:5e8bb9c6e470aaac0b2a5b9845f75b2c93b694d8ecc4b99c5567375ccc421776": "2026-12-27T17:36:59.621734+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c0a5a305542aae12277052cf6392b6d31fea42ed407f0252a6f0fdf9e509caf4": "2026-12-27T17:36:59.621734+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:c0a5a305542aae12277052cf6392b6d31fea42ed407f0252a6f0fdf9e509caf4": "2026-12-27T17:36:59.621734+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:9d88ae213afa5273cf5c19ae97f8e561124d53b830202ac70986fdda5c5d9e48": "2026-12-29T06:15:20.568647+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:12bbcc780e85ebb4ccef8338c900ff0e8915a89ed8b35619c8e1014cc83bf12f": "2026-12-29T06:15:20.568647+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:0c790c9879a0721062a6d331d25eeec054b55149fc419f9f470cc73f61d55d8c": "2026-12-29T06:15:20.568647+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:13cea59c2be83286a8d053bc5c50024f9d83c984736e52fb0aaa3d1209761180": "2026-12-29T06:15:20.568647+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:3a3ce61741c5a2fc83ccc65cd4675d109d28202f98fbba654ead27f0b4200ea5": "2026-12-29T06:15:20.568647+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -3216,6 +3317,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-25": "2026-12-24T18:03:13.482815+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-26": "2026-12-25T18:02:39.920797+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-27": "2026-12-26T17:06:05.262610+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-28": "2026-12-27T17:36:59.621734+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-28": "2026-12-27T17:36:59.621734+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-29": "2026-12-29T06:15:20.568647+00:00"
   }
 }
