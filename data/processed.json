@@ -3146,6 +3146,102 @@
         "summary": "论文提出Tailrace，一种用于睡眠EEG极端低谷概率预测的生成式预测器：先从带广义帕累托尾部的回归中抽取严重程度，再按该程度缩放信号，并用条件流匹配从Student-t噪声生成路径。它在六个未用于调参的数据集、131名参与者的38,314个一秒预测上进行评估，发现去除持久同调骨架的完整模型反而比Tailrace尾部得分差1.4%，且Tailrace在探索性比较中优于零样本TimesFM 3.0和逐上下文自回归模型，但增益较小且尾部概率仍偏低。",
         "recommended": false
       }
+    },
+    "9d59d45ca2d99628c7dc0fa8bbdcb51ef1293195e0d44d69c2250e2f438a501a": {
+      "scored_at": "2026-12-30T18:50:46.045265+00:00",
+      "paper": {
+        "paper_title": "Emotive Room: A BCI Interactive Architectural Interface",
+        "paper_abstract": "The features of the built environment can affect many aspects of human health and well-being, including emotional and mental health. This paper presents a novel approach to applying emerging, interactive technologies in the design of interior surfaces with the goal of assisting building users in the modulation of their emotional states. Using a biofeedback approach based on real-time neurological data -- in other words, a brain-computer interface -- the Emotive Room project responds to users' stress levels with changes in the color and form of the interior environment. These changes are designed to help promote calmness when users are stressed, and to promote higher energy levels when users are calm. The paper describes the methods that were used to create the Emotive Room environment, the scientific grounding for our approach, and the accessible fabrications methods that were employed. Potential applications and future research paths related to the project are discussed.",
+        "paper_url": "http://arxiv.org/abs/2612.46809v1",
+        "published": "2026-12-29T15:37:56Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文属于脑机接口应用，与用户“脑机接口”兴趣有一般关联；但摘要未涉及EEG信号处理、运动想象分类、深度学习、Transformer 或跨被试迁移学习，因此核心研究方向缺乏证据支持。其重点是建筑界面与情绪调节的交互设计，与用户方法层面的兴趣关联较弱。",
+        "summary": "论文提出“Emotive Room”项目，将基于实时神经数据的脑机接口与室内表面设计结合，构成生物反馈环境。系统根据用户的压力水平改变室内环境的颜色和形态，以在压力时促进平静、在平静时提升能量水平。论文描述了该环境的构建方法、科学依据与可及的制作方式，并讨论了潜在应用与未来研究方向。",
+        "recommended": false
+      }
+    },
+    "6ce4a4d8c2db4b2b156a03fa4e17c16f9f8d338a6c905c6146bf2e72202d0aa7": {
+      "scored_at": "2026-12-30T18:50:49.591862+00:00",
+      "paper": {
+        "paper_title": "Bootstrap-driven graph learning for multivariate self-similarity analysis",
+        "paper_abstract": "In many contemporary applications, large numbers of sensors produce collections of scale-free time series that together encode the dynamical properties of a shared latent system. Multivariate selfsimilarity analysis offers a coherent framework for studying such systems by producing a set of selfsimilarity parameter estimates whose number matches that of the observed time series. This work aims to quantify the multivariate structure carried by the collection of self-similarity parameters. Rather than interpreting these estimates individually, we aim to characterise how they relate to one another within the multivariate system. To this end, we learn a weighted graph driven by the behaviour of the estimator, encoding similarities between the resulting self-similarity parameters. The weights are derived from pairwise equality-test p-values obtained through a multivariate time-scale blockbootstrap procedure combined with an eigen-wavelet estimator. The resulting graph captures the multivariate organisation of scaling behaviour. Numerical experiments demonstrate its advantages over conventional similarity measures for cluster recovery and its potential to improve parameter estimation through graph-based pooling. An application to multichannel EEG further illustrates the complementary discriminative information carried by the learned graph.",
+        "paper_url": "http://arxiv.org/abs/2612.46528v1",
+        "published": "2026-12-29T12:56:30Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文摘要明确提到多通道EEG应用，与用户的EEG兴趣有间接关联；但核心是自相似参数图学习与统计估计，没有涉及运动想象分类、深度学习、Transformer或跨被试迁移学习，因此与核心研究任务匹配有限。",
+        "summary": "论文提出一种由bootstrap驱动的加权图学习方法，用于刻画多变量自相似参数之间的相似关系。权重来自多变量时间尺度块bootstrap成对相等性检验的p值，并结合eigen-wavelet估计器。数值实验显示该图在聚类恢复和基于图的参数池化估计上优于传统相似性度量，并在多通道EEG应用中展示互补判别信息。",
+        "recommended": false
+      }
+    },
+    "e892d5e9ec77056fcc79faaded140005ce2b5020e9a0eaf67f11342c053b781e": {
+      "scored_at": "2026-12-30T18:50:52.506415+00:00",
+      "paper": {
+        "paper_title": "Task-Oriented Cross-Layer Adaptive Residual Enhancement for EEG Foundation Models",
+        "paper_abstract": "Downstream adaptation of electroencephalography (EEG) foundation models typically relies on final-layer representations, whereas directly fusing hierarchical features may introduce redundant or task-irrelevant information. To address this limitation, this study proposes cross-layer adaptive residual enhancement (CLARE), which extracts candidate complementary information through cross-layer prediction and selectively integrates the predictive residuals through dynamic gating. Its task-oriented extension, TO-CLARE, adds auxiliary classification supervision to construct layer-specific task spaces, aligning residual extraction with the downstream classification objective. Both are evaluated on four EEG foundation models and three EEG decoding tasks under within-subject and cross-subject protocols. With EEG-JEPA frozen as the encoder, TO-CLARE achieves mean balanced accuracy (BA) of 57.33% and macro-averaged F1 score (Macro-F1) of 56.47% across the three datasets and two protocols, improving BA over Final-layer only, Concatenation, Sum, and Attention-based fusion by 3.73, 5.21, 1.70, and 5.09 percentage points, respectively, and exceeding CLARE by 1.79 and 1.61 percentage points in BA and Macro-F1. This comes at the cost of 446,773 additional parameters, about 9.1% of the frozen encoder. Ablations show that predictive residuals outperform full auxiliary-layer features in most settings and that additional auxiliary layers help within-subject performance. On the other three foundation models (CBraMod, LaBraM-Base, and REVE-Base), TO-CLARE improves over the final-layer baseline in 17 of 18 dataset-protocol settings, whereas simple concatenation remains stronger on FACED with CBraMod. These findings indicate that task-oriented cross-layer predictive residual learning is a promising way to improve the downstream use of hierarchical representations in EEG foundation models.",
+        "paper_url": "http://arxiv.org/abs/2612.46309v1",
+        "published": "2026-12-29T09:53:57Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 80,
+        "reason": "论文聚焦EEG基础模型的下游任务适配与跨被试协议评估，与用户兴趣中的EEG、深度学习、Transformer基础模型和跨被试迁移学习高度相关；但摘要仅提及三个EEG解码任务，未明确涉及运动想象分类，因此该核心兴趣缺乏直接证据。",
+        "summary": "论文提出跨层自适应残差增强方法CLARE及其任务导向扩展TO-CLARE，通过跨层预测和动态门控选择性融合残差，并加入辅助分类监督。在四个EEG基础模型和三个EEG解码任务上，按被试内与跨被试协议评估，TO-CLARE相对最终层基线及其他融合方式取得提升，但增加约9.1%的额外参数。消融表明预测残差在多数设置下优于完整辅助层特征，且额外辅助层有助于被试内性能。",
+        "recommended": true
+      }
+    },
+    "805ca4c17262c8f0eaf1feb4ba09b41f796d1e757f9c10b2b121210bcec2f509": {
+      "scored_at": "2026-12-30T18:50:55.329971+00:00",
+      "paper": {
+        "paper_title": "ST-BiT: Spatio-Temporal Bipartite Transformer Network for Interaction-Preserving EEG-Based Dementia Subtyping",
+        "paper_abstract": "EEG-based dementia classification often degrades under clinically realistic subject-wise evaluation due to non-stationarity and large inter-subject variability. A key modeling limitation is relation compression: many EEG-GNN pipelines encode functional connectivity as scalar edge weights and blur interaction structure during message passing, while models may also exploit subject-specific cues. We propose ST-BiT, a Spatio-Temporal Bipartite Transformer that represents electrodes as node tokens and functional interactions as explicit, learnable edge tokens. Edge tokens preserve pairwise coupling patterns and are updated only from their endpoint electrodes via incidence-masked cross-attention, while electrode tokens aggregate information only from incident edges. Window-wise sparse graphs are constructed from time-sample correlations of band-limited signals to sparsify and initialize edge tokens. ST-BiT combines this interaction-preserving backbone with temporal self-attention, lightweight band attention, and domain-adversarial alignment to reduce subject bias. On OpenNeuro ds006036 (eyes-open with photic stimulation), using leakage-free subject-wise stratified 5-fold cross-validation with nested model selection, ST-BiT achieves 93.0% accuracy for CN vs. (AD+FTD) and 76.1% for CN/AD/FTD, outperforming classical ML and GNN baselines under identical folds. To assess robustness across recording states and align with prior work on this cohort, we also evaluate on the ds004504 (eyes-closed) dataset.",
+        "paper_url": "http://arxiv.org/abs/2612.46307v1",
+        "published": "2026-12-29T09:51:17Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 82,
+        "reason": "论文直接涉及EEG分类、深度学习、Transformer和跨被试偏差对齐（域对抗对齐），与用户多个核心方向高度相关；但任务为痴呆亚型分类，未涉及运动想象分类或脑机接口应用，因此未达到完全核心匹配。",
+        "summary": "该论文提出ST-BiT，一种时空二分图Transformer，用节点token表示电极、显式边token表示功能交互，并通过时序自注意力、轻量频带注意力和域对抗对齐减少被试偏差。在OpenNeuro ds006036上采用无泄漏的被试级5折交叉验证，报告CN vs. (AD+FTD)准确率93.0%、CN/AD/FTD准确率76.1%，并优于经典ML和GNN基线；还在ds004504上评估跨记录状态鲁棒性。",
+        "recommended": true
+      }
+    },
+    "4a34c2f5edac33c98dc7e20dc76d8ad70cf3c11b518e279a2bddbdb24d7ac75c": {
+      "scored_at": "2026-12-30T18:50:58.328228+00:00",
+      "paper": {
+        "paper_title": "Preserving Clinical Features: A Critical Review of Biomedical Signal Denoising",
+        "paper_abstract": "Denoising is a routine preprocessing step for electrocardiogram (ECG) and electroencephalogram (EEG) signals, but higher SNR does not guarantee a diagnostic signal: diagnostic features and noise overlap in time and frequency, and denoising can distort ST segments, QRS morphology, and epileptiform spikes. This critical review examines classical filtering, source separation, wavelet, deep learning, and hybrid denoising methods through their clinical consequences. We organize the evidence around eight trade-offs (T1-T8) and four clinical scenarios (S1-S4): ambulatory ECG, ICU EEG monitoring, sleep studies, and offline diagnostic analysis. A method is credited with feature preservation only where studies report feature-level evidence, and an evidence-graded decision matrix links methods to scenarios. No single method wins across scenarios. Hybrid wavelet-deep learning frameworks are the most actively explored direction, but their advantage has rarely been tested under matched conditions, and real-time deployment, standardized benchmarking, and task-level evaluation remain unresolved. We distill seven critical insights (I1-I7) and pose seven open research questions (D1-D7) to guide researchers, clinicians, and engineers working on biomedical signal processing and wearable monitoring.",
+        "paper_url": "http://arxiv.org/abs/2612.46200v1",
+        "published": "2026-12-29T08:35:07Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 58,
+        "reason": "论文涉及EEG信号去噪与深度学习去噪方法，与用户的EEG预处理兴趣有间接关联；但未涉及运动想象分类、脑机接口范式、Transformer模型或跨被试迁移学习，核心任务是临床特征保留的去噪综述，而非分类或迁移。",
+        "summary": "该综述关注ECG与EEG去噪预处理中临床特征保留的问题，指出去噪提高信噪比不必然保证诊断信号质量。文章梳理经典滤波、源分离、小波、深度学习及混合方法，并以八组权衡和四类临床场景组织证据。作者认为没有单一方法在所有场景中胜出，混合小波-深度学习框架较受关注但缺乏匹配条件下的验证，实时部署与标准化评测仍待解决。",
+        "recommended": false
+      }
+    },
+    "6e1f054e12b0a77a910fc98048f670980ec39a5f40f2f57f91573de337cce34d": {
+      "scored_at": "2026-12-30T18:51:01.618398+00:00",
+      "paper": {
+        "paper_title": "One-Step Latent-free EEG Generation with Mean-Field Flow",
+        "paper_abstract": "EEG datasets remain limited in size and diversity, leaving substantial waveform variation across subjects, sessions, and recording conditions underrepresented in training. Generative modeling offers a way to address this limitation, but the standard approaches for image or language generation may not transfer directly to EEG. Latent compression may discard amplitude structure, phase relationships, and transient events. Standard self-attention provides no explicit prior for shared cortical sources underlying cross-electrode correlations. Multi-step samplers require repeated inference, increasing the generation cost. In this work, we propose Mean-Field Flow (MFF), a one-step, latent-free method for raw EEG generation. MFF operates directly on raw EEG and uses mean-field token coupling to model channel and temporal interactions through separate shared low-dimensional fields. We train MFF with an average-velocity objective via $\\ell_1$ regression, reducing sampling to a single forward pass. Across 14 public EEG benchmark datasets, MFF achieves the lowest average TS-FID, reducing it by 27.8% relative to the strongest baseline. It also improves downstream brain-computer interface (BCI) classification accuracy by 2.80 percentage points on average, and its generated samples more closely match real EEG in Hjorth parameters, skewness, and scalp topographies. We hope that this study will motivate broader exploration of generative modeling for electrophysiological signals. Code is available at https://github.com/Y-Research-SBU/Mean-Field-Flow .",
+        "paper_url": "http://arxiv.org/abs/2612.46144v1",
+        "published": "2026-12-29T07:54:51Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文直接面向EEG生成，并报告了生成样本对下游BCI分类的增益，与用户对EEG和脑机接口的研究兴趣高度相关。摘要未明确涉及运动想象分类、Transformer结构或跨被试迁移学习方法，因此这些方向缺乏直接证据，相关性主要停留在EEG生成与BCI数据增强层面。",
+        "summary": "论文针对EEG数据规模和多样性不足的问题，提出一种无需潜变量压缩的一步式原始EEG生成方法Mean-Field Flow（MFF）。MFF直接作用于原始EEG，并通过平均场token耦合分别建模通道与时间交互，使用平均速度目标和ℓ1回归训练，使采样只需一次前向传播。在14个公开EEG基准数据集上，MFF取得最低平均TS-FID，较最强基线降低27.8%，并使下游BCI分类准确率平均提升2.80个百分点；生成样本在Hjorth参数、偏度和头皮地形图上也更接近真实EEG。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -3298,7 +3394,11 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:0c790c9879a0721062a6d331d25eeec054b55149fc419f9f470cc73f61d55d8c": "2026-12-29T06:15:20.568647+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:13cea59c2be83286a8d053bc5c50024f9d83c984736e52fb0aaa3d1209761180": "2026-12-29T06:15:20.568647+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:3a3ce61741c5a2fc83ccc65cd4675d109d28202f98fbba654ead27f0b4200ea5": "2026-12-29T06:15:20.568647+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:076f5f8c2810ecc64c67d6b5cacbe92e86cdc80f704abec519b5a1be77e66aea": "2026-12-29T19:21:40.620049+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:076f5f8c2810ecc64c67d6b5cacbe92e86cdc80f704abec519b5a1be77e66aea": "2026-12-29T19:21:40.620049+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:805ca4c17262c8f0eaf1feb4ba09b41f796d1e757f9c10b2b121210bcec2f509": "2026-12-30T18:51:04.312451+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e892d5e9ec77056fcc79faaded140005ce2b5020e9a0eaf67f11342c053b781e": "2026-12-30T18:51:04.312451+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:6e1f054e12b0a77a910fc98048f670980ec39a5f40f2f57f91573de337cce34d": "2026-12-30T18:51:04.312451+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4a34c2f5edac33c98dc7e20dc76d8ad70cf3c11b518e279a2bddbdb24d7ac75c": "2026-12-30T18:51:04.312451+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -3336,6 +3436,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-27": "2026-12-26T17:06:05.262610+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-28": "2026-12-27T17:36:59.621734+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-29": "2026-12-29T06:15:20.568647+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-30": "2026-12-29T19:21:40.620049+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-30": "2026-12-29T19:21:40.620049+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-31": "2026-12-30T18:51:04.312451+00:00"
   }
 }
