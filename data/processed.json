@@ -3242,6 +3242,38 @@
         "summary": "论文针对EEG数据规模和多样性不足的问题，提出一种无需潜变量压缩的一步式原始EEG生成方法Mean-Field Flow（MFF）。MFF直接作用于原始EEG，并通过平均场token耦合分别建模通道与时间交互，使用平均速度目标和ℓ1回归训练，使采样只需一次前向传播。在14个公开EEG基准数据集上，MFF取得最低平均TS-FID，较最强基线降低27.8%，并使下游BCI分类准确率平均提升2.80个百分点；生成样本在Hjorth参数、偏度和头皮地形图上也更接近真实EEG。",
         "recommended": true
       }
+    },
+    "11cde45a436199bfaa52bc30ea7fc6bec4e424b12a099ecf5d454d4d7d10f593": {
+      "scored_at": "2026-12-31T19:13:38.381774+00:00",
+      "paper": {
+        "paper_title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
+        "paper_abstract": "Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretrained motor decoders require fine-tuning or new unit embeddings whenever a subject, task or session changes. Here we introduce PANEA, a motor decoder that generalizes to novel brains across species without fine-tuning. By combining in-context estimation with population functional inversion, PANEA adapts to new subjects without any weight updates. Given a few calibration trials pairing neural activity with movement, an in-context estimator infers a functional descriptor independently for each unit or channel. A temporal decoder then performs population functional inversion, combining incoming neural activity with the calibration context to predict continuous movement in a single forward pass. Pretrained solely on macaque motor-execution recordings and simulated trajectories, PANEA transferred directly to unseen macaques, novel effectors and clinical human motor imagery. Across all nine offline velocity benchmarks, it ranked first with ten calibration trials and widened its lead under 75% channel loss. Crucially, calibration takes under 2s, orders of magnitude faster than fine-tuning competing neural decoders. PANEA also generalized to unobserved movement directions and reoriented the output coordinate frame using calibration labels alone. Without explicit supervision, the inferred descriptors combined with linear probing reproduced the directional tuning of actual neural responses across species, while population states aligned macaques and humans in a shared low-dimensional subspace. By replacing parameter optimization with in-context inference, PANEA offers a data-efficient, fine-tuning-free framework for generalizable motor decoding.",
+        "paper_url": "http://arxiv.org/abs/2612.49156v1",
+        "published": "2026-12-30T18:59:37Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 85,
+        "reason": "该论文与脑机接口、运动解码和跨被试/跨任务迁移学习高度相关，尤其强调无需微调即可适配新个体与新任务，直接对应跨被试迁移学习兴趣。论文涉及临床人类运动想象与深度学习框架，但摘要未明确使用EEG或Transformer，且任务是连续运动速度解码而非运动想象分类，因此无法确认这些兴趣点。",
+        "summary": "论文提出PANEA运动解码器，结合上下文估计与群体功能反演，可在不更新权重的情况下适配新个体。它仅用猕猴运动执行记录和模拟轨迹预训练，直接迁移到未见猕猴、新效应器和临床人类运动想象。在九个离线速度基准上，使用10个校准试次排名第一，并在75%通道丢失下保持领先，校准耗时不到2秒。该方法还泛化到未观察运动方向，并可在跨物种群体状态对齐中重现神经方向调谐。",
+        "recommended": true
+      }
+    },
+    "d23ee3343bc3b703e471a90fb1fb89a4354600ce16ef006116f556f7b3071a1a": {
+      "scored_at": "2026-12-31T19:13:42.347557+00:00",
+      "paper": {
+        "paper_title": "Tensor Compression and Mixture-of-Paths Sampling for Density Ratio Estimation under Weak Overlap",
+        "paper_abstract": "Under weak overlap, a classifier can separate two populations accurately while missing orders of magnitude in their density ratio. At a fixed query, the log density can change at different rates along paths between the populations, yet the total change is the same. TeMP-DRE compresses each observation with a tensor train that preserves channel means, mixes paths at each intermediate time and learns the increments between adjacent mixtures. One affine head predicts their sum. We derive a sharp worst-case guarantee for the endpoint curvature retained by uniform path sampling and equal interval weights. At two strengths of CIFAR-10 confidence selection, TeMP-DRE reduces target log-ratio mean squared error by 34.5% and 41.8% relative to telescoping estimation. On held-out UCI EEG recordings, compressing the spectra reduces balanced log loss by 24% for the same estimator.",
+        "paper_url": "http://arxiv.org/abs/2612.48405v1",
+        "published": "2026-12-30T13:07:38Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 35,
+        "reason": "论文涉及EEG记录上的频谱压缩与损失评估，与用户兴趣中的EEG数据处理有间接关联；但核心是密度比估计与路径采样，未涉及脑机接口、运动想象分类、Transformer或跨被试迁移学习。标题和摘要也没有证据支持这些核心方向，因此相关性较弱。",
+        "summary": "论文在弱重叠条件下提出TeMP-DRE，用张量列压缩观测并保留通道均值，结合混合路径采样和相邻混合增量学习，由一个仿射头预测增量和。理论部分给出均匀路径采样与等区间权重下端点曲率的最坏情况保证。实验在CIFAR-10置信选择的两个强度上降低目标对数比均方误差，并在留出UCI EEG记录上通过压缩频谱将平衡对数损失降低24%。",
+        "recommended": false
+      }
     }
   },
   "deliveries": {
@@ -3398,7 +3430,8 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:805ca4c17262c8f0eaf1feb4ba09b41f796d1e757f9c10b2b121210bcec2f509": "2026-12-30T18:51:04.312451+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e892d5e9ec77056fcc79faaded140005ce2b5020e9a0eaf67f11342c053b781e": "2026-12-30T18:51:04.312451+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:6e1f054e12b0a77a910fc98048f670980ec39a5f40f2f57f91573de337cce34d": "2026-12-30T18:51:04.312451+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4a34c2f5edac33c98dc7e20dc76d8ad70cf3c11b518e279a2bddbdb24d7ac75c": "2026-12-30T18:51:04.312451+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4a34c2f5edac33c98dc7e20dc76d8ad70cf3c11b518e279a2bddbdb24d7ac75c": "2026-12-30T18:51:04.312451+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:11cde45a436199bfaa52bc30ea7fc6bec4e424b12a099ecf5d454d4d7d10f593": "2026-12-31T19:13:45.869631+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -3437,6 +3470,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-28": "2026-12-27T17:36:59.621734+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-29": "2026-12-29T06:15:20.568647+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-30": "2026-12-29T19:21:40.620049+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-31": "2026-12-30T18:51:04.312451+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-31": "2026-12-30T18:51:04.312451+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2027-01-01": "2026-12-31T19:13:45.869631+00:00"
   }
 }
