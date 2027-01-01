@@ -3274,6 +3274,54 @@
         "summary": "论文在弱重叠条件下提出TeMP-DRE，用张量列压缩观测并保留通道均值，结合混合路径采样和相邻混合增量学习，由一个仿射头预测增量和。理论部分给出均匀路径采样与等区间权重下端点曲率的最坏情况保证。实验在CIFAR-10置信选择的两个强度上降低目标对数比均方误差，并在留出UCI EEG记录上通过压缩频谱将平衡对数损失降低24%。",
         "recommended": false
       }
+    },
+    "4c2c816b04e1db000f4702022925a358cc5a9c6bb335da2d97f6f68bda2955d3": {
+      "scored_at": "2027-01-01T19:25:10.245912+00:00",
+      "paper": {
+        "paper_title": "Reusable skills for EEG analysis with AI agents",
+        "paper_abstract": "AI agents can write and run electroencephalography (EEG) analyses, but a plausible result can hide a wrong event code, time window or averaging rule. We present Automated EEG Analysis, an open library of reusable skills and recipes that agents use to turn researcher-approved plans into replayable scripts and methods text. We tested the calculations and their use by an agent separately. Participant-level amplitudes closely matched a reference pipeline that shares numerical kernels. They also matched an independent toolbox in tests without trial rejection, once filter conventions were aligned. On familiar task types applied to additional recordings, one language model (Claude Haiku 5.5) returned the expected results in 299 of 300 sessions with the library and 272 of 300 without it. Packaging tested analysis steps as reusable skills can therefore make AI-run EEG analyses more reliable on specified tasks. Researchers can hand the computation to an agent, keep the scientific decisions themselves, and leave scripts that others can rerun and check.",
+        "paper_url": "http://arxiv.org/abs/2612.50781v1",
+        "published": "2026-12-31T16:02:02Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 45,
+        "reason": "论文涉及EEG分析的可复用技能与AI代理，与用户兴趣中的EEG有间接关联，但未涉及运动想象分类、深度学习、Transformer或跨被试迁移学习等核心方向，因此仅属于邻近领域的通用方法参考。",
+        "summary": "论文提出一个名为Automated EEG Analysis的开放库，包含可复用技能和配方，供AI代理将研究者批准的分析计划转化为可重放脚本和方法文本。作者分别测试了计算正确性和代理使用效果，结果显示在无试次剔除测试中与独立工具箱对齐滤波约定后匹配，且在300个会话中，使用该库的语言模型返回预期结果的次数为299次，不使用库时为272次。结论认为将测试过的分析步骤打包为可复用技能可提高AI运行EEG分析在特定任务上的可靠性。",
+        "recommended": false
+      }
+    },
+    "ad08ad23d9bafc252fcb028f3d56d29dbaea0d950b26754db5a1959d1a3c4be3": {
+      "scored_at": "2027-01-01T19:25:13.766948+00:00",
+      "paper": {
+        "paper_title": "State Mamba: Spatiotemporal EEG State-Space Model with Dynamic Brain Alignment for Cross-Subject Representation",
+        "paper_abstract": "Cross-subject EEG decoding remains a fundamental challenge due to substantial inter-subject variability in brain activity, which hinders the development of subject-independent EEG models. Despite progress in extracting cross-subject invariant features, existing studies neglect the shared neural responses that arise under similar cognitive or emotional states across individuals, limiting their ability to learn generalized and consistent EEG representations. To address the challenges, we propose State Mamba, a novel spatiotemporal EEG state-space model that explicitly models neural responses and their spatiotemporal state transitions to learn consistent and generalized representations across subjects. Innovatively, State Mamba theoretically formulates a multi-channel Mamba architecture that jointly models and aligns spatial and temporal brain state transitions, supporting principled analysis of neural responses. To enhance spatiotemporal feature fusion, we introduce the LGANN module, which adopts global-local attention to integrate long- and short-term brain activity into a compact EEG representation. Furthermore, we design two self-supervised pretext tasks to extract consistent neural patterns across subjects: (1) representation alignment to align EEG representation, and (2) pattern alignment to align their transition rules under identical conditions, jointly promoting subject-invariant EEG representations. Extensive experiments on three benchmark datasets, FACED, DEAP, and ISRUC, demonstrate the superior performance of State Mamba in cross-subject emotion and sleep recognition tasks, validating its robust generalization capability.",
+        "paper_url": "http://arxiv.org/abs/2612.50570v1",
+        "published": "2026-12-31T14:22:23Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 80,
+        "reason": "该论文直接匹配EEG解码与跨被试迁移学习兴趣，并采用深度学习模型（状态空间模型而非Transformer），对跨被试EEG表示学习有明确参考价值。但摘要未涉及运动想象分类任务，也未使用Transformer架构，因此这两个具体兴趣点缺乏证据支持。",
+        "summary": "论文针对跨被试EEG解码中的个体差异问题，提出State Mamba时空状态空间模型，通过多通道Mamba架构联合建模并对齐空间与时间脑状态转移，并引入LGANN模块融合长短期脑活动。此外设计表征对齐和模式对齐两个自监督预训练任务以提取跨被试一致神经模式。在FACED、DEAP和ISRUC三个数据集上的跨被试情绪与睡眠识别实验显示其性能优越。",
+        "recommended": true
+      }
+    },
+    "cf168075f91f41d67dec821485c1a88caafa5349b8ac2535f5753955ac92856a": {
+      "scored_at": "2027-01-01T19:25:17.077640+00:00",
+      "paper": {
+        "paper_title": "Source-Supervised Reranking for EEG-to-Image Retrieval in Unseen Subjects",
+        "paper_abstract": "Cross-subject EEG-to-image retrieval, a visual decoding task that aims to identify viewed objects from electroencephalography (EEG) signals, faces challenges in generalizing to unseen subjects due to differences in signal distributions across subjects and hubness, a phenomenon in which certain images are disproportionately retrieved at high ranks for many EEG queries. Furthermore, Cross-domain Similarity Local Scaling (CSLS), a similarity correction method, relies on a single retrieval score and therefore cannot fully exploit multiple ranking signals associated with candidate images. To address these limitations, we propose a reranking method that employs a learning-to-rank model (hereafter referred to as the Ranker) trained in a supervised manner using only source subjects to rerank candidate images for unseen target subjects. In the proposed method, after aligning target-subject EEG features with the image-gallery feature space through SCORE-based orthogonal transformation, the Ranker integrates retrieval scores and ranking information obtained from multiple retrieval methods to rerank candidate images. We further investigate its combination with Test-Time Adaptation (TTA) without using target labels. Experimental results show that the proposed method improves Top-1 retrieval accuracy from 46.60\\% to 58.20\\% (+11.60 percentage points) and Top-5 retrieval accuracy from 79.28\\% to 82.73\\% (+3.45 percentage points), compared with the conventional method using SCORE and CSLS. The proposed method also outperforms reranking with a Ranker trained using only CSLS scores, which achieves a Top-1 retrieval accuracy of 46.63\\%, demonstrating the effectiveness of integrating multiple retrieval scores and ranking information.",
+        "paper_url": "http://arxiv.org/abs/2612.49600v1",
+        "published": "2026-12-31T02:22:06Z",
+        "research_interests": "EEG、脑机接口、运动想象分类、深度学习、Transformer、跨被试迁移学习"
+      },
+      "analysis": {
+        "score": 78,
+        "reason": "论文涉及EEG信号与跨被试泛化，并采用源被试监督的排序模型和特征对齐，与用户的EEG及跨被试迁移学习兴趣直接相关。任务为EEG-to-image检索而非运动想象分类，且摘要未体现Transformer，因此这两项兴趣缺少证据支持。",
+        "summary": "论文针对跨被试EEG-to-image检索中信号分布差异和hubness问题，提出仅用源被试训练的学习排序模型，对未见目标被试的候选图像进行重排序。方法先用基于SCORE的正交变换对齐目标被试EEG特征与图像库特征空间，再融合多种检索方法的分数和排序信息进行重排序，并探讨与无目标标签的测试时自适应结合。实验显示Top-1检索准确率从46.60%提升到58.20%，Top-5从79.28%提升到82.73%，并优于仅使用CSLS分数的重排序模型。",
+        "recommended": true
+      }
     }
   },
   "deliveries": {
@@ -3431,7 +3479,9 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:e892d5e9ec77056fcc79faaded140005ce2b5020e9a0eaf67f11342c053b781e": "2026-12-30T18:51:04.312451+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:6e1f054e12b0a77a910fc98048f670980ec39a5f40f2f57f91573de337cce34d": "2026-12-30T18:51:04.312451+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:4a34c2f5edac33c98dc7e20dc76d8ad70cf3c11b518e279a2bddbdb24d7ac75c": "2026-12-30T18:51:04.312451+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:11cde45a436199bfaa52bc30ea7fc6bec4e424b12a099ecf5d454d4d7d10f593": "2026-12-31T19:13:45.869631+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:11cde45a436199bfaa52bc30ea7fc6bec4e424b12a099ecf5d454d4d7d10f593": "2026-12-31T19:13:45.869631+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:ad08ad23d9bafc252fcb028f3d56d29dbaea0d950b26754db5a1959d1a3c4be3": "2027-01-01T19:25:20.267673+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:cf168075f91f41d67dec821485c1a88caafa5349b8ac2535f5753955ac92856a": "2027-01-01T19:25:20.267673+00:00"
   },
   "reports_sent": {
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-11-25": "2026-11-25T02:21:29.823053+00:00",
@@ -3471,6 +3521,7 @@
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-29": "2026-12-29T06:15:20.568647+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-30": "2026-12-29T19:21:40.620049+00:00",
     "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2026-12-31": "2026-12-30T18:51:04.312451+00:00",
-    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2027-01-01": "2026-12-31T19:13:45.869631+00:00"
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2027-01-01": "2026-12-31T19:13:45.869631+00:00",
+    "46ce8918b21b505d7110f5dddc513119344d27087d2237b671d62e870f0ec244:2027-01-02": "2027-01-01T19:25:20.267673+00:00"
   }
 }
